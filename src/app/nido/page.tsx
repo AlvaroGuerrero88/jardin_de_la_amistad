@@ -123,43 +123,43 @@ export default function NidoPage() {
                                     title: "Llegada y bienvenida",
                                     desc: "Los niños ingresan con alegría, guardan sus pertenencias en su casillero y se preparan para iniciar su día en un ambiente seguro y afectivo.",
                                     icon: Sun,
-                                    color: "bg-yellow-100 text-yellow-600 border-yellow-200"
+                                    color: "bg-yellow-100 text-yellow-700 border-yellow-200"
                                 },
                                 {
                                     title: "Asamblea del día",
                                     desc: "Nos reunimos en círculo para conversar, cantar, revisar el clima y expresar cómo nos sentimos. Un espacio clave para fortalecer la comunicación, la convivencia y el sentido de pertenencia.",
                                     icon: Users,
-                                    color: "bg-blue-100 text-blue-600 border-blue-200"
+                                    color: "bg-blue-100 text-blue-700 border-blue-200"
                                 },
                                 {
                                     title: "Actividades pedagógicas",
                                     desc: "Damos inicio a experiencias que impulsan el pensamiento crítico, la autonomía y la creatividad. Incluye proyectos, rincones de juego, actividades de ciencia, arte, lógica y exploraciones según la edad.",
                                     icon: Brain,
-                                    color: "bg-purple-100 text-purple-600 border-purple-200"
+                                    color: "bg-purple-100 text-purple-700 border-purple-200"
                                 },
                                 {
                                     title: "Inglés y música / expresión artística",
                                     desc: "Cada día integramos actividades de inglés donde aprendemos a través del juego, las canciones y las historias. Combinamos también momentos de música y expresión artística que fortalecen la creatividad, el ritmo y el lenguaje emocional.",
                                     icon: Music,
-                                    color: "bg-pink-100 text-pink-600 border-pink-200"
+                                    color: "bg-pink-100 text-pink-700 border-pink-200"
                                 },
                                 {
                                     title: "Arte y creatividad",
                                     desc: "Exploramos colores, texturas, materiales naturales y técnicas variadas para fomentar la sensibilidad artística y la expresión libre.",
                                     icon: Palette,
-                                    color: "bg-orange-100 text-orange-600 border-orange-200"
+                                    color: "bg-orange-100 text-orange-700 border-orange-200"
                                 },
                                 {
                                     title: "Refrigerio y conversación",
                                     desc: "Un momento tranquilo para recargar energías, conversar con los amigos y fortalecer hábitos de autonomía y convivencia.",
                                     icon: Apple,
-                                    color: "bg-green-100 text-green-600 border-green-200"
+                                    color: "bg-green-100 text-green-700 border-green-200"
                                 },
                                 {
                                     title: "Psicomotricidad o juego al aire libre",
                                     desc: "Sesiones de movimiento, coordinación, equilibrio y juego libre en espacios seguros. Aquí fortalecen su motricidad, confianza corporal y habilidades socioemocionales.",
                                     icon: Footprints,
-                                    color: "bg-teal-100 text-teal-600 border-teal-200"
+                                    color: "bg-teal-100 text-teal-700 border-teal-200"
                                 },
                                 {
                                     title: "Lectura, cuentos y cierre del día",
@@ -212,25 +212,25 @@ export default function NidoPage() {
                                     title: "PROGRAMA DE LENGUAJE",
                                     content: "Todas las mañanas dedicamos un espacio para disfrutar y aprender adivinanzas, trabalenguas, poesías, entre otros juegos lingüísticos. El elemento lúdico siempre presente en nuestras sesiones de aprendizaje posibilita la exploración y el juego con el lenguaje. Para nuestros niños el aprendizaje de canciones, así como realizar ejercicios de praxias y soplo, resultan experiencias muy placenteras.",
                                     icon: "🗣️",
-                                    color: "bg-orange-100 text-orange-600"
+                                    color: "bg-orange-100 text-orange-700"
                                 },
                                 {
                                     title: "PROGRAMA DE LECTURA EN VOZ ALTA Y BIBLIOTECA",
                                     content: "Gracias a la implementación de bibliotecas en cada una de nuestras sedes, en nuestra institución la lectura se ha convertido en una actividad cotidiana. La lectura en voz alta no solo fortalece las habilidades lectoras y escritoras, sino que también despierta en los niños el gusto y la pasión por los libros. Esta práctica se convierte en una verdadera celebración de la lectura, enriquecida con rituales y pequeñas ceremonias que permiten a los niños vivir cada sesión como un momento especial y mágico.",
                                     icon: "📚",
-                                    color: "bg-blue-100 text-blue-600"
+                                    color: "bg-blue-100 text-blue-700"
                                 },
                                 {
                                     title: "PROGRAMA DE JUEGOS COLECTIVOS",
                                     content: "En el programa de juegos colectivos los niños aprenden a coordinar puntos de vista, desarrollan la tolerancia a la frustración y capacidades para la democracia dentro de un contexto socioemocional seguro. A diferencia del juego libre o individual, los juegos colectivos implican el seguimiento de reglas y llegar a acuerdos. Estos juegos resultan muy retadores para los niños pequeños pues se caracterizan por un pensamiento egocéntrico. De esta manera, los niños del Jardín de la Amistad tienen oportunidades para desarrollar un pensamiento más descentrado, más socializado y más coordinado.",
                                     icon: "🤝",
-                                    color: "bg-green-100 text-green-600"
+                                    color: "bg-green-100 text-green-700"
                                 },
                                 {
                                     title: "PROGRAMA DE MATEMÁTICA",
                                     content: "El objetivo de nuestro programa es que la enseñanza de la matemática deje de ser rígida y sea una propuesta aplicada y pensada para un mundo cotidiano. Considerando el dominio de la matemática como un ejercicio para lograr la ciudadanía y esto requiere no solo conocer el lenguaje matemático y hechos, conceptos y algoritmos, sino también procesos más complejos como la matematización de situaciones y la resolución de problemas.",
                                     icon: "🔢",
-                                    color: "bg-purple-100 text-purple-600"
+                                    color: "bg-purple-100 text-purple-700"
                                 },
                                 {
                                     title: "JUEGO-TRABAJO EN SECTORES",
@@ -242,13 +242,13 @@ export default function NidoPage() {
                                     title: "PROGRAMA DE CONCIENCIA FONOLÓGICA",
                                     content: "El objetivo de este programa es brindar a los niños muchas oportunidades para empezar el reconocimiento de las letras y sus sonidos, a través de situaciones lúdicas pero al mismo tiempo están enmarcados dentro de un evento con propósito comunicativo. Diversas investigaciones demuestran que el desarrollo de la conciencia fonológica es una variable potente para la adquisición de la lectura y escritura.",
                                     icon: "👂",
-                                    color: "bg-pink-100 text-pink-600"
+                                    color: "bg-pink-100 text-pink-700"
                                 },
                                 {
                                     title: "PROGRAMA DE AUTONOMÍA",
                                     content: "Uno de los principios de nuestra propuesta es desarrollar en los niños hábitos y actitudes que le permitan desarrollarse con independencia y seguridad, ambas condiciones básicas para el éxito en la vida. Un niño autónomo es un niño feliz, seguro y capaz de realizar acciones por sí mismo. Por ello, generamos oportunidades e implementamos ambientes que favorezcan los proyectos de acción de cada niño, donde validamos sus iniciativas y deseos.",
                                     icon: "🌟",
-                                    color: "bg-teal-100 text-teal-600"
+                                    color: "bg-teal-100 text-teal-700"
                                 },
 
                             ].map((program, index) => (

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Figtree, Fredoka } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WhatsAppProvider } from "@/components/WhatsAppProvider";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
-const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-fredoka" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
   title: "Nido Jardín de la Amistad | Cuna y nido en Miraflores y Surquillo",
@@ -20,11 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" data-scroll-behavior="smooth" className={`${figtree.variable} ${fredoka.variable}`} suppressHydrationWarning>
+    <html lang="es" data-scroll-behavior="smooth" className={outfit.variable} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <WhatsAppProvider>
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-screen overflow-x-clip">{children}</main>
           <Footer />
           <WhatsAppButton />
         </WhatsAppProvider>

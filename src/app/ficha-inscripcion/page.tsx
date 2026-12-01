@@ -21,7 +21,7 @@ export default function FichaInscripcionPage() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2 }}
-                        className="text-orange-100 text-lg max-w-2xl mx-auto"
+                        className="text-white text-lg max-w-2xl mx-auto"
                     >
                         Completa los siguientes pasos para generar tu ficha de matrícula.
                         Puedes guardar tu progreso y continuar después en este mismo dispositivo.

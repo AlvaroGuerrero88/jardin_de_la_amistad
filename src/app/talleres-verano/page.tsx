@@ -22,12 +22,12 @@ export default function TalleresVeranoPage() {
                         className="max-w-3xl"
                     >
                         <div className="flex items-center gap-2 mb-4">
-                            <Sun className="text-orange-500 h-8 w-8" />
-                            <span className="text-orange-600 font-bold tracking-wider uppercase">Talleres de Verano</span>
+                            <Sun className="text-orange-600 h-8 w-8" />
+                            <span className="text-orange-700 font-bold tracking-wider uppercase">Talleres de Verano</span>
                         </div>
                         <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                             Un verano lleno de <br />
-                            <span className="text-orange-500">aprendizaje y diversión</span>
+                            <span className="text-orange-600">aprendizaje y diversión</span>
                         </h1>
                         <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                             En el Jardín de la Amistad hemos diseñado programas especiales para que los niños vivan un verano diferente: lleno de juego, creatividad, movimiento y descubrimiento. Cada experiencia ha sido pensada para acompañar su desarrollo integral, respetando sus tiempos y potenciando su curiosidad natural.
@@ -58,9 +58,9 @@ export default function TalleresVeranoPage() {
                                     ¡Edición 2027! Enero – Febrero
                                 </span>
                             </div>
-                            <h2 className="text-4xl md:text-7xl font-bold text-orange-500 mb-8 font-display leading-tight">
+                            <h2 className="text-4xl md:text-7xl font-bold text-orange-600 mb-8 font-display leading-tight">
                                 ¡Un verano <br />
-                                <span className="text-purple-600 relative">
+                                <span className="text-purple-700 relative">
                                     inolvidable!
                                     <svg className="absolute w-full h-3 -bottom-1 left-0 text-yellow-400 opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
                                         <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="6" fill="none" />
@@ -72,9 +72,9 @@ export default function TalleresVeranoPage() {
                             </p>
 
                             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-sky-600 font-bold border border-sky-100 transform hover:scale-105 transition-transform">💧 Juegos de Agua</span>
-                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-pink-600 font-bold border border-pink-100 transform hover:scale-105 transition-transform delay-75">🎨 Mini Artistas</span>
-                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-green-600 font-bold border border-green-100 transform hover:scale-105 transition-transform delay-150">🌱 Pequeños Exploradores</span>
+                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-sky-700 font-bold border border-sky-100 transform hover:scale-105 transition-transform">💧 Juegos de Agua</span>
+                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-pink-700 font-bold border border-pink-100 transform hover:scale-105 transition-transform delay-75">🎨 Mini Artistas</span>
+                                <span className="px-4 py-2 bg-white rounded-full shadow-md text-green-700 font-bold border border-green-100 transform hover:scale-105 transition-transform delay-150">🌱 Pequeños Exploradores</span>
                             </div>
                         </motion.div>
 
@@ -103,7 +103,7 @@ export default function TalleresVeranoPage() {
 
                                 {/* Floating elements attached to video */}
                                 <div className="absolute -bottom-8 -left-8 bg-white px-6 py-3 rounded-full shadow-xl transform -rotate-6 border-4 border-yellow-200 z-20">
-                                    <span className="text-2xl font-bold text-yellow-600">felicidad</span>
+                                    <span className="text-2xl font-bold text-yellow-700">felicidad</span>
                                 </div>
 
                                 <div className="absolute -top-6 -right-6 bg-white p-4 rounded-full shadow-xl transform rotate-12 animate-bounce z-20">
@@ -146,11 +146,11 @@ export default function TalleresVeranoPage() {
                         <div className="absolute top-0 right-0 bg-purple-200 w-32 h-32 rounded-bl-[100%] opacity-50 transition-transform group-hover:scale-110" />
 
                         <div className="relative z-10">
-                            <div className="inline-block bg-white px-4 py-2 rounded-full text-purple-600 font-bold text-sm mb-6 shadow-sm">
+                            <div className="inline-block bg-white px-4 py-2 rounded-full text-purple-700 font-bold text-sm mb-6 shadow-sm">
                                 1 a 2 años
                             </div>
                             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                                <Sparkles className="text-purple-600 h-8 w-8" />
+                                <Sparkles className="text-purple-700 h-8 w-8" />
                                 Verano Mágico
                             </h2>
                             <p className="text-lg text-gray-700 mb-8 leading-relaxed">
@@ -167,7 +167,7 @@ export default function TalleresVeranoPage() {
                                     { text: "Grupos reducidos y atención personalizada", icon: Users }
                                 ].map((item, i) => (
                                     <li key={i} className="flex items-center bg-white/60 p-3 rounded-xl">
-                                        <div className="bg-purple-100 p-2 rounded-full mr-4 text-purple-600">
+                                        <div className="bg-purple-100 p-2 rounded-full mr-4 text-purple-700">
                                             <item.icon className="h-5 w-5" />
                                         </div>
                                         <span className="text-gray-700 font-medium">{item.text}</span>
@@ -188,11 +188,11 @@ export default function TalleresVeranoPage() {
                         <div className="absolute top-0 right-0 bg-green-200 w-32 h-32 rounded-bl-[100%] opacity-50 transition-transform group-hover:scale-110" />
 
                         <div className="relative z-10">
-                            <div className="inline-block bg-white px-4 py-2 rounded-full text-green-600 font-bold text-sm mb-6 shadow-sm">
+                            <div className="inline-block bg-white px-4 py-2 rounded-full text-green-700 font-bold text-sm mb-6 shadow-sm">
                                 3 a 6 años
                             </div>
                             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                                <Tent className="text-green-600 h-8 w-8" />
+                                <Tent className="text-green-700 h-8 w-8" />
                                 Verano de Aventuras
                             </h2>
                             <p className="text-lg text-gray-700 mb-8 leading-relaxed">
@@ -210,7 +210,7 @@ export default function TalleresVeranoPage() {
                                     { text: "Campamento Nature (opcional)", icon: Tent }
                                 ].map((item, i) => (
                                     <li key={i} className="flex items-center bg-white/60 p-3 rounded-xl">
-                                        <div className="bg-green-100 p-2 rounded-full mr-4 text-green-600">
+                                        <div className="bg-green-100 p-2 rounded-full mr-4 text-green-700">
                                             <item.icon className="h-5 w-5" />
                                         </div>
                                         <span className="text-gray-700 font-medium">{item.text}</span>
@@ -223,7 +223,7 @@ export default function TalleresVeranoPage() {
             </Section>
 
             {/* CTA */}
-            <Section className="bg-orange-500 text-white text-center">
+            <Section className="bg-coral text-ink text-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
@@ -231,7 +231,7 @@ export default function TalleresVeranoPage() {
                     className="max-w-2xl mx-auto"
                 >
                     <h2 className="text-3xl md:text-4xl font-bold mb-6">¡Cupos Limitados!</h2>
-                    <p className="text-xl mb-8 text-orange-100">
+                    <p className="text-xl mb-8">
                         Asegura el lugar de tu pequeño en nuestro programa de verano.
                     </p>
                     <WhatsAppCTA message={messageForPage("/talleres-verano")}>Contactar Ahora</WhatsAppCTA>

@@ -9,14 +9,14 @@ const photos = [
     { src: "/hero/hero1.jpg", alt: "Niños jugando con cajas en el parque", wide: true },
     { src: "/images/nido/nido-2.jpg", alt: "Niños mostrando sus pinturas" },
     { src: "/hero/hero5.jpg", alt: "Niños pintando un mural" },
-    { src: "/images/nido/nido-1.jpg", alt: "Tres niñas de la mano en el salón" },
+    { src: "/hero/hero2.jpg", alt: "Niño y niña en la puerta del nido" },
     { src: "/images/talleres-verano/verano-2.jpg", alt: "Niña mostrando su obra" },
     { src: "/hero/hero3.jpg", alt: "Niños reciclando en el parque", wide: true },
     { src: "/images/talleres-verano/verano-1.jpg", alt: "Niños explorando con espuma" },
     { src: "/hero/slide4.jpg", alt: "Tres niños con el uniforme del nido" },
 ];
 
-const control = "flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy";
+const control = "flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink";
 
 export function Gallery() {
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -39,7 +39,7 @@ export function Gallery() {
                         aria-label={`Ampliar foto: ${photo.alt}`}
                         className={cn("relative h-28 overflow-hidden rounded-3xl md:h-56", photo.wide && "col-span-2 h-44")}
                     >
-                        <Image src={photo.src} alt={photo.alt} fill sizes={photo.wide ? "(min-width: 768px) 440px, 100vw" : "(min-width: 768px) 220px, 50vw"} className="object-cover transition-transform duration-300 hover:scale-[1.03] motion-reduce:transform-none" />
+                        <Image src={photo.src} alt={photo.alt} fill sizes={photo.wide ? "(min-width: 768px) 440px, 100vw" : "(min-width: 768px) 220px, 50vw"} className="object-cover transition-transform duration-700 ease-out hover:scale-105 motion-reduce:transform-none" />
                     </button>
                 ))}
             </div>
@@ -52,7 +52,7 @@ export function Gallery() {
                     if (event.key === "ArrowRight") move(1);
                     if (event.key === "ArrowLeft") move(-1);
                 }}
-                className="m-auto w-full max-w-5xl bg-transparent p-4 backdrop:bg-navy/90"
+                className="m-auto w-full max-w-5xl bg-transparent p-4 backdrop:bg-night/90"
             >
                 <Image src={photos[current].src} alt={photos[current].alt} width={1024} height={683} sizes="100vw" className="max-h-[75dvh] w-full rounded-3xl object-contain" />
                 <div className="mt-4 flex justify-center gap-3">

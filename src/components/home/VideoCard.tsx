@@ -18,7 +18,7 @@ export function VideoCard({ id, title, poster, className, sizes }: VideoCardProp
     const [playing, setPlaying] = useState(false);
 
     return (
-        <div className={cn("relative overflow-hidden rounded-3xl bg-navy", className)}>
+        <div className={cn("relative overflow-hidden rounded-3xl bg-night", className)}>
             {playing ? (
                 <iframe
                     className="absolute inset-0 h-full w-full"
@@ -31,7 +31,7 @@ export function VideoCard({ id, title, poster, className, sizes }: VideoCardProp
                 <button type="button" onClick={() => setPlaying(true)} aria-label={`Ver video: ${title}`} className="group absolute inset-0">
                     <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
                     <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-star text-navy transition-transform group-hover:scale-105">
+                        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-coral text-ink transition-transform group-hover:scale-105">
                             <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
                         </span>
                     </span>

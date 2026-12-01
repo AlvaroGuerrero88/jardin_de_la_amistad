@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, ChevronDown, ChevronRight, MapPin, Pencil, Backpack } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, MapPin, Pencil, Backpack } from "lucide-react";
+import type { CSSProperties } from "react";
 import { AgePicker } from "@/components/home/AgePicker";
+import { CountUp } from "@/components/home/CountUp";
 import { Gallery } from "@/components/home/Gallery";
+import { HeroSlides } from "@/components/home/HeroSlides";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { VideoCard } from "@/components/home/VideoCard";
 import { Star } from "@/components/Star";
+import { Wave } from "@/components/Wave";
 import { WhatsAppCTA } from "@/components/WhatsAppProvider";
 import { buttonVariants } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -13,6 +18,9 @@ import { SEDES, messageForPage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 const VISIT_MESSAGE = "Hola, quiero agendar una visita para la Admisión 2027";
+
+// Retraso de las animaciones en cadena.
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 const reasons = [
     { title: "Aprendizaje activo", text: "Con nuestro proyecto Active Learning, los niños exploran, preguntan y descubren." },
@@ -66,102 +74,144 @@ const questions = [
 export default function Home() {
     return (
         <>
-            {/* Portada */}
-            <section className="bg-sun pt-16 md:pt-[72px]">
-                <div className="mx-auto grid max-w-[1184px] lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8 lg:py-16">
-                    <div className="relative lg:order-2">
-                        <div className="relative h-[31svh] min-h-52 overflow-hidden rounded-b-[44px] md:h-[400px] lg:h-[480px] lg:rounded-[56px]">
-                            <Image src="/philosophy.jpg" alt="Maestra abrazando a niños del Jardín de la Amistad" fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-                        </div>
-                        <Star className="absolute -bottom-9 right-5 w-20 lg:-bottom-10 lg:-left-12 lg:right-auto lg:w-32" />
-                    </div>
-                    <div className="flex flex-col gap-4 px-5 pb-10 pt-6 md:px-8 lg:px-0 lg:py-0">
-                        <p className="font-bold">Admisión 2027 abierta</p>
-                        <h1 className="max-w-[12em] text-[36px] font-semibold leading-[1.08] md:text-[52px]">Aquí los niños construyen, no memorizan</h1>
-                        <p className="text-lg md:text-xl">Cuna y nido de 1 a 5 años en Miraflores y Surquillo.</p>
-                        <div className="flex flex-col gap-3 sm:flex-row">
-                            <WhatsAppCTA message={VISIT_MESSAGE}>Agenda tu visita</WhatsAppCTA>
-                            <a href="#programas" className={buttonVariants({ variant: "outline", size: "lg" })}>Ver programas</a>
-                        </div>
-                        <dl className="mt-2 grid grid-cols-3 gap-3 border-t border-[#E9D489] pt-4 lg:max-w-md">
-                            {[["Desde 1991", "educando"], ["2 sedes", "en Lima"], ["1 a 5", "años"]].map(([value, label]) => (
-                                <div key={value} className="flex flex-col">
-                                    <dt className="order-2 text-sm">{label}</dt>
-                                    <dd className="font-display text-lg font-semibold leading-tight sm:text-xl">{value}</dd>
-                                </div>
-                            ))}
-                        </dl>
+            {/* Portada a pantalla completa */}
+            <section className="relative h-[calc(100svh-72px)] min-h-[540px] overflow-hidden bg-night text-white md:h-svh md:min-h-[640px]">
+                <HeroSlides />
+                <Star className="float absolute right-[7%] top-[20%] z-10 hidden w-16 md:block" />
+                <Star className="float absolute right-[16%] top-[15%] z-10 hidden w-7 md:block" style={delay(-2500)} />
+                <Star className="float absolute right-[4%] top-[38%] z-10 hidden w-9 md:block" style={delay(-4500)} />
+                <div className="relative z-10 mx-auto flex h-full max-w-[1344px] flex-col 2xl:max-w-[1600px] justify-end px-5 pb-14 md:px-8 md:pb-32">
+                    <p className="hero-enter mb-3 self-start rounded-xl bg-white px-4 py-1.5 font-bold text-coral-dark shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
+                    <h1 className="hero-enter max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
+                        Aquí los niños <span className="text-coral-light">construyen</span>, no memorizan
+                    </h1>
+                    <p className="hero-enter mt-3 text-lg md:mt-5 md:text-2xl" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
+                    <div className="hero-enter mt-5 flex flex-col gap-3 sm:flex-row md:mt-8" style={delay(240)}>
+                        <WhatsAppCTA message={VISIT_MESSAGE} className="md:min-h-15 md:px-10 md:text-xl">Agenda tu visita</WhatsAppCTA>
+                        <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mr-12 border-white text-ink sm:mr-0 md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
                     </div>
                 </div>
+                <Wave fill="fill-white" accent="fill-coral" className="z-10" />
+            </section>
+
+            {/* Cifras */}
+            <section aria-label="El nido en cifras" className="px-5 pt-6 md:px-8 md:pt-10">
+                <ul className="mx-auto grid max-w-[1000px] grid-cols-3 gap-3 text-center">
+                    <li>
+                        <p className="text-sm text-soft md:text-lg">Desde</p>
+                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl"><CountUp from={1950} to={1991} /></p>
+                        <p className="text-sm text-soft md:text-lg">educando con amor</p>
+                    </li>
+                    <li>
+                        <p className="text-sm text-soft md:text-lg">Tenemos</p>
+                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl"><CountUp to={2} /> sedes</p>
+                        <p className="text-sm text-soft md:text-lg">Miraflores y Surquillo</p>
+                    </li>
+                    <li>
+                        <p className="text-sm text-soft md:text-lg">Para niños de</p>
+                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl">1 a <CountUp to={5} /></p>
+                        <p className="text-sm text-soft md:text-lg">años</p>
+                    </li>
+                </ul>
             </section>
 
             {/* Edad, sede y mensaje listo */}
             <Section id="escribenos" className="scroll-mt-16">
-                <h2 className="mb-2 text-[27px] font-semibold md:text-4xl">¿Qué edad tiene tu hijo?</h2>
-                <p className="mb-6 text-soft">Elige y te preparamos el mensaje para la sede que prefieras.</p>
-                <AgePicker />
+                <div data-reveal className="relative lg:rounded-[3rem] lg:border-2 lg:border-orange-100 lg:bg-peach lg:p-14">
+                    <h2 data-reveal className="mb-2 text-[27px] font-bold md:text-4xl">¿Qué edad tiene tu hijo?</h2>
+                    <p className="mb-6 text-soft lg:text-lg">Elige y te preparamos el mensaje para la sede que prefieras.</p>
+                    <AgePicker />
+                </div>
             </Section>
 
             {/* Programas */}
-            <Section id="programas" className="scroll-mt-16 pt-0 md:pt-0">
-                <h2 className="mb-6 text-[27px] font-semibold md:text-4xl">Nuestros programas</h2>
-                <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-                    {PROGRAMS.map((program, index) => (
-                        <li key={program.name} className={cn("reveal", index < 3 ? "lg:col-span-2" : "lg:col-span-3", index === 4 && "md:col-span-2 lg:col-span-3")}>
-                            <Link href={program.href} className={cn("grid h-full grid-cols-[84px_minmax(0,1fr)_20px] items-center gap-4 rounded-[22px] p-3 lg:grid-cols-[112px_minmax(0,1fr)_20px] lg:p-4", program.card)}>
-                                {program.image ? (
-                                    <span className="relative block aspect-square overflow-hidden rounded-2xl">
-                                        <Image src={program.image} alt={program.alt} fill sizes="112px" className="object-cover" />
+            <section id="programas" className="relative scroll-mt-16 overflow-hidden px-5 pb-14 md:px-8 md:pb-28">
+                <div aria-hidden="true" className="blob absolute -left-[5%] top-20 h-64 w-64 rounded-full bg-pink-100 opacity-70 mix-blend-multiply blur-3xl md:h-80 md:w-80" />
+                <div aria-hidden="true" className="blob absolute -right-[5%] top-40 h-72 w-72 rounded-full bg-yellow-100 opacity-70 mix-blend-multiply blur-3xl md:h-96 md:w-96" style={delay(-5000)} />
+                <div aria-hidden="true" className="blob absolute bottom-10 left-[20%] h-80 w-80 rounded-full bg-blue-100 opacity-70 mix-blend-multiply blur-3xl md:h-96 md:w-96" style={delay(-9000)} />
+                <Star className="float absolute left-[5%] top-12 hidden w-12 lg:block" />
+                <Star className="float absolute right-[7%] top-6 hidden w-16 lg:block" style={delay(-3500)} />
+                <div className="relative mx-auto max-w-[1344px]">
+                    <p data-reveal className="mb-1 text-sm font-bold uppercase tracking-wider text-coral-dark md:text-center">Descubre nuestro mundo</p>
+                    <h2 data-reveal className="text-[27px] font-bold md:text-center md:text-5xl">Nuestros programas</h2>
+                    <p data-reveal className="mb-6 mt-2 text-soft md:mb-14 md:text-center md:text-xl">Un espacio pensado para cada etapa de tu pequeño.</p>
+                    <ul className="grid gap-3 md:grid-cols-6 md:gap-5 xl:grid-cols-5">
+                        {PROGRAMS.map((program, index) => (
+                            <li key={program.name} data-reveal style={delay(index * 110)} className={cn("xl:col-span-1", index < 3 ? "md:col-span-2" : "md:col-span-3")}>
+                                <Link href={program.href} className={cn("group grid h-full grid-cols-[64px_minmax(0,1fr)_20px] items-center gap-4 rounded-[2rem] border-2 p-4 shadow-sm transition-[transform,box-shadow,background-color] duration-500 ease-out hover:-translate-y-2 hover:shadow-xl motion-reduce:transform-none md:flex md:flex-col md:gap-0 md:px-5 md:py-9 md:text-center", program.card)}>
+                                    <span className={cn("flex h-16 w-16 flex-none items-center justify-center rounded-full shadow-inner transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transform-none md:mb-6 md:h-24 md:w-24", program.iconBg)}>
+                                        <program.icon className="h-8 w-8 md:h-11 md:w-11" aria-hidden="true" />
                                     </span>
-                                ) : (
-                                    <span className="flex aspect-square items-center justify-center rounded-2xl bg-white"><Star className="w-14" /></span>
-                                )}
-                                <span>
-                                    <span className="block font-display text-lg font-semibold leading-tight lg:text-xl">{program.name}</span>
-                                    <span className={cn("block text-sm font-semibold", program.ageColor)}>{program.age}</span>
-                                    <span className="block text-[15px] leading-snug">{program.text}</span>
-                                </span>
-                                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </Section>
+                                    <span className="md:flex md:flex-1 md:flex-col md:items-center">
+                                        <span className="block text-lg font-bold leading-tight md:text-2xl">{program.name}</span>
+                                        <span className={cn("block text-sm font-bold md:my-4 md:rounded-full md:bg-white/80 md:px-4 md:py-1 md:shadow-sm", program.ageColor)}>{program.age}</span>
+                                        <span className="block text-[15px] leading-snug md:text-base">{program.text}</span>
+                                    </span>
+                                    <span className="flex items-center gap-2 font-bold md:mt-6">
+                                        <span className="hidden md:inline">Ver detalles</span>
+                                        <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
 
-            {/* Por qué elegirnos */}
-            <Section id="nosotros" className="scroll-mt-16 bg-sky-soft">
-                <h2 className="mb-7 text-[27px] font-semibold md:text-4xl">Por qué elegirnos</h2>
-                <ul className="grid gap-6 md:grid-cols-2 md:gap-x-12 md:gap-y-9">
-                    {reasons.map((reason) => (
-                        <li key={reason.title} className="reveal grid grid-cols-[40px_minmax(0,1fr)] gap-4">
-                            <Star className="w-10" />
-                            <div>
-                                <h3 className="text-xl font-semibold">{reason.title}</h3>
-                                <p className="max-w-[50ch] text-soft">{reason.text}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            </Section>
+            {/* Nuestra esencia */}
+            <section id="nosotros" className="relative scroll-mt-16 overflow-hidden bg-muted px-5 pb-20 pt-20 md:px-8 md:pb-40 md:pt-40">
+                <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
+                <Star className="float absolute right-[5%] top-36 hidden w-14 lg:block" style={delay(-2000)} />
+                <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2 lg:gap-24">
+                    <div data-reveal="left" className="relative mx-2 md:mx-auto md:w-full md:max-w-[560px]">
+                        <div aria-hidden="true" className="blob absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sky-soft blur-xl" />
+                        <div aria-hidden="true" className="blob absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-coral/60 blur-xl" style={delay(-6000)} />
+                        <div aria-hidden="true" className="absolute -inset-1 translate-x-3 translate-y-4 -rotate-3 rounded-[2.5rem] bg-coral md:translate-x-5 md:translate-y-6 md:rounded-[3rem]" />
+                        <div className="relative aspect-[4/3] rotate-2 overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-2xl transition-transform duration-700 ease-out hover:rotate-0 motion-reduce:transition-none md:rounded-[3rem] md:border-8">
+                            <Image src="/images/nido/nido-1.jpg" alt="Tres niñas de la mano en el salón" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                        </div>
+                    </div>
+                    <div>
+                        <p data-reveal="right" className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-coral-dark"><Star className="w-6" /> Nuestra esencia</p>
+                        <h2 data-reveal="right" className="text-[30px] font-bold leading-tight md:text-5xl">
+                            Creemos en el poder de la <span className="text-coral-dark underline decoration-[#7DBBE6] decoration-wavy decoration-[3px] underline-offset-[6px]">amistad</span> y el juego
+                        </h2>
+                        <p data-reveal="right" className="mt-5 text-lg text-soft">Cada niño es un universo único. Abrazamos su curiosidad natural y fomentamos su autonomía con experiencias que se viven.</p>
+                        <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                            {reasons.map((reason, index) => (
+                                <li key={reason.title} data-reveal style={delay(index * 110)} className="grid grid-cols-[32px_minmax(0,1fr)] gap-3 rounded-2xl border border-white bg-white/60 p-4 shadow-sm">
+                                    <Star className="w-8" />
+                                    <div>
+                                        <h3 className="text-xl font-bold">{reason.title}</h3>
+                                        <p className="text-soft">{reason.text}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+                <Wave fill="fill-peach" />
+            </section>
 
             {/* Testimonios */}
-            <Section className="bg-sun">
-                <h2 className="mb-6 text-[27px] font-semibold md:text-4xl">Lo cuentan las familias</h2>
+            <Section className="relative overflow-hidden bg-peach">
+                <Star className="float absolute right-[6%] top-10 hidden w-14 lg:block" />
+                <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Lo cuentan las familias</h2>
                 <div role="region" aria-label="Testimonios de familias" tabIndex={0} className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-3 scroll-px-5 lg:mx-0 lg:grid lg:grid-cols-[1fr_1fr_1.25fr] lg:overflow-visible lg:px-0 lg:pb-0">
-                    {videos.map((video) => (
-                        <figure key={video.id} className="flex w-[74%] max-w-72 flex-none snap-start flex-col gap-3 lg:w-auto lg:max-w-none">
+                    {videos.map((video, index) => (
+                        <figure key={video.id} data-reveal style={delay(index * 120)} className="flex w-[74%] max-w-72 flex-none snap-start flex-col gap-3 lg:w-auto lg:max-w-none">
                             <VideoCard id={video.id} title={`Testimonio de ${video.name}`} poster={video.poster} sizes="(min-width: 1024px) 340px, 75vw" className="aspect-[4/5] w-full" />
                             <figcaption>
-                                <p className="font-display text-xl font-semibold leading-tight">“{video.quote}”</p>
-                                <p className="mt-1"><span className="font-semibold">{video.name}</span>, {video.role.charAt(0).toLowerCase() + video.role.slice(1)}</p>
+                                <p className="text-xl font-bold leading-tight">“{video.quote}”</p>
+                                <p className="mt-1"><span className="font-bold">{video.name}</span>, {video.role.charAt(0).toLowerCase() + video.role.slice(1)}</p>
                             </figcaption>
                         </figure>
                     ))}
                     <div className="contents lg:flex lg:flex-col lg:gap-4">
-                        {testimonials.map((item) => (
-                            <figure key={item.name} className="flex w-[80%] max-w-80 flex-none snap-start flex-col justify-between gap-4 rounded-3xl bg-white p-6 lg:w-auto lg:max-w-none lg:flex-1">
+                        {testimonials.map((item, index) => (
+                            <figure key={item.name} data-reveal="right" style={delay(index * 120)} className="flex w-[80%] max-w-80 flex-none snap-start flex-col justify-between gap-4 rounded-3xl bg-white p-6 shadow-sm lg:w-auto lg:max-w-none lg:flex-1">
                                 <blockquote>“{item.text}”</blockquote>
-                                <figcaption><span className="block font-semibold">{item.name}</span><span className="text-sm text-soft">{item.role}</span></figcaption>
+                                <figcaption><span className="block font-bold">{item.name}</span><span className="text-sm text-soft">{item.role}</span></figcaption>
                             </figure>
                         ))}
                     </div>
@@ -170,34 +220,38 @@ export default function Home() {
 
             {/* Un día con nosotros */}
             <Section>
-                <h2 className="mb-6 text-[27px] font-semibold md:text-4xl">Un día con nosotros</h2>
+                <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Un día con nosotros</h2>
                 <ol className="grid grid-cols-2 gap-x-5 gap-y-5 md:gap-x-10 lg:grid-cols-3">
-                    {day.map((moment) => (
-                        <li key={moment.title} className="border-t-2 border-star pt-3">
-                            <h3 className="text-lg font-semibold">{moment.title}</h3>
+                    {day.map((moment, index) => (
+                        <li key={moment.title} data-reveal style={delay((index % 3) * 100)} className="border-t-4 border-coral pt-3">
+                            <h3 className="text-lg font-bold">{moment.title}</h3>
                             <p className="text-soft">{moment.text}</p>
                         </li>
                     ))}
                 </ol>
 
-                <div className="mt-10 grid gap-8 rounded-[32px] bg-navy p-5 text-white md:p-10 lg:grid-cols-2 lg:gap-12">
+                <div data-reveal className="mt-10 grid gap-8 rounded-[2rem] border-2 border-orange-100 bg-peach p-5 md:rounded-[3rem] md:p-12 lg:grid-cols-2 lg:gap-12">
                     <div>
-                        <h3 className="text-2xl font-semibold md:text-3xl">Listos para leer, escribir y llegar a primaria</h3>
+                        <h3 className="text-2xl font-bold md:text-3xl">Listos para leer, escribir y llegar a primaria</h3>
                         <ul className="mt-6 flex flex-col gap-5">
                             {learning.map((item) => (
                                 <li key={item.title} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4">
-                                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-star text-navy"><item.icon className="h-6 w-6" aria-hidden="true" /></span>
+                                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-200 text-orange-800"><item.icon className="h-6 w-6" aria-hidden="true" /></span>
                                     <span>
-                                        <span className="block font-display text-lg font-semibold">{item.title}</span>
-                                        <span className="block text-white/85">{item.text}</span>
+                                        <span className="block text-lg font-bold">{item.title}</span>
+                                        <span className="block text-soft">{item.text}</span>
                                     </span>
                                 </li>
                             ))}
                         </ul>
                     </div>
                     <div className="flex flex-col justify-center gap-5">
-                        <VideoCard id="aMCu9PPvWzM" title="Nuestro enfoque de lectura y escritura" poster="/hero/hero4.jpg" sizes="(min-width: 1024px) 480px, 100vw" className="aspect-video w-full" />
-                        <div className="flex flex-wrap items-center gap-5">
+                        <div className="relative mx-1">
+                            <div aria-hidden="true" className="absolute -inset-2 -rotate-2 rounded-[2rem] bg-coral/40 md:-inset-3" />
+                            <div aria-hidden="true" className="absolute -inset-2 rotate-2 rounded-[2rem] bg-yellow-300/50 md:-inset-3" />
+                            <VideoCard id="aMCu9PPvWzM" title="Nuestro enfoque de lectura y escritura" poster="/hero/hero4.jpg" sizes="(min-width: 1024px) 480px, 100vw" className="aspect-video w-full border-4 border-white shadow-2xl" />
+                        </div>
+                        <div className="mt-3 flex flex-wrap items-center gap-5">
                             <span className="rounded-2xl bg-white p-3"><Image src="/images/active-learning-logo.png" alt="Proyecto educativo Active Learning" width={150} height={60} className="h-14 w-auto object-contain" /></span>
                             <Link href="/nido" className={buttonVariants({ size: "lg" })}>Conoce la metodología</Link>
                         </div>
@@ -207,41 +261,43 @@ export default function Home() {
 
             {/* Galería */}
             <Section className="pt-0 md:pt-0">
-                <h2 className="mb-6 text-[27px] font-semibold md:text-4xl">Así se vive</h2>
-                <Gallery />
+                <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Así se vive</h2>
+                <div data-reveal><Gallery /></div>
             </Section>
 
             {/* Admisión */}
-            <Section id="admision" className="scroll-mt-16 bg-sky-soft">
-                <h2 className="mb-7 text-[27px] font-semibold md:text-4xl">Admisión en 4 pasos</h2>
+            <Section id="admision" className="relative scroll-mt-16 bg-blue-50 pt-20 pb-20 md:pt-36 md:pb-36">
+                <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
+                <Wave fill="fill-white" />
+                <h2 data-reveal className="mb-7 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Admisión en 4 pasos</h2>
                 <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                     {steps.map((step, index) => (
-                        <li key={step.title} className="grid grid-cols-[56px_minmax(0,1fr)] gap-4 content-start lg:grid-cols-1">
+                        <li key={step.title} data-reveal style={delay(index * 120)} className="grid grid-cols-[56px_minmax(0,1fr)] gap-4 content-start lg:grid-cols-1">
                             <span className="relative flex h-14 w-14 items-center justify-center">
                                 <Star className="absolute inset-0 h-14 w-14" fillOnScroll />
-                                <span className="relative top-0.5 font-display text-xl font-semibold">{index + 1}</span>
+                                <span className="relative top-0.5 text-xl font-bold">{index + 1}</span>
                             </span>
                             <div>
-                                <h3 className="text-xl font-semibold">{step.title}</h3>
+                                <h3 className="text-xl font-bold">{step.title}</h3>
                                 <p className="text-soft">{step.text}</p>
-                                {step.href && <Link href={step.href} className="inline-flex min-h-11 items-center font-semibold underline">Ir a la ficha</Link>}
+                                {step.href && <Link href={step.href} className="inline-flex min-h-11 items-center font-bold underline">Ir a la ficha</Link>}
                             </div>
                         </li>
                     ))}
                 </ol>
-                <WhatsAppCTA message={messageForPage("/")} className="mt-8 w-full sm:w-auto">Empezar por WhatsApp</WhatsAppCTA>
+                <WhatsAppCTA message={messageForPage("/")} className="mt-8 w-full sm:w-auto md:mx-auto md:mt-12 md:flex md:w-fit">Empezar por WhatsApp</WhatsAppCTA>
             </Section>
 
             {/* Sedes */}
             <Section id="sedes" className="scroll-mt-16">
-                <h2 className="mb-6 text-[27px] font-semibold md:text-4xl">Nuestras sedes</h2>
+                <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Nuestras sedes</h2>
                 <div className="grid gap-5 md:grid-cols-2">
-                    {SEDES.map((sede) => (
-                        <article key={sede.id} className="overflow-hidden rounded-3xl border border-line">
-                            <div className="relative h-40 md:h-64"><Image src={sede.image} alt={`Fachada de la sede ${sede.name}`} fill sizes="(min-width: 768px) 550px, 100vw" className="object-cover" /></div>
+                    {SEDES.map((sede, index) => (
+                        <article key={sede.id} data-reveal={index === 0 ? "left" : "right"} className="group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-lg transition-shadow hover:shadow-xl">
+                            <div className="relative h-40 overflow-hidden md:h-72"><Image src={sede.image} alt={`Fachada de la sede ${sede.name}`} fill sizes="(min-width: 768px) 550px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none" /></div>
                             <div className="flex flex-col gap-4 p-5 md:p-6">
                                 <div>
-                                    <h3 className="text-xl font-semibold">Sede {sede.name}</h3>
+                                    <h3 className="text-xl font-bold">Sede {sede.name}</h3>
                                     <p className="flex items-center gap-2 text-soft"><MapPin className="h-5 w-5 flex-shrink-0" aria-hidden="true" />{sede.address}</p>
                                 </div>
                                 <a href={sede.map} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a la sede ${sede.name}`} className={buttonVariants({ variant: "outline" })}>Cómo llegar</a>
@@ -253,11 +309,11 @@ export default function Home() {
 
             {/* Preguntas frecuentes */}
             <Section id="preguntas" className="scroll-mt-16 pt-0 md:pt-0">
-                <h2 className="mb-4 text-[27px] font-semibold md:text-4xl">Preguntas frecuentes</h2>
-                <div className="max-w-3xl">
+                <h2 data-reveal className="mb-4 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Preguntas frecuentes</h2>
+                <div className="mx-auto max-w-3xl">
                     {questions.map((item) => (
                         <details key={item.q} className="group border-b border-line">
-                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold">
+                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-bold">
                                 {item.q}
                                 <ChevronDown className="h-5 w-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                             </summary>
@@ -268,15 +324,19 @@ export default function Home() {
             </Section>
 
             {/* Cierre */}
-            <Section className="bg-star">
-                <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <Section className="relative overflow-hidden bg-coral pt-20 md:pt-36">
+                <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
+                <Star color="#ffffff" className="float absolute bottom-8 left-[46%] hidden w-16 lg:block" />
+                <Star color="#ffffff" className="float absolute right-[4%] top-24 hidden w-9 lg:block" style={delay(-3000)} />
+                <div data-reveal className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-[32px] font-semibold leading-tight md:text-5xl">Ven a conocernos</h2>
+                        <h2 className="text-[32px] font-bold leading-tight md:text-5xl">Ven a conocernos</h2>
                         <p className="mt-2 text-lg">Te atendemos de lunes a viernes, de 8:00 a. m. a 5:00 p. m.</p>
                     </div>
                     <WhatsAppCTA message={VISIT_MESSAGE}>Agenda tu visita</WhatsAppCTA>
                 </div>
             </Section>
+            <ScrollReveal />
         </>
     );
 }

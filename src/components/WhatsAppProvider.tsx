@@ -27,7 +27,7 @@ export function WhatsAppProvider({ children }: { children: ReactNode }) {
                 ref={dialogRef}
                 aria-labelledby="whatsapp-titulo"
                 onClick={(event) => event.target === event.currentTarget && close()}
-                className="mx-auto mt-auto mb-0 w-full max-w-none rounded-t-[28px] bg-white p-0 text-navy backdrop:bg-navy/60 sm:my-auto sm:max-w-md sm:rounded-[28px]"
+                className="mx-auto mt-auto mb-0 w-full max-w-none rounded-t-[28px] bg-white p-0 text-ink backdrop:bg-night/60 sm:my-auto sm:max-w-md sm:rounded-[28px]"
             >
                 <div className="flex flex-col gap-4 p-6 pb-[max(24px,env(safe-area-inset-bottom))]">
                     <div className="flex items-start justify-between gap-4">

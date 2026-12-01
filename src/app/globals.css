@@ -1,51 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  /* Marca: amarillo de la estrella, azul del uniforme, celeste de la fachada */
+  /* Paleta original "Sky & Coral" */
+  --coral: #FF7F50;
+  /* El mismo coral, más oscuro: para letras sobre fondo claro */
+  --coral-dark: #C2421A;
+  /* El mismo coral, más claro: para letras sobre azul */
+  --coral-light: #FFA07A;
+  --sky: #C4E0F5;
+  --deep: #1B4965;
+  --night: #123549;
+  --ink: #111827;
+  --soft: #4B5563;
+  --line: #E5E7EB;
+  --peach: #FFF7ED;
   --star: #FDBF01;
-  --navy: #1B2A52;
-  --sky: #E4F3FB;
-  --sun: #FFF3C7;
   --whatsapp: #0B7A45;
   --whatsapp-dark: #086238;
-  --soft: #54607F;
-  --line: #E2E6EF;
 
   --background: #ffffff;
-  --foreground: var(--navy);
-  --primary: var(--navy);
+  --foreground: var(--ink);
+  --primary: var(--coral-dark);
   --primary-foreground: #ffffff;
   --secondary: var(--sky);
-  --secondary-foreground: var(--navy);
-  --accent: var(--sun);
-  --accent-foreground: var(--navy);
-  --muted: #F5F7FB;
+  --secondary-foreground: var(--deep);
+  --accent: var(--peach);
+  --accent-foreground: var(--ink);
+  --muted: #F3F4F6;
   --muted-foreground: var(--soft);
 
   --radius: 1.5rem;
 }
 
 @theme inline {
-  --color-star: var(--star);
-  --color-navy: var(--navy);
+  --color-coral: var(--coral);
+  --color-coral-dark: var(--coral-dark);
+  --color-coral-light: var(--coral-light);
   --color-sky-soft: var(--sky);
-  --color-sun: var(--sun);
-  --color-whatsapp: var(--whatsapp);
-  --color-whatsapp-dark: var(--whatsapp-dark);
+  --color-deep: var(--deep);
+  --color-night: var(--night);
+  --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
-
-  /* Un color por programa, solo en etiquetas y tarjetas */
-  --color-cuna: #B0185A;
-  --color-cuna-soft: #FCE6EF;
-  --color-nido: #1A66A6;
-  --color-nido-soft: #E1EFFB;
-  --color-after: #0F6F7C;
-  --color-after-soft: #DDF3F4;
-  --color-verano: #A34700;
-  --color-verano-soft: #FFE8D1;
-  --color-estimulacion: #41690F;
-  --color-estimulacion-soft: #EDF5DA;
+  --color-peach: var(--peach);
+  --color-star: var(--star);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-dark: var(--whatsapp-dark);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,8 +58,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
-  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
-  --font-display: var(--font-fredoka), "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -70,7 +69,7 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-figtree), "Segoe UI", sans-serif;
+    font-family: var(--font-outfit), "Segoe UI", sans-serif;
     overflow-x: clip;
   }
 
@@ -78,12 +77,11 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-fredoka), "Trebuchet MS", sans-serif;
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 3px solid #1A66A6;
+    outline: 3px solid var(--deep);
     outline-offset: 2px;
   }
 }
@@ -98,14 +96,62 @@ summary::-webkit-details-marker {
     scroll-behavior: smooth;
   }
 
-  /* Entrada suave. Si el navegador no la admite, el contenido se ve igual, sin animación. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+  /* Aparición al hacer scroll. ScrollReveal pone data-shown; sin JavaScript todo se ve. */
+  [data-reveal] {
+    --reveal-from: translateY(28px);
+    transition: opacity 700ms ease-out, transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  [data-shown="false"] {
+    opacity: 0;
+    transform: var(--reveal-from);
+    transition: none;
+  }
+
+  @media (min-width: 768px) {
+    [data-reveal="left"] {
+      --reveal-from: translateX(-48px);
     }
 
+    [data-reveal="right"] {
+      --reveal-from: translateX(48px);
+    }
+  }
+
+  .ken-burns {
+    animation: ken-burns 18s ease-in-out infinite alternate;
+  }
+
+  .hero-fade {
+    animation: hero-fade 1600ms ease-in-out;
+  }
+
+  .hero-enter {
+    animation: hero-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .float {
+    animation: float 7s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .blob {
+    animation: blob 14s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .wave-sway {
+    animation: wave-sway 9s ease-in-out infinite alternate;
+  }
+
+  /* Botón de pausa de la portada */
+  [data-motion="paused"] :is(.ken-burns, .float, .blob, .wave-sway) {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
     .star-fill {
       animation: star-fill linear both;
       animation-timeline: view();
@@ -114,9 +160,52 @@ summary::-webkit-details-marker {
   }
 }
 
-@keyframes reveal {
+@keyframes ken-burns {
   from {
-    transform: translateY(12px);
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Solo se desplaza: el título se lee desde el primer instante. */
+@keyframes hero-enter {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(6px) rotate(-8deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+@keyframes blob {
+  from {
+    transform: translate(-16px, 10px) scale(0.96);
+  }
+  to {
+    transform: translate(20px, -14px) scale(1.06);
+  }
+}
+
+@keyframes wave-sway {
+  from {
+    transform: translateX(-2.5%);
+  }
+  to {
+    transform: translateX(2.5%);
   }
 }
 

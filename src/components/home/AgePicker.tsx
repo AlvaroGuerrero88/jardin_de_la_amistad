@@ -13,7 +13,7 @@ const ages = [
 ];
 
 const chip = (active: boolean) =>
-    cn("min-h-12 rounded-full border-2 px-5 font-semibold transition-colors", active ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy");
+    cn("min-h-12 rounded-full border-2 px-5 font-semibold transition-colors", active ? "border-coral bg-coral text-ink" : "border-gray-300 bg-white text-ink hover:border-coral");
 
 export function AgePicker() {
     const [age, setAge] = useState(ages[2]);

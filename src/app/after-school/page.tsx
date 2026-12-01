@@ -42,19 +42,19 @@ export default function AfterSchoolPage() {
                                     title: "Juego Libre Acompañado",
                                     desc: "Espacios preparados donde pueden explorar, crear y disfrutar según sus intereses.",
                                     icon: BookOpen,
-                                    color: "text-blue-600 bg-blue-100"
+                                    color: "text-blue-700 bg-blue-100"
                                 },
                                 {
                                     title: "Talleres Creativos",
                                     desc: "Pequeñas propuestas de arte, música, movimiento o cuentos.",
                                     icon: Music,
-                                    color: "text-pink-600 bg-pink-100"
+                                    color: "text-pink-700 bg-pink-100"
                                 },
                                 {
                                     title: "Socialización y Dinámicas Grupales",
                                     desc: "Momentos para compartir, esperar turnos, conversar y vincularse con otros niños.",
                                     icon: Users,
-                                    color: "text-yellow-600 bg-yellow-100"
+                                    color: "text-yellow-700 bg-yellow-100"
                                 }
                             ].map((item, i) => (
                                 <div key={i} className="flex items-start">
@@ -75,11 +75,11 @@ export default function AfterSchoolPage() {
                         <div className="space-y-4">
                             <div className="flex items-center justify-between bg-white p-4 rounded-lg shadow-sm">
                                 <span className="font-medium">Turno Tarde</span>
-                                <span className="text-green-600 font-bold">1:00 PM - 4:30 PM</span>
+                                <span className="text-green-700 font-bold">1:00 PM - 4:30 PM</span>
                             </div>
                             <div className="flex items-center justify-between bg-white p-4 rounded-lg shadow-sm">
                                 <span className="font-medium">Talleres Específicos</span>
-                                <span className="text-green-600 font-bold">Consultar</span>
+                                <span className="text-green-700 font-bold">Consultar</span>
                             </div>
                         </div>
                         <div className="mt-8">

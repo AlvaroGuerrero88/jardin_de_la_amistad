@@ -9,11 +9,11 @@ const social = "flex h-11 w-11 items-center justify-center rounded-full bg-white
 
 export function Footer() {
     return (
-        <footer className="bg-navy text-white">
+        <footer className="bg-deep text-white">
             <div className="mx-auto max-w-[1184px] px-5 pt-12 pb-32 md:px-8 md:pb-12">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
                     <div className="col-span-2 lg:col-span-1">
-                        <p className="font-display text-2xl font-semibold text-star">Jardín de la Amistad</p>
+                        <p className="text-2xl font-bold text-coral-light">Jardín de la Amistad</p>
                         <p className="mt-2 text-white/85">Educando con amor y excelencia. Desde 1991.</p>
                         <div className="mt-5 flex gap-3">
                             <a href="https://www.facebook.com/jardindelaamistad" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={social}><Facebook className="h-5 w-5" /></a>
@@ -27,7 +27,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <p className="font-display text-lg font-semibold text-star">Programas</p>
+                        <p className="text-lg font-bold text-coral-light">Programas</p>
                         <ul className="mt-2">
                             {PROGRAMS.map((program) => (
                                 <li key={program.name}><Link href={program.href} className={link}>{program.name}</Link></li>
@@ -36,7 +36,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <p className="font-display text-lg font-semibold text-star">Familias</p>
+                        <p className="text-lg font-bold text-coral-light">Familias</p>
                         <ul className="mt-2">
                             <li><Link href="/#admision" className={link}>Admisión 2027</Link></li>
                             <li><Link href="/ficha-inscripcion" className={link}>Ficha de inscripción</Link></li>
@@ -47,7 +47,7 @@ export function Footer() {
                     </div>
 
                     <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">
-                        <p className="font-display text-lg font-semibold text-star">Sedes</p>
+                        <p className="text-lg font-bold text-coral-light">Sedes</p>
                         {SEDES.map((sede) => (
                             <div key={sede.id}>
                                 <p className="font-semibold">{sede.name}</p>

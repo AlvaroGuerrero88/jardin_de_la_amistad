@@ -3,16 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-semibold transition-[transform,background-color,color] duration-200 ease-out hover:-translate-y-0.5 active:scale-[.98] motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-bold transition-[transform,background-color,color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:scale-[.98] motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-50",
     {
         variants: {
             variant: {
-                // Amarillo: navegar dentro del sitio
-                default: "bg-star text-navy hover:bg-[#F0B400]",
+                // Coral con texto oscuro (el blanco sobre coral no se lee bien): navegar dentro del sitio
+                default: "bg-coral text-ink shadow-md hover:bg-[#FF9068] hover:shadow-lg",
                 // Verde: siempre abre WhatsApp
-                whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-dark",
+                whatsapp: "bg-whatsapp text-white shadow-md hover:bg-whatsapp-dark hover:shadow-lg",
                 destructive: "bg-red-700 text-white hover:bg-red-800",
-                outline: "border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white",
+                outline: "border-2 border-coral bg-white text-coral-dark hover:bg-orange-50",
                 secondary:
                     "bg-secondary text-secondary-foreground hover:bg-secondary/80",
                 ghost: "hover:bg-accent hover:text-accent-foreground",
