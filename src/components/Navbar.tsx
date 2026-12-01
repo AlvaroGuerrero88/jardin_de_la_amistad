@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,9 @@ const navLinks = [
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const pathname = usePathname();
+    // Solo el inicio tiene una foto de fondo; en las demás páginas el fondo es claro.
+    const hasLightBackground = isScrolled || pathname !== "/";
 
     useEffect(() => {
         const handleScroll = () => {
@@ -58,8 +62,8 @@ export function Navbar() {
                             key={link.href}
                             href={link.href}
                             className={`
-                                px-4 py-2 rounded-full text-base font-bold transition-all hover:bg-white/20 hover:text-white
-                                ${isScrolled ? "text-gray-700 hover:text-primary hover:bg-primary/10" : "text-white drop-shadow-md"}
+                                px-4 py-2 rounded-full text-base font-bold transition-all
+                                ${hasLightBackground ? "text-gray-700 hover:text-primary hover:bg-primary/10" : "text-white drop-shadow-md hover:bg-white/20"}
                             `}
                         >
                             {link.name}

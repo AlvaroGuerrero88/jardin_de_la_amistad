@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { whatsappLink } from "@/lib/whatsapp";
 import { CheckCircle, Star } from "lucide-react";
 
 export default function CunaPage() {
@@ -24,7 +24,7 @@ export default function CunaPage() {
                             Un entorno seguro y amoroso diseñado para los primeros pasos de tu bebé. Estimulación temprana, cuidado personalizado y mucha ternura.
                         </p>
                         <Button asChild size="lg" className="bg-pink-500 hover:bg-pink-600">
-                            <Link href="/contacto">Solicitar Información</Link>
+                            <a href={whatsappLink("Hola, quiero información sobre el programa de Cuna")} target="_blank" rel="noopener noreferrer">Solicitar Información</a>
                         </Button>
                     </motion.div>
                 </div>

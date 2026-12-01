@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { whatsappLinkForPage } from "@/lib/whatsapp";
 import { Sun, Palette, Music, Tent, Microscope, Sparkles, Baby, Users, Footprints } from "lucide-react";
 
 export default function TalleresVeranoPage() {
@@ -32,9 +33,14 @@ export default function TalleresVeranoPage() {
                         <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                             En el Jardín de la Amistad hemos diseñado programas especiales para que los niños vivan un verano diferente: lleno de juego, creatividad, movimiento y descubrimiento. Cada experiencia ha sido pensada para acompañar su desarrollo integral, respetando sus tiempos y potenciando su curiosidad natural.
                         </p>
-                        <Button asChild size="lg" className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-8 text-lg shadow-lg hover:shadow-xl transition-all">
-                            <Link href="/contacto">Inscribirse Ahora</Link>
-                        </Button>
+                        <a
+                            href={whatsappLinkForPage("/talleres-verano")}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(buttonVariants({ size: "lg" }), "bg-orange-500 hover:bg-orange-600 text-white rounded-full px-8 text-lg shadow-lg hover:shadow-xl transition-all")}
+                        >
+                            Inscribirse Ahora
+                        </a>
                     </motion.div>
                 </div>
             </section>
@@ -57,7 +63,7 @@ export default function TalleresVeranoPage() {
                         >
                             <div className="inline-block transform -rotate-3 mb-6">
                                 <span className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg font-bold shadow-lg border-2 border-yellow-200">
-                                    ¡Edición 2027!
+                                    ¡Edición 2027! Enero – Febrero
                                 </span>
                             </div>
                             <h2 className="text-5xl md:text-7xl font-bold text-orange-500 mb-8 font-display leading-tight">
@@ -236,9 +242,14 @@ export default function TalleresVeranoPage() {
                     <p className="text-xl mb-8 text-orange-100">
                         Asegura el lugar de tu pequeño en nuestro programa de verano.
                     </p>
-                    <Button asChild size="lg" variant="secondary" className="bg-white text-orange-600 hover:bg-gray-100 rounded-full px-10 py-6 text-lg shadow-lg">
-                        <Link href="/contacto">Contactar Ahora</Link>
-                    </Button>
+                    <a
+                        href={whatsappLinkForPage("/talleres-verano")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "bg-white text-orange-600 hover:bg-gray-100 rounded-full px-10 py-6 text-lg shadow-lg")}
+                    >
+                        Contactar Ahora
+                    </a>
                 </motion.div>
             </Section>
         </div>

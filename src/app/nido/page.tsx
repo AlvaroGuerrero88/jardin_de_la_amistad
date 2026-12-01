@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { whatsappLink } from "@/lib/whatsapp";
 import { Palette, Music, Globe, Brain, Sun, Users, Apple, Footprints, BookOpen, Home } from "lucide-react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { useState } from "react";
@@ -32,7 +32,7 @@ export default function NidoPage() {
                             Potenciamos la curiosidad natural de los niños a través del juego, el arte y la exploración. Preparamos a tus hijos para el colegio y para la vida.
                         </p>
                         <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-                            <Link href="/contacto">Agendar Visita</Link>
+                            <a href={whatsappLink("Hola, quiero agendar una visita al Nido")} target="_blank" rel="noopener noreferrer">Agendar Visita</a>
                         </Button>
                     </motion.div>
                 </div>
@@ -270,7 +270,7 @@ export default function NidoPage() {
 
                         <div className="mt-10 pt-8 border-t border-gray-100 text-center">
                             <Button asChild size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6 rounded-xl">
-                                <Link href="/contacto">Agenda una Visita Hoy</Link>
+                                <a href={whatsappLink("Hola, quiero agendar una visita al Nido")} target="_blank" rel="noopener noreferrer">Agenda una Visita Hoy</a>
                             </Button>
                         </div>
                     </motion.div>

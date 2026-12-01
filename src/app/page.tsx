@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { whatsappLinkForPage } from "@/lib/whatsapp";
 import { Section } from "@/components/ui/section";
 import Link from "next/link";
 import { ArrowRight, Heart, BookOpen, Users, Clock, Baby, Sun, MapPin, Sparkles } from "lucide-react";
@@ -35,13 +37,14 @@ export default function Home() {
             </div>
 
             {/* CTA Button */}
-            <Button
-              asChild
-              size="lg"
-              className="text-lg bg-[#FF7F50] hover:bg-[#E06030] text-white px-8 py-6 h-auto rounded-full shadow-[0_0_20px_rgba(255,127,80,0.5)] hover:shadow-[0_0_30px_rgba(255,127,80,0.7)] hover:-translate-y-1 transition-all duration-300 border-2 border-white/20"
+            <a
+              href={whatsappLinkForPage("/")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }), "text-lg bg-[#FF7F50] hover:bg-[#E06030] text-white px-8 py-6 h-auto rounded-full shadow-[0_0_20px_rgba(255,127,80,0.5)] hover:shadow-[0_0_30px_rgba(255,127,80,0.7)] hover:-translate-y-1 transition-all duration-300 border-2 border-white/20")}
             >
-              <Link href="/contacto">¡Asegura tu lugar ahora!</Link>
-            </Button>
+              ¡Asegura tu lugar ahora!
+            </a>
           </motion.div>
         </div>
 

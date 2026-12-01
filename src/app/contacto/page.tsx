@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { WHATSAPP_NUMBERS, whatsappLink } from "@/lib/whatsapp";
 
 export default function ContactPage() {
     return (
@@ -31,6 +33,31 @@ export default function ContactPage() {
             </section>
 
             <Section>
+                {/* WhatsApp por sede */}
+                <div className="max-w-3xl mx-auto mb-16 text-center">
+                    <h2 className="text-2xl font-bold mb-6">Escríbenos por WhatsApp</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a
+                            href={whatsappLink("Hola, quiero información sobre la Sede Miraflores", WHATSAPP_NUMBERS.miraflores)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-3 rounded-2xl bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 shadow-md transition-colors"
+                        >
+                            <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
+                            Sede Miraflores
+                        </a>
+                        <a
+                            href={whatsappLink("Hola, quiero información sobre la Sede Las Palomas", WHATSAPP_NUMBERS.lasPalomas)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-3 rounded-2xl bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 shadow-md transition-colors"
+                        >
+                            <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
+                            Sede Las Palomas
+                        </a>
+                    </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                     {/* Contact Info */}
                     <motion.div
@@ -133,6 +160,10 @@ export default function ContactPage() {
                         className="bg-gray-50 p-8 rounded-2xl"
                     >
                         <h2 className="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
+                        <p id="aviso-formulario" className="mb-6 rounded-lg bg-yellow-100 text-yellow-900 px-4 py-3 text-sm">
+                            Este formulario no está disponible por el momento. Por favor, escríbenos por WhatsApp.
+                        </p>
+                        {/* Al conectar el formulario: quitar el aviso y el "disabled" del botón */}
                         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -170,7 +201,7 @@ export default function ContactPage() {
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
                                 <textarea rows={4} className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="¿En qué podemos ayudarte?" />
                             </div>
-                            <Button type="submit" className="w-full">Enviar Mensaje</Button>
+                            <Button type="submit" disabled aria-describedby="aviso-formulario" className="w-full">Enviar Mensaje</Button>
                         </form>
                     </motion.div>
                 </div>

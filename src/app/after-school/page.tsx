@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { whatsappLink } from "@/lib/whatsapp";
 import { Clock, BookOpen, Music, Users } from "lucide-react";
 
 export default function AfterSchoolPage() {
@@ -24,7 +24,7 @@ export default function AfterSchoolPage() {
                             Un espacio pensado para acompañar a nuestros niños y niñas del nido durante la tarde, en un ambiente seguro, cálido y con propuestas acordes a su etapa.
                         </p>
                         <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
-                            <Link href="/contacto">Consultar Horarios</Link>
+                            <a href={whatsappLink("Hola, quiero consultar los horarios de After School")} target="_blank" rel="noopener noreferrer">Consultar Horarios</a>
                         </Button>
                     </motion.div>
                 </div>
