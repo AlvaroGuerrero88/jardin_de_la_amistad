@@ -30,7 +30,7 @@ export default function Home() {
             {/* Admission Block */}
             <div className="bg-white/95 backdrop-blur-sm border-2 border-white/50 px-8 py-3 rounded-xl shadow-2xl mb-6 transform hover:scale-105 transition-transform duration-300">
               <h1 className="text-2xl md:text-4xl font-bold text-primary tracking-wide font-display">
-                Cupos limitados – Admisión 2026
+                Cupos limitados – Admisión 2027
               </h1>
             </div>
 
@@ -237,7 +237,7 @@ export default function Home() {
                 <div className="flex justify-center mb-10">
                   <img
                     src="/images/active-learning-logo.png"
-                    alt="Active Learning Logo"
+                    alt="Logo de Active Learning"
                     className="h-24 md:h-28 object-contain hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -338,19 +338,19 @@ export default function Home() {
               </div>
             </ScrollAnimation>
 
-            {/* Sede Palomas */}
+            {/* Sede Las Palomas */}
             <ScrollAnimation direction="right">
               <div className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
                 <div className="h-64 overflow-hidden relative group">
                   <img
                     src="/images/sedes/palomas.jpg"
-                    alt="Sede Palomas"
+                    alt="Sede Las Palomas"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div className="p-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Sede Palomas</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Sede Las Palomas</h3>
                   <p className="text-gray-600 mb-6 flex items-start gap-2">
                     <MapPin className="h-5 w-5 text-green-500 flex-shrink-0 mt-1" />
                     Calle Las Palomas 213, Surquillo

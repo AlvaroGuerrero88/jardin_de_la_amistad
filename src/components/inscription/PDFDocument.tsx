@@ -123,7 +123,7 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                         but usually relative works in browser-generated blob scenarios if served from same origin */}
                     <Image src="/logo.png" style={styles.logo} />
                     <View style={styles.headerContent}>
-                        <Text style={styles.title}>FICHA DE MATRÍCULA 2026</Text>
+                        <Text style={styles.title}>FICHA DE MATRÍCULA 2027</Text>
                         <Text style={{ fontSize: 10 }}>Nido Jardín de la Amistad</Text>
                     </View>
                 </View>

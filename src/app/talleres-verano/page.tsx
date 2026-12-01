@@ -57,7 +57,7 @@ export default function TalleresVeranoPage() {
                         >
                             <div className="inline-block transform -rotate-3 mb-6">
                                 <span className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg font-bold shadow-lg border-2 border-yellow-200">
-                                    ¡Edición 2026!
+                                    ¡Edición 2027!
                                 </span>
                             </div>
                             <h2 className="text-5xl md:text-7xl font-bold text-orange-500 mb-8 font-display leading-tight">

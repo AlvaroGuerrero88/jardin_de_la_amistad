@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram, Phone, Mail, MapPin } from "lucide-react";
+import { CurrentYear } from "@/components/CurrentYear";
 
 export function Footer() {
     return (
@@ -55,8 +56,13 @@ export function Footer() {
                             </li>
                         </ul>
                         <div className="flex space-x-4 mt-4">
-                            <Link href="#" className="text-[#FF7F50] hover:text-[#FF7F50]/80 transition-colors"><Facebook className="h-6 w-6" /></Link>
-                            <Link href="#" className="text-[#FF7F50] hover:text-[#FF7F50]/80 transition-colors"><Instagram className="h-6 w-6" /></Link>
+                            <a href="https://www.facebook.com/jardindelaamistad" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[#FF7F50] hover:text-[#FF7F50]/80 transition-colors"><Facebook className="h-6 w-6" /></a>
+                            <a href="https://www.instagram.com/nidojardindelaamistad/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#FF7F50] hover:text-[#FF7F50]/80 transition-colors"><Instagram className="h-6 w-6" /></a>
+                            <a href="https://www.tiktok.com/@nidojardindelaamistad" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-[#FF7F50] hover:text-[#FF7F50]/80 transition-colors">
+                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -65,7 +71,13 @@ export function Footer() {
                 <div className="w-full h-px bg-white/10 my-8" />
 
                 <div className="text-center text-gray-400 text-sm">
-                    © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Nido Jardín de la Amistad. Todos los derechos reservados.
+                    © <CurrentYear serverYear={new Date().getFullYear()} /> Nido Jardín de la Amistad. Todos los derechos reservados.
+                </div>
+                <div className="text-center text-gray-400 text-xs mt-3">
+                    Powered by{" "}
+                    <a href="https://www.agentumlabs.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                        Agentum Labs
+                    </a>
                 </div>
             </div>
         </footer>

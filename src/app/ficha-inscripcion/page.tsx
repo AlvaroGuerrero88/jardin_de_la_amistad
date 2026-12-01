@@ -15,7 +15,7 @@ export default function FichaInscripcionPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-3xl md:text-5xl font-bold mb-4 font-display"
                     >
-                        Ficha de Inscripción 2026
+                        Ficha de Inscripción 2027
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0 }}
