@@ -1,5 +1,5 @@
-import { Document, Page, Text, View, StyleSheet, Image, Font } from "@react-pdf/renderer";
-import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
+import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
+import { InscriptionData, ParentData } from "@/lib/schemas/inscriptionSchema";
 
 const styles = StyleSheet.create({
     page: {
@@ -116,6 +116,8 @@ const Field = ({ label, value, width = '100%' }: { label: string, value?: string
 );
 
 export function InscriptionPDF({ data }: PDFDocumentProps) {
+    const hasSecondGuardian = Object.values(data.guardian2 ?? {}).some(Boolean) || Boolean(data.signatures?.guardian2Signature);
+
     return (
         <Document>
             <Page size="A4" style={styles.page}>
@@ -176,18 +178,18 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                     </View>
                 </View>
 
-                {/* 3 & 4. DATOS DE LOS PADRES */}
+                {/* 3 & 4. DATOS DE LOS APODERADOS */}
                 <View>
-                    <Text style={styles.sectionTitle}>3. DATOS DEL PADRE</Text>
-                    <ParentFields data={data.father} />
+                    <Text style={styles.sectionTitle}>3. APODERADO PRINCIPAL</Text>
+                    <ParentFields data={data.guardian1} />
                 </View>
                 <View>
-                    <Text style={styles.sectionTitle}>4. DATOS DE LA MADRE</Text>
-                    <ParentFields data={data.mother} />
+                    <Text style={styles.sectionTitle}>4. SEGUNDO APODERADO</Text>
+                    {hasSecondGuardian && data.guardian2 ? <ParentFields data={data.guardian2} /> : <Text>No se registró un segundo apoderado.</Text>}
                 </View>
 
                 {/* 5. DATOS PERSONALES DEL ALUMNO */}
-                <View wrap={false}>
+                <View break>
                     <Text style={styles.sectionTitle}>5. DATOS PERSONALES DEL ALUMNO</Text>
 
                     <Text style={styles.subTitle}>5.1 Embarazo y Parto</Text>
@@ -236,17 +238,19 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                 {/* Firmas */}
                 <View style={styles.signatureSection} wrap={false}>
                     <View style={styles.signatureBox}>
-                        {data.signatures?.fatherSignature && (
-                            <Image src={data.signatures.fatherSignature} style={styles.signatureImage} />
+                        {data.signatures?.guardian1Signature && (
+                            <Image src={data.signatures.guardian1Signature} style={styles.signatureImage} />
                         )}
-                        <Text>Firma del Padre</Text>
+                        <Text>Firma del apoderado principal</Text>
                     </View>
-                    <View style={styles.signatureBox}>
-                        {data.signatures?.motherSignature && (
-                            <Image src={data.signatures.motherSignature} style={styles.signatureImage} />
-                        )}
-                        <Text>Firma de la Madre</Text>
-                    </View>
+                    {hasSecondGuardian && (
+                        <View style={styles.signatureBox}>
+                            {data.signatures?.guardian2Signature && (
+                                <Image src={data.signatures.guardian2Signature} style={styles.signatureImage} />
+                            )}
+                            <Text>Firma del segundo apoderado</Text>
+                        </View>
+                    )}
                 </View>
 
                 <Text style={{ position: 'absolute', bottom: 20, left: 30, right: 30, textAlign: 'center', fontSize: 8, color: '#999' }}>
@@ -257,17 +261,20 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
     );
 }
 
-const ParentFields = ({ data }: { data: any }) => (
+const ParentFields = ({ data }: { data: ParentData }) => (
     <View style={{ marginBottom: 4 }}>
         <View style={styles.row}>
             <Field label="Apellidos y Nombres" value={data.fullName} width="60%" />
             <Field label="Celular" value={data.mobilePhone} width="40%" />
         </View>
         <View style={styles.row}>
-            <Field label="Fecha Nac." value={data.birthDate} width="25%" />
-            <Field label="Edad" value={data.age} width="25%" />
-            <Field label="DNI" value={data.dni} width="25%" />
-            <Field label="Est. Civil" value={data.civilStatus} width="25%" />
+            <Field label="Parentesco" value={data.relationship} width="33%" />
+            <Field label="Fecha Nac." value={data.birthDate} width="33%" />
+            <Field label="Edad" value={data.age} width="33%" />
+        </View>
+        <View style={styles.row}>
+            <Field label="DNI" value={data.dni} width="50%" />
+            <Field label="Est. Civil" value={data.civilStatus} width="50%" />
         </View>
         <View style={styles.row}>
             <Field label="Nacionalidad" value={data.nationality} width="33%" />

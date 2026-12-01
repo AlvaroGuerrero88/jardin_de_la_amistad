@@ -4,7 +4,7 @@ import type { InscriptionData } from "@/lib/schemas/inscriptionSchema";
 // - el borrador automático vive solo en la pestaña (sobrevive a una recarga);
 // - solo queda en el dispositivo si la familia toca "Guardar progreso", y caduca;
 // - las firmas nunca se guardan.
-const KEY = "ficha-inscripcion-2027";
+const KEY = "ficha-inscripcion-2027-v2";
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface InscriptionDraft {
@@ -14,11 +14,11 @@ export interface InscriptionDraft {
 }
 
 function makeDraft(step: number, data: InscriptionData): string {
-    const { student, important, father, mother, personal } = data;
+    const { student, important, guardian1, guardian2, personal } = data;
     const draft: InscriptionDraft = {
         step,
         savedAt: Date.now(),
-        data: { student, important, father, mother, personal },
+        data: { student, important, guardian1, guardian2, personal },
     };
     return JSON.stringify(draft);
 }

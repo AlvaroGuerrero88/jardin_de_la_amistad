@@ -26,11 +26,12 @@ export const importantInfoSchema = z.object({
         name: z.string().min(3, "Obligatorio"),
         phone: z.string().min(9, "Obligatorio"),
     }),
-    paymentResponsible: z.string({ error: "Seleccione responsable" }).refine((val) => ["Papá", "Mamá"].includes(val), { message: "Seleccione responsable" }),
+    paymentResponsible: z.string({ error: "Seleccione responsable" }).refine((val) => ["Papá", "Mamá", "Otro apoderado"].includes(val), { message: "Seleccione responsable" }),
 });
 
 export const parentSchema = z.object({
     fullName: z.string().min(5, "Obligatorio"),
+    relationship: z.string().min(1, "Seleccione parentesco"),
     birthDate: z.string().optional(),
     age: z.string().optional(),
     dni: z.string().length(8, "8 dígitos"),
@@ -48,6 +49,17 @@ export const parentSchema = z.object({
     languages: z.string().optional(),
     religion: z.string().optional(),
 });
+
+// Segundo apoderado: todo es opcional. Solo se revisa el formato de lo que se llegue a escribir.
+export const optionalParentSchema = parentSchema.extend({
+    fullName: z.string().optional(),
+    relationship: z.string().optional(),
+    dni: z.string().length(8, "8 dígitos").or(z.literal("")).optional(),
+    mobilePhone: z.string().min(9, "9 dígitos").or(z.literal("")).optional(),
+    email: z.string().email("Inválido").or(z.literal("")).optional(),
+});
+
+export type ParentData = z.infer<typeof optionalParentSchema>;
 
 // Point 5: Personal Data
 export const personalDataSchema = z.object({
@@ -81,15 +93,15 @@ export const personalDataSchema = z.object({
 });
 
 export const signatureSchema = z.object({
-    fatherSignature: z.string().optional(),
-    motherSignature: z.string().optional(),
+    guardian1Signature: z.string().optional(),
+    guardian2Signature: z.string().optional(),
 });
 
 export const inscriptionSchema = z.object({
     student: studentSchema,
     important: importantInfoSchema,
-    father: parentSchema,
-    mother: parentSchema,
+    guardian1: parentSchema,
+    guardian2: optionalParentSchema.optional(),
     personal: personalDataSchema,
     signatures: signatureSchema,
 });

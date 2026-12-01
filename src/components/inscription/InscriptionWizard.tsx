@@ -18,7 +18,7 @@ import { Check, ChevronRight, ChevronLeft, Save } from "lucide-react";
 const steps: { id: number; title: string; short: string; fields: FieldPath<InscriptionData>[] }[] = [
     { id: 1, title: "Datos del alumno", short: "Alumno", fields: ["student"] },
     { id: 2, title: "Información importante", short: "Importante", fields: ["important"] },
-    { id: 3, title: "Padre y madre", short: "Padres", fields: ["father", "mother"] },
+    { id: 3, title: "Apoderados", short: "Apoderados", fields: ["guardian1", "guardian2"] },
     { id: 4, title: "Desarrollo y salud", short: "Salud", fields: ["personal"] },
     { id: 5, title: "Firmas", short: "Firmas", fields: [] },
 ];
@@ -35,6 +35,7 @@ export function InscriptionWizard() {
     const [unsignedWarning, setUnsignedWarning] = useState(false);
     const [notice, setNotice] = useState("");
     const [hasDraft, setHasDraft] = useState(false);
+    const [showSecondGuardian, setShowSecondGuardian] = useState(false);
     const [confirmClear, setConfirmClear] = useState(false);
     const topRef = useRef<HTMLDivElement>(null);
     const currentStepRef = useRef(1);
@@ -52,6 +53,7 @@ export function InscriptionWizard() {
             const saved = loadDraft();
             if (!saved) return;
             methods.reset(saved.draft.data as InscriptionData);
+            setShowSecondGuardian(Object.values(saved.draft.data.guardian2 ?? {}).some(Boolean));
             const step = Math.min(Math.max(Number(saved.draft.step) || 1, 1), SIGNATURES_STEP);
             currentStepRef.current = step;
             setCurrentStep(step);
@@ -65,7 +67,7 @@ export function InscriptionWizard() {
         const subscription = methods.watch((values) => {
             autosaveInTab(currentStepRef.current, methods.getValues());
             setHasErrors(false);
-            if (values.signatures?.fatherSignature && values.signatures?.motherSignature) setUnsignedWarning(false);
+            if (values.signatures?.guardian1Signature) setUnsignedWarning(false);
         });
         return () => subscription.unsubscribe();
     }, [methods]);
@@ -91,8 +93,7 @@ export function InscriptionWizard() {
         }
 
         if (currentStep === SIGNATURES_STEP && !unsignedWarning) {
-            const { fatherSignature, motherSignature } = methods.getValues("signatures") ?? {};
-            if (!fatherSignature || !motherSignature) {
+            if (!methods.getValues("signatures.guardian1Signature")) {
                 setUnsignedWarning(true);
                 return;
             }
@@ -167,8 +168,14 @@ export function InscriptionWizard() {
                         {currentStep === 2 && <StepImportantInfo />}
                         {currentStep === 3 && (
                             <div className="space-y-10">
-                                <StepParentData type="father" title="3.1. DATOS DEL PADRE" />
-                                <StepParentData type="mother" title="3.2. DATOS DE LA MADRE" />
+                                <StepParentData type="guardian1" title="Apoderado principal" />
+                                {showSecondGuardian ? (
+                                    <StepParentData type="guardian2" title="Segundo apoderado" />
+                                ) : (
+                                    <Button type="button" variant="outline" onClick={() => setShowSecondGuardian(true)} className="w-full h-auto min-h-12 py-3 whitespace-normal border-gray-300 text-gray-700 rounded-full">
+                                        Agregar segundo apoderado (opcional)
+                                    </Button>
+                                )}
                             </div>
                         )}
                         {currentStep === 4 && <StepStudentPersonalData />}
@@ -187,7 +194,7 @@ export function InscriptionWizard() {
                         )}
                         {unsignedWarning && (
                             <p className="rounded-xl bg-yellow-100 text-yellow-900 px-4 py-3 text-sm font-medium">
-                                Falta al menos una firma. Puedes firmar arriba o continuar y firmar a mano la ficha impresa.
+                                Falta la firma del apoderado principal. Puedes firmar arriba o continuar y firmar a mano la ficha impresa.
                             </p>
                         )}
                         {notice && <p className="rounded-xl bg-green-50 text-green-900 px-4 py-3 text-sm font-medium">{notice}</p>}

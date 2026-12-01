@@ -11,7 +11,7 @@ export function Footer() {
                     <div>
                         <h3 className="text-xl font-bold mb-4 text-[#FF7F50]">Jardín de la Amistad</h3>
                         <p className="text-gray-300 font-medium">
-                            Educando con amor y excelencia desde hace más de 30 años.
+                            Educando con amor y excelencia. Desde 1991.
                         </p>
                     </div>
 

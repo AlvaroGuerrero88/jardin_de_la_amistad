@@ -74,7 +74,7 @@ export function StepImportantInfo() {
                 <h3 className="text-lg font-bold text-red-500 flex items-center">
                     🚑 Contacto de Emergencia
                 </h3>
-                <p className="text-sm text-gray-500 italic mb-2">Familiar cercano (no padres).</p>
+                <p className="text-sm text-gray-500 italic mb-2">Familiar cercano (no los apoderados).</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -98,7 +98,7 @@ export function StepImportantInfo() {
                 </h3>
                 <div className="space-y-2">
                     <label className="text-sm font-medium text-gray-700 block">Marque al responsable:</label>
-                    <div className="flex gap-6 mt-2">
+                    <div className="flex flex-wrap gap-x-6 mt-2">
                         <label className="flex items-center gap-2 min-h-11 cursor-pointer">
                             <input type="radio" value="Papá" {...register("important.paymentResponsible")} className="w-5 h-5 text-orange-600" />
                             <span>Papá</span>
@@ -106,6 +106,10 @@ export function StepImportantInfo() {
                         <label className="flex items-center gap-2 min-h-11 cursor-pointer">
                             <input type="radio" value="Mamá" {...register("important.paymentResponsible")} className="w-5 h-5 text-orange-600" />
                             <span>Mamá</span>
+                        </label>
+                        <label className="flex items-center gap-2 min-h-11 cursor-pointer">
+                            <input type="radio" value="Otro apoderado" {...register("important.paymentResponsible")} className="w-5 h-5 text-orange-600" />
+                            <span>Otro apoderado</span>
                         </label>
                     </div>
                     {errors.important?.paymentResponsible && <p className="text-red-600 text-sm font-medium">{errors.important.paymentResponsible.message}</p>}

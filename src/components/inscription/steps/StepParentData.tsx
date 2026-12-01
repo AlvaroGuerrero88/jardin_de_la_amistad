@@ -4,8 +4,8 @@ import { useFormContext, useFormState } from "react-hook-form";
 import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
 
 interface StepParentDataProps {
-    type: "father" | "mother";
-    title?: string;
+    type: "guardian1" | "guardian2";
+    title: string;
 }
 
 export function StepParentData({ type, title }: StepParentDataProps) {
@@ -14,15 +14,14 @@ export function StepParentData({ type, title }: StepParentDataProps) {
 
     const { register, control } = useFormContext<InscriptionData>();
     const { errors } = useFormState({ control });
-    const prefix = type; // "father" or "mother"
-    const displayTitle = title || (type === "father" ? "Datos del Padre" : "Datos de la Madre");
-    const icon = type === "father" ? "👨" : "👩";
+    const prefix = type;
+    const optional = type === "guardian2";
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex items-center gap-2 mb-4 border-b border-gray-100 pb-2">
-                <span className="text-2xl">{icon}</span>
-                <h3 className="text-xl font-bold text-gray-800">{displayTitle}</h3>
+            <div className="mb-4 border-b border-gray-100 pb-2">
+                <h3 className="text-xl font-bold text-gray-800">{title}</h3>
+                {optional && <p className="text-sm text-gray-600">Todos estos datos son opcionales.</p>}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -30,6 +29,20 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                     <label htmlFor={`${prefix}.fullName`} className="text-sm font-medium text-gray-700">Apellidos y Nombres</label>
                     <input id={`${prefix}.fullName`} {...register(`${prefix}.fullName`)} className="w-full p-3 border border-gray-300 rounded-md" />
                     {errors[prefix]?.fullName && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.fullName?.message}</p>}
+                </div>
+
+                <div className="space-y-2 md:col-span-2">
+                    <label htmlFor={`${prefix}.relationship`} className="text-sm font-medium text-gray-700">Parentesco con el alumno</label>
+                    <select id={`${prefix}.relationship`} {...register(`${prefix}.relationship`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
+                        <option value="">Seleccione</option>
+                        <option value="Mamá">Mamá</option>
+                        <option value="Papá">Papá</option>
+                        <option value="Abuela / Abuelo">Abuela / Abuelo</option>
+                        <option value="Tía / Tío">Tía / Tío</option>
+                        <option value="Tutor(a) legal">Tutor(a) legal</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    {errors[prefix]?.relationship && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.relationship?.message}</p>}
                 </div>
 
                 <div className="space-y-2">
