@@ -224,7 +224,7 @@ export default function NidoPage() {
                                     title: "PROGRAMA DE JUEGOS COLECTIVOS",
                                     content: "En el programa de juegos colectivos los niños aprenden a coordinar puntos de vista, desarrollan la tolerancia a la frustración y capacidades para la democracia dentro de un contexto socioemocional seguro. A diferencia del juego libre o individual, los juegos colectivos implican el seguimiento de reglas y llegar a acuerdos. Estos juegos resultan muy retadores para los niños pequeños pues se caracterizan por un pensamiento egocéntrico. De esta manera, los niños del Jardín de la Amistad tienen oportunidades para desarrollar un pensamiento más descentrado, más socializado y más coordinado.",
                                     icon: "🤝",
-                                    color: "bg-green-100 text-green-700"
+                                    color: "bg-green-100 text-green-800"
                                 },
                                 {
                                     title: "PROGRAMA DE MATEMÁTICA",
