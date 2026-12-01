@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
-import { whatsappLink } from "@/lib/whatsapp";
+import { WhatsAppCTA } from "@/components/WhatsAppProvider";
 import { Palette, Music, Globe, Brain, Sun, Users, Apple, Footprints, BookOpen, Home } from "lucide-react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { useState } from "react";
@@ -31,9 +30,7 @@ export default function NidoPage() {
                         <p className="text-xl text-gray-600 mb-8">
                             Potenciamos la curiosidad natural de los niños a través del juego, el arte y la exploración. Preparamos a tus hijos para el colegio y para la vida.
                         </p>
-                        <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-                            <a href={whatsappLink("Hola, quiero agendar una visita al Nido")} target="_blank" rel="noopener noreferrer">Agendar Visita</a>
-                        </Button>
+                        <WhatsAppCTA message="Hola, quiero agendar una visita al Nido">Agendar Visita</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>
@@ -269,9 +266,7 @@ export default function NidoPage() {
                         </Accordion>
 
                         <div className="mt-10 pt-8 border-t border-gray-100 text-center">
-                            <Button asChild size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6 rounded-xl">
-                                <a href={whatsappLink("Hola, quiero agendar una visita al Nido")} target="_blank" rel="noopener noreferrer">Agenda una Visita Hoy</a>
-                            </Button>
+                            <WhatsAppCTA className="w-full" message="Hola, quiero agendar una visita al Nido">Agenda una Visita Hoy</WhatsAppCTA>
                         </div>
                     </motion.div>
                 </div>

@@ -1,23 +1,25 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappLinkForPage } from "@/lib/whatsapp";
+import { WhatsAppCTA } from "@/components/WhatsAppProvider";
+import { messageForPage } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 
 export function WhatsAppButton() {
     const pathname = usePathname();
-
-    // z-[110]: por encima del footer, que usa z-[100].
     // En la ficha, en celular taparía los campos: allí el enlace va dentro del formulario.
+    const hiddenOnMobile = pathname === "/ficha-inscripcion";
+
     return (
-        <a
-            href={whatsappLinkForPage(pathname)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Escríbenos por WhatsApp"
-            className={`fixed bottom-5 right-5 z-[110] ${pathname === "/ficha-inscripcion" ? "hidden md:flex" : "flex"} h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4965]`}
+        <div
+            className={cn(
+                "fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] md:inset-x-auto md:right-6 md:bottom-6 md:border-0 md:bg-transparent md:p-0",
+                hiddenOnMobile && "hidden md:block"
+            )}
         >
-            <WhatsAppIcon className="h-8 w-8" />
-        </a>
+            <WhatsAppCTA message={messageForPage(pathname)} className="w-full md:w-auto md:shadow-lg">
+                Escríbenos por WhatsApp
+            </WhatsAppCTA>
+        </div>
     );
 }

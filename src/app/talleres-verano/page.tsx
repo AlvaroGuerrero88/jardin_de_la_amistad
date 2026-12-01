@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { whatsappLinkForPage } from "@/lib/whatsapp";
+import { WhatsAppCTA } from "@/components/WhatsAppProvider";
+import { messageForPage } from "@/lib/whatsapp";
 import { Sun, Palette, Music, Tent, Microscope, Sparkles, Baby, Users, Footprints } from "lucide-react";
 
 export default function TalleresVeranoPage() {
@@ -33,14 +32,7 @@ export default function TalleresVeranoPage() {
                         <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                             En el Jardín de la Amistad hemos diseñado programas especiales para que los niños vivan un verano diferente: lleno de juego, creatividad, movimiento y descubrimiento. Cada experiencia ha sido pensada para acompañar su desarrollo integral, respetando sus tiempos y potenciando su curiosidad natural.
                         </p>
-                        <a
-                            href={whatsappLinkForPage("/talleres-verano")}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={cn(buttonVariants({ size: "lg" }), "bg-orange-500 hover:bg-orange-600 text-white rounded-full px-8 text-lg shadow-lg hover:shadow-xl transition-all")}
-                        >
-                            Inscribirse Ahora
-                        </a>
+                        <WhatsAppCTA message={messageForPage("/talleres-verano")}>Inscribirse Ahora</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>
@@ -52,21 +44,21 @@ export default function TalleresVeranoPage() {
                 <div className="absolute bottom-20 left-10 text-5xl animate-pulse opacity-60">🏖️</div>
                 <div className="absolute top-1/3 left-1/4 text-6xl animate-bounce opacity-40 blur-sm">☀️</div>
 
-                <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+                <div className="mx-auto relative z-10 max-w-6xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         {/* Left Column: Text & Fun */}
                         <motion.div
                             initial={{ opacity: 0, x: -50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="text-center md:text-left"
+                            className="min-w-0 text-center md:text-left"
                         >
                             <div className="inline-block transform -rotate-3 mb-6">
                                 <span className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg font-bold shadow-lg border-2 border-yellow-200">
                                     ¡Edición 2027! Enero – Febrero
                                 </span>
                             </div>
-                            <h2 className="text-5xl md:text-7xl font-bold text-orange-500 mb-8 font-display leading-tight">
+                            <h2 className="text-4xl md:text-7xl font-bold text-orange-500 mb-8 font-display leading-tight">
                                 ¡Un verano <br />
                                 <span className="text-purple-600 relative">
                                     inolvidable!
@@ -94,12 +86,12 @@ export default function TalleresVeranoPage() {
                             transition={{ type: "spring", bounce: 0.4 }}
                             className="flex justify-center md:justify-end"
                         >
-                            <div className="relative inline-block">
+                            <div className="relative w-full max-w-[300px] md:w-auto md:max-w-none">
                                 {/* Creative Frame */}
                                 <div className="absolute -inset-4 bg-yellow-300 rounded-[3rem] rotate-3 opacity-70 blur-sm"></div>
                                 <div className="absolute -inset-4 bg-orange-300 rounded-[3rem] -rotate-2 opacity-70 blur-sm"></div>
 
-                                <div className="relative w-[300px] md:w-[320px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl transform hover:rotate-1 transition-transform duration-500 bg-black">
+                                <div className="relative w-[min(300px,100%)] md:w-[320px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl transform hover:rotate-1 transition-transform duration-500 bg-black">
                                     <iframe
                                         className="w-full h-full"
                                         src="https://www.youtube.com/embed/uRQCE0yPtIQ"
@@ -242,14 +234,7 @@ export default function TalleresVeranoPage() {
                     <p className="text-xl mb-8 text-orange-100">
                         Asegura el lugar de tu pequeño en nuestro programa de verano.
                     </p>
-                    <a
-                        href={whatsappLinkForPage("/talleres-verano")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "bg-white text-orange-600 hover:bg-gray-100 rounded-full px-10 py-6 text-lg shadow-lg")}
-                    >
-                        Contactar Ahora
-                    </a>
+                    <WhatsAppCTA message={messageForPage("/talleres-verano")}>Contactar Ahora</WhatsAppCTA>
                 </motion.div>
             </Section>
         </div>

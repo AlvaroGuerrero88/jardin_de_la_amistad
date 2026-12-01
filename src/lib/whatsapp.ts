@@ -5,6 +5,27 @@ export const WHATSAPP_NUMBERS = {
     lasPalomas: "51902159500",
 };
 
+export const SEDES = [
+    {
+        id: "miraflores",
+        name: "Miraflores",
+        address: "General Suárez 1310, Miraflores",
+        whatsapp: WHATSAPP_NUMBERS.miraflores,
+        phones: ["905 455 922"],
+        map: "https://maps.app.goo.gl/EcPFAqU61mAs9v678",
+        image: "/images/sedes/miraflores.jpg",
+    },
+    {
+        id: "las-palomas",
+        name: "Las Palomas",
+        address: "Las Palomas 213, Surquillo",
+        whatsapp: WHATSAPP_NUMBERS.lasPalomas,
+        phones: ["01 304 2922", "902 159 500"],
+        map: "https://maps.app.goo.gl/FkLHW4pyck1sAtfr5",
+        image: "/images/sedes/palomas.jpg",
+    },
+] as const;
+
 // Mensaje prellenado de cada página.
 const MESSAGES: Record<string, string> = {
     "/": "Hola, quiero información sobre la Admisión 2027",
@@ -21,6 +42,6 @@ export function whatsappLink(message: string, number = WHATSAPP_NUMBERS.principa
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-export function whatsappLinkForPage(path: string) {
-    return whatsappLink(MESSAGES[path] ?? DEFAULT_MESSAGE);
+export function messageForPage(path: string) {
+    return MESSAGES[path] ?? DEFAULT_MESSAGE;
 }

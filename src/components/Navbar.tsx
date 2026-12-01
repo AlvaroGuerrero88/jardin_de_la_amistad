@@ -1,116 +1,107 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { PROGRAMS } from "@/lib/programs";
+import { cn } from "@/lib/utils";
 
-const navLinks = [
-    { name: "Inicio", href: "/" },
-    { name: "Cuna", href: "/cuna" },
-    { name: "Nido", href: "/nido" },
-    { name: "After School", href: "/after-school" },
-    { name: "Verano", href: "/talleres-verano" },
-    { name: "Inscripción", href: "/ficha-inscripcion" },
+const INTRANET = "https://jardindelaamistad.sieweb.com.pe/sistema/login";
+
+const links = [
+    { name: "Admisión", href: "/#admision" },
+    { name: "Nosotros", href: "/#nosotros" },
     { name: "Contacto", href: "/contacto" },
-    { name: "Blog", href: "/blog" },
 ];
 
 export function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-    const pathname = usePathname();
-    // Solo el inicio tiene una foto de fondo; en las demás páginas el fondo es claro.
-    const hasLightBackground = isScrolled || pathname !== "/";
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [programsOpen, setProgramsOpen] = useState(false);
+    const headerRef = useRef<HTMLElement>(null);
 
+    // Cerrar con Escape o al tocar fuera.
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
+        const closeAll = () => {
+            setMenuOpen(false);
+            setProgramsOpen(false);
         };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeAll();
+        const onPointer = (event: PointerEvent) => {
+            if (!headerRef.current?.contains(event.target as Node)) closeAll();
+        };
+        document.addEventListener("keydown", onKey);
+        document.addEventListener("pointerdown", onPointer);
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            document.removeEventListener("pointerdown", onPointer);
+        };
     }, []);
 
+    const closeMenus = () => {
+        setMenuOpen(false);
+        setProgramsOpen(false);
+    };
+
+    const desktopLink = "flex min-h-11 items-center rounded-full px-4 font-semibold text-navy hover:bg-sun";
+    const mobileLink = "flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-navy hover:bg-sun";
+
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ${isScrolled ? "py-4" : "py-6"}`}>
-            <nav className={`
-                flex items-center justify-between px-6 transition-all duration-300
-                ${isScrolled
-                    ? "w-[90%] md:w-[80%] h-16 rounded-full bg-white/90 backdrop-blur-md shadow-lg border border-white/20"
-                    : "w-full h-20 bg-transparent"
-                }
-            `}>
-                <Link href="/" className="flex items-center space-x-2">
-                    <div className={`relative transition-all duration-300 ${isScrolled ? "h-10 w-32" : "h-16 w-48"}`}>
-                        <Image
-                            src="/logo.png"
-                            alt="Nido Jardín de la Amistad"
-                            fill
-                            className="object-contain object-left"
-                            priority
-                        />
-                    </div>
+        <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+            <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1184px] items-center justify-between px-5 md:h-[72px] md:px-8">
+                <Link href="/" onClick={closeMenus} aria-label="Jardín de la Amistad, inicio">
+                    <Image src="/logo.png" alt="" width={1024} height={417} priority className="h-11 w-auto md:h-12" />
                 </Link>
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex md:items-center md:space-x-1">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.href}
-                            href={link.href}
-                            className={`
-                                px-4 py-2 rounded-full text-base font-bold transition-all
-                                ${hasLightBackground ? "text-gray-700 hover:text-primary hover:bg-primary/10" : "text-white drop-shadow-md hover:bg-white/20"}
-                            `}
-                        >
-                            {link.name}
-                        </Link>
+                <div className="hidden items-center gap-1 lg:flex">
+                    <div className="relative">
+                        <button type="button" aria-expanded={programsOpen} aria-controls="menu-programas" onClick={() => setProgramsOpen(!programsOpen)} className={desktopLink}>
+                            Programas
+                            <ChevronDown className={cn("ml-1 h-5 w-5 transition-transform", programsOpen && "rotate-180")} aria-hidden="true" />
+                        </button>
+                        {programsOpen && (
+                            <ul id="menu-programas" className="absolute left-0 top-full mt-2 w-72 rounded-3xl border border-line bg-white p-2 shadow-lg">
+                                {PROGRAMS.map((program) => (
+                                    <li key={program.name}>
+                                        <Link href={program.href} onClick={closeMenus} className="block rounded-2xl px-4 py-2.5 hover:bg-sun">
+                                            <span className="block font-semibold">{program.name}</span>
+                                            <span className={cn("block text-sm font-medium", program.ageColor)}>{program.age}</span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                    {links.map((link) => (
+                        <Link key={link.href} href={link.href} onClick={closeMenus} className={desktopLink}>{link.name}</Link>
                     ))}
-                    <Button asChild variant="default" size="sm" className="ml-4 rounded-full px-6 bg-primary hover:bg-primary/90 text-white shadow-md hover:shadow-lg transition-all">
-                        <Link href="https://jardindelaamistad.sieweb.com.pe/sistema/login" target="_blank">Intranet</Link>
-                    </Button>
+                    <a href={INTRANET} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "ml-3")}>Intranet</a>
                 </div>
 
-                {/* Mobile Menu Button */}
-                <button
-                    className="flex items-center p-2 md:hidden rounded-full hover:bg-gray-100"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle menu"
-                >
-                    {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                <button type="button" aria-expanded={menuOpen} aria-controls="menu-movil" onClick={() => setMenuOpen(!menuOpen)} className="-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold text-navy lg:hidden">
+                    {menuOpen ? "Cerrar" : "Menú"}
+                    {menuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
                 </button>
             </nav>
 
-            {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95, y: -20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: -20 }}
-                        className="absolute top-24 left-4 right-4 bg-white rounded-3xl shadow-2xl border border-gray-100 p-4 md:hidden overflow-hidden"
-                    >
-                        <div className="flex flex-col space-y-2">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    className="px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                                    onClick={() => setIsOpen(false)}
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
-                            <Button asChild variant="default" className="w-full rounded-xl mt-2">
-                                <Link href="https://jardindelaamistad.sieweb.com.pe/sistema/login" target="_blank">Intranet</Link>
-                            </Button>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {menuOpen && (
+                <div id="menu-movil" className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-line bg-white px-3 pt-3 pb-24 lg:hidden">
+                    <p className="px-4 pb-1 pt-2 text-sm font-semibold text-soft">Programas</p>
+                    {PROGRAMS.map((program) => (
+                        <Link key={program.name} href={program.href} onClick={closeMenus} className={cn(mobileLink, "justify-between gap-3")}>
+                            <span>{program.name}</span>
+                            <span className={cn("text-right text-sm font-medium", program.ageColor)}>{program.age}</span>
+                        </Link>
+                    ))}
+                    <div className="mx-4 my-2 h-px bg-line" />
+                    {links.map((link) => (
+                        <Link key={link.href} href={link.href} onClick={closeMenus} className={mobileLink}>{link.name}</Link>
+                    ))}
+                    <Link href="/ficha-inscripcion" onClick={closeMenus} className={mobileLink}>Ficha de inscripción</Link>
+                    <a href={INTRANET} target="_blank" rel="noopener noreferrer" className={mobileLink}>Intranet</a>
+                </div>
+            )}
         </header>
     );
 }

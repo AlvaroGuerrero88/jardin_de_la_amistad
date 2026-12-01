@@ -1,35 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  /* Expert Designer Palette: "Sky & Coral" */
+  /* Marca: amarillo de la estrella, azul del uniforme, celeste de la fachada */
+  --star: #FDBF01;
+  --navy: #1B2A52;
+  --sky: #E4F3FB;
+  --sun: #FFF3C7;
+  --whatsapp: #0B7A45;
+  --whatsapp-dark: #086238;
+  --soft: #54607F;
+  --line: #E2E6EF;
+
   --background: #ffffff;
-  --foreground: #555555;
-
-  /* Primary: Vibrant Coral (Buttons/CTA) */
-  --primary: #FF7F50;
+  --foreground: var(--navy);
+  --primary: var(--navy);
   --primary-foreground: #ffffff;
-
-  /* Secondary: Soft Sky Blue (Hero Block) */
-  --secondary: #C4E0F5;
-  --secondary-foreground: #1B4965;
-
-  /* Accent: Fresh Teal (Blocks/Cards) */
-  --accent: #A8DADC;
-  --accent-foreground: #1D3557;
-
-  /* Footer: Deep Celestial Blue */
-  --footer-bg: #1B4965;
-  --footer-fg: #ffffff;
-
-  /* Neutral: Soft Gray */
-  --muted: #f3f4f6;
-  --muted-foreground: #888888;
+  --secondary: var(--sky);
+  --secondary-foreground: var(--navy);
+  --accent: var(--sun);
+  --accent-foreground: var(--navy);
+  --muted: #F5F7FB;
+  --muted-foreground: var(--soft);
 
   --radius: 1.5rem;
-  /* More rounded corners */
 }
 
 @theme inline {
+  --color-star: var(--star);
+  --color-navy: var(--navy);
+  --color-sky-soft: var(--sky);
+  --color-sun: var(--sun);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-dark: var(--whatsapp-dark);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+
+  /* Un color por programa, solo en etiquetas y tarjetas */
+  --color-cuna: #B0185A;
+  --color-cuna-soft: #FCE6EF;
+  --color-nido: #1A66A6;
+  --color-nido-soft: #E1EFFB;
+  --color-after: #0F6F7C;
+  --color-after-soft: #DDF3F4;
+  --color-verano: #A34700;
+  --color-verano-soft: #FFE8D1;
+  --color-estimulacion: #41690F;
+  --color-estimulacion-soft: #EDF5DA;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -41,61 +58,70 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
+  --font-display: var(--font-fredoka), "Trebuchet MS", sans-serif;
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  /* Prevent horizontal scroll from blobs */
-}
-
-/* Organic Shapes & Utilities */
-.blob-shape {
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  animation: blob-bounce 10s infinite ease-in-out;
-}
-
-@keyframes blob-bounce {
-  0% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-figtree), "Segoe UI", sans-serif;
+    overflow-x: clip;
   }
 
-  50% {
-    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fredoka), "Trebuchet MS", sans-serif;
+    text-wrap: balance;
   }
 
-  100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  :focus-visible {
+    outline: 3px solid #1A66A6;
+    outline-offset: 2px;
   }
 }
 
-.wavy-divider-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
+/* Flecha del menú y preguntas frecuentes */
+summary::-webkit-details-marker {
+  display: none;
 }
 
-.wavy-divider-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Entrada suave. Si el navegador no la admite, el contenido se ve igual, sin animación. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+
+    .star-fill {
+      animation: star-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
 }
 
-/* Glassmorphism Card */
-.glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+@keyframes reveal {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes star-fill {
+  from {
+    fill: #ffffff;
+  }
 }

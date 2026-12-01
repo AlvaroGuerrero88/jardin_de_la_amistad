@@ -5,7 +5,8 @@ import { useForm, FormProvider, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { inscriptionSchema, InscriptionData } from "@/lib/schemas/inscriptionSchema";
 import { autosaveInTab, clearDraft, loadDraft, saveOnDevice } from "@/lib/inscriptionDraft";
-import { whatsappLinkForPage } from "@/lib/whatsapp";
+import { WhatsAppCTA } from "@/components/WhatsAppProvider";
+import { messageForPage } from "@/lib/whatsapp";
 import { StepStudentData } from "@/components/inscription/steps/StepStudentData";
 import { StepImportantInfo } from "@/components/inscription/steps/StepImportantInfo";
 import { StepParentData } from "@/components/inscription/steps/StepParentData";
@@ -239,12 +240,12 @@ export function InscriptionWizard() {
                         </div>
                     )}
 
-                    <p className="text-center text-sm text-gray-600">
-                        ¿Dudas con la ficha?{" "}
-                        <a href={whatsappLinkForPage("/ficha-inscripcion")} target="_blank" rel="noopener noreferrer" className="inline-block py-3 font-bold text-green-800 underline">
+                    <div className="flex flex-col items-center gap-1 text-sm text-gray-600">
+                        <span>¿Dudas con la ficha?</span>
+                        <WhatsAppCTA message={messageForPage("/ficha-inscripcion")} className="min-h-11 bg-transparent px-2 py-0 text-base text-whatsapp underline hover:bg-transparent">
                             Escríbenos por WhatsApp
-                        </a>
-                    </p>
+                        </WhatsAppCTA>
+                    </div>
                 </div>
             </div>
         </FormProvider>

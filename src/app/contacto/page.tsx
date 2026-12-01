@@ -86,7 +86,7 @@ export default function ContactPage() {
 
                             {/* Sede Las Palomas */}
                             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                                <h3 className="text-xl font-bold mb-4 text-secondary">Sede Las Palomas</h3>
+                                <h3 className="text-xl font-bold mb-4 text-primary">Sede Las Palomas</h3>
                                 <div className="space-y-3">
                                     <div className="flex items-start">
                                         <MapPin className="h-5 w-5 text-gray-400 mr-3 mt-1" />
