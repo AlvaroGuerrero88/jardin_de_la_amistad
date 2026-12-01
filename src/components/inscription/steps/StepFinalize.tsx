@@ -20,9 +20,9 @@ export function StepFinalize() {
     if (!data) return <div>Cargando datos...</div>;
 
     return (
-        <div className="text-center space-y-8 animate-in zoom-in duration-500 py-10">
+        <div className="text-center space-y-6 animate-in zoom-in duration-500 py-4">
             <div className="flex justify-center">
-                <CheckCircle className="w-24 h-24 text-green-500" />
+                <CheckCircle className="w-20 h-20 text-green-600" aria-hidden="true" />
             </div>
 
             <div className="space-y-4">
@@ -36,7 +36,7 @@ export function StepFinalize() {
                 <PDFDownloadLink
                     document={<InscriptionPDF data={data} />}
                     fileName={`Ficha_Matricula_2027_${data.student.lastName}.pdf`}
-                    className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full flex items-center shadow-lg transform active:scale-95 transition-all"
+                    className="bg-orange-700 hover:bg-orange-800 text-white font-bold py-4 px-8 rounded-full flex items-center shadow-lg transform active:scale-95 transition-all"
                 >
                     {({ blob, url, loading, error }) =>
                         loading ? (
@@ -51,7 +51,7 @@ export function StepFinalize() {
                 </PDFDownloadLink>
             </div>
 
-            <p className="text-sm text-gray-400 mt-8">
+            <p className="text-sm text-gray-600 mt-8">
                 Si tienes problemas con la descarga, por favor intenta nuevamente o contacta con nosotros.
             </p>
         </div>

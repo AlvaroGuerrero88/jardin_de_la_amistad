@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Una opción sin marcar llega como null o "": se trata como "sin respuesta" para no bloquear el avance.
+const optionalChoice = <const T extends readonly [string, ...string[]]>(options: T) =>
+    z.preprocess((value) => value || undefined, z.enum(options).optional());
+
 export const studentSchema = z.object({
     firstName: z.string().min(2, "Obligatorio"),
     lastName: z.string().min(2, "Obligatorio"),
@@ -22,7 +26,7 @@ export const importantInfoSchema = z.object({
         name: z.string().min(3, "Obligatorio"),
         phone: z.string().min(9, "Obligatorio"),
     }),
-    paymentResponsible: z.string().refine((val) => ["Papá", "Mamá"].includes(val), { message: "Seleccione responsable" }),
+    paymentResponsible: z.string({ error: "Seleccione responsable" }).refine((val) => ["Papá", "Mamá"].includes(val), { message: "Seleccione responsable" }),
 });
 
 export const parentSchema = z.object({
@@ -49,7 +53,7 @@ export const parentSchema = z.object({
 export const personalDataSchema = z.object({
     // 5.1 Embarazo
     pregnancyDifficulty: z.string().optional(),
-    birthType: z.enum(["Cesárea", "Parto Natural"]).optional(),
+    birthType: optionalChoice(["Cesárea", "Parto Natural"]),
     bloodType: z.string().optional(),
 
     // 5.2 Hitos (Meses)
@@ -63,7 +67,7 @@ export const personalDataSchema = z.object({
     // 5.3 Habitos
     sleepTime: z.string().optional(),
     wakeTime: z.string().optional(),
-    napTime: z.enum(["Mañana", "Tarde", "No duerme"]).optional(),
+    napTime: optionalChoice(["Mañana", "Tarde", "No duerme"]),
     napDuration: z.string().optional(),
     diaperDay: z.boolean().default(false),
     diaperNight: z.boolean().default(false),
@@ -71,8 +75,8 @@ export const personalDataSchema = z.object({
     accidents: z.string().optional(),
 
     // 5.4 Adicional
-    specialistReport: z.enum(["Si", "No"]).optional(),
-    therapy: z.enum(["Si", "No"]).optional(),
+    specialistReport: optionalChoice(["Si", "No"]),
+    therapy: optionalChoice(["Si", "No"]),
     therapyType: z.string().optional(),
 });
 

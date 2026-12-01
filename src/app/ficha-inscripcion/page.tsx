@@ -8,7 +8,7 @@ export default function FichaInscripcionPage() {
     return (
         <div className="min-h-screen bg-gray-50 pt-28 md:pt-32">
             {/* Header / Title Section */}
-            <section className="bg-orange-500 text-white py-12 relative overflow-hidden">
+            <section className="bg-orange-700 text-white py-8 md:py-12 relative overflow-hidden">
                 <div className="container mx-auto px-4 relative z-10 text-center">
                     <motion.h1
                         initial={{ opacity: 0, y: -20 }}
@@ -24,7 +24,7 @@ export default function FichaInscripcionPage() {
                         className="text-orange-100 text-lg max-w-2xl mx-auto"
                     >
                         Completa los siguientes pasos para generar tu ficha de matrícula.
-                        Puedes guardar tu progreso y continuar después.
+                        Puedes guardar tu progreso y continuar después en este mismo dispositivo.
                     </motion.p>
                 </div>
 
@@ -34,8 +34,8 @@ export default function FichaInscripcionPage() {
             </section>
 
             {/* Wizard Container */}
-            <Section className="py-12">
-                <div className="container mx-auto px-4 max-w-5xl">
+            <Section className="px-3 py-6 md:px-8 md:py-12">
+                <div className="mx-auto max-w-5xl">
                     <InscriptionWizard />
                 </div>
             </Section>

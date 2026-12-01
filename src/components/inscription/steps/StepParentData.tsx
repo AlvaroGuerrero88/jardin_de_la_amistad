@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useFormState } from "react-hook-form";
 import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
 
 interface StepParentDataProps {
@@ -9,7 +9,11 @@ interface StepParentDataProps {
 }
 
 export function StepParentData({ type, title }: StepParentDataProps) {
-    const { register, formState: { errors } } = useFormContext<InscriptionData>();
+    // Sin esto, React Compiler memoriza el formulario y los mensajes de error no aparecen.
+    "use no memo";
+
+    const { register, control } = useFormContext<InscriptionData>();
+    const { errors } = useFormState({ control });
     const prefix = type; // "father" or "mother"
     const displayTitle = title || (type === "father" ? "Datos del Padre" : "Datos de la Madre");
     const icon = type === "father" ? "👨" : "👩";
@@ -23,28 +27,28 @@ export function StepParentData({ type, title }: StepParentDataProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2 md:col-span-2">
-                    <label className="text-sm font-medium text-gray-700">Apellidos y Nombres</label>
-                    <input {...register(`${prefix}.fullName`)} className="w-full p-2 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.fullName && <p className="text-red-500 text-xs">{errors[prefix]?.fullName?.message}</p>}
+                    <label htmlFor={`${prefix}.fullName`} className="text-sm font-medium text-gray-700">Apellidos y Nombres</label>
+                    <input id={`${prefix}.fullName`} {...register(`${prefix}.fullName`)} className="w-full p-3 border border-gray-300 rounded-md" />
+                    {errors[prefix]?.fullName && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.fullName?.message}</p>}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Fecha de Nacimiento</label>
-                    <input type="date" {...register(`${prefix}.birthDate`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.birthDate`} className="text-sm font-medium text-gray-700">Fecha de Nacimiento</label>
+                    <input id={`${prefix}.birthDate`} type="date" {...register(`${prefix}.birthDate`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Edad</label>
-                    <input {...register(`${prefix}.age`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.age`} className="text-sm font-medium text-gray-700">Edad</label>
+                    <input id={`${prefix}.age`} inputMode="numeric" {...register(`${prefix}.age`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">DNI</label>
-                    <input {...register(`${prefix}.dni`)} maxLength={8} className="w-full p-2 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.dni && <p className="text-red-500 text-xs">{errors[prefix]?.dni?.message}</p>}
+                    <label htmlFor={`${prefix}.dni`} className="text-sm font-medium text-gray-700">DNI</label>
+                    <input id={`${prefix}.dni`} inputMode="numeric" {...register(`${prefix}.dni`)} maxLength={8} className="w-full p-3 border border-gray-300 rounded-md" />
+                    {errors[prefix]?.dni && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.dni?.message}</p>}
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Estado Civil</label>
-                    <select {...register(`${prefix}.civilStatus`)} className="w-full p-2 border border-gray-300 rounded-md bg-white">
+                    <label htmlFor={`${prefix}.civilStatus`} className="text-sm font-medium text-gray-700">Estado Civil</label>
+                    <select id={`${prefix}.civilStatus`} {...register(`${prefix}.civilStatus`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
                         <option value="">Seleccione</option>
                         <option value="Soltero(a)">Soltero(a)</option>
                         <option value="Casado(a)">Casado(a)</option>
@@ -55,26 +59,26 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Nacionalidad</label>
-                    <input {...register(`${prefix}.nationality`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.nationality`} className="text-sm font-medium text-gray-700">Nacionalidad</label>
+                    <input id={`${prefix}.nationality`} {...register(`${prefix}.nationality`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Distrito</label>
-                    <input {...register(`${prefix}.district`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.district`} className="text-sm font-medium text-gray-700">Distrito</label>
+                    <input id={`${prefix}.district`} {...register(`${prefix}.district`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
-                    <label className="text-sm font-medium text-gray-700">Dirección</label>
-                    <input {...register(`${prefix}.address`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.address`} className="text-sm font-medium text-gray-700">Dirección</label>
+                    <input id={`${prefix}.address`} {...register(`${prefix}.address`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Profesión</label>
-                    <input {...register(`${prefix}.profession`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.profession`} className="text-sm font-medium text-gray-700">Profesión</label>
+                    <input id={`${prefix}.profession`} {...register(`${prefix}.profession`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Grado de Estudios</label>
-                    <select {...register(`${prefix}.educationLevel`)} className="w-full p-2 border border-gray-300 rounded-md bg-white">
+                    <label htmlFor={`${prefix}.educationLevel`} className="text-sm font-medium text-gray-700">Grado de Estudios</label>
+                    <select id={`${prefix}.educationLevel`} {...register(`${prefix}.educationLevel`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
                         <option value="">Seleccione</option>
                         <option value="Primaria incompleta">Primaria incompleta</option>
                         <option value="Primaria completa">Primaria completa</option>
@@ -90,28 +94,28 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Cargo</label>
-                    <input {...register(`${prefix}.jobTitle`)} className="w-full p-2 border border-gray-300 rounded-md" />
+                    <label htmlFor={`${prefix}.jobTitle`} className="text-sm font-medium text-gray-700">Cargo</label>
+                    <input id={`${prefix}.jobTitle`} {...register(`${prefix}.jobTitle`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Centro de Trabajo</label>
-                    <input {...register(`${prefix}.workCenter`)} className="w-full p-2 border border-gray-300 rounded-md" />
-                </div>
-
-                <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Celular</label>
-                    <input {...register(`${prefix}.mobilePhone`)} className="w-full p-2 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.mobilePhone && <p className="text-red-500 text-xs">{errors[prefix]?.mobilePhone?.message}</p>}
-                </div>
-                <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Correo Personal</label>
-                    <input type="email" {...register(`${prefix}.email`)} className="w-full p-2 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.email && <p className="text-red-500 text-xs">{errors[prefix]?.email?.message}</p>}
+                    <label htmlFor={`${prefix}.workCenter`} className="text-sm font-medium text-gray-700">Centro de Trabajo</label>
+                    <input id={`${prefix}.workCenter`} {...register(`${prefix}.workCenter`)} className="w-full p-3 border border-gray-300 rounded-md" />
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Lengua materna</label>
-                    <select {...register(`${prefix}.languages`)} className="w-full p-2 border border-gray-300 rounded-md bg-white">
+                    <label htmlFor={`${prefix}.mobilePhone`} className="text-sm font-medium text-gray-700">Celular</label>
+                    <input id={`${prefix}.mobilePhone`} type="tel" {...register(`${prefix}.mobilePhone`)} className="w-full p-3 border border-gray-300 rounded-md" />
+                    {errors[prefix]?.mobilePhone && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.mobilePhone?.message}</p>}
+                </div>
+                <div className="space-y-2">
+                    <label htmlFor={`${prefix}.email`} className="text-sm font-medium text-gray-700">Correo Personal</label>
+                    <input id={`${prefix}.email`} type="email" {...register(`${prefix}.email`)} className="w-full p-3 border border-gray-300 rounded-md" />
+                    {errors[prefix]?.email && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.email?.message}</p>}
+                </div>
+
+                <div className="space-y-2">
+                    <label htmlFor={`${prefix}.languages`} className="text-sm font-medium text-gray-700">Lengua materna</label>
+                    <select id={`${prefix}.languages`} {...register(`${prefix}.languages`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
                         <option value="">Seleccione</option>
                         <option value="Español">Español</option>
                         <option value="Inglés">Inglés</option>
@@ -126,8 +130,8 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                     </select>
                 </div>
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Religión</label>
-                    <select {...register(`${prefix}.religion`)} className="w-full p-2 border border-gray-300 rounded-md bg-white">
+                    <label htmlFor={`${prefix}.religion`} className="text-sm font-medium text-gray-700">Religión</label>
+                    <select id={`${prefix}.religion`} {...register(`${prefix}.religion`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
                         <option value="">Seleccione</option>
                         <option value="Católica">Católica</option>
                         <option value="Evangélica">Evangélica</option>

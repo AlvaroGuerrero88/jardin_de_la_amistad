@@ -27,6 +27,8 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 16,
+        lineHeight: 1.2,
+        marginBottom: 4,
         fontWeight: 'bold',
         color: '#E65100',
     },
@@ -209,9 +211,9 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
 
                     <Text style={styles.subTitle}>5.3 Hábitos y Salud</Text>
                     <View style={styles.row}>
-                        <Field label="Dorme noche" value={data.personal?.sleepTime} width="33%" />
+                        <Field label="Duerme noche" value={data.personal?.sleepTime} width="33%" />
                         <Field label="Despierta" value={data.personal?.wakeTime} width="33%" />
-                        <Field label="Siesta" value={`${data.personal?.napTime || ''} (${data.personal?.napDuration || ''})`} width="33%" />
+                        <Field label="Siesta" value={[data.personal?.napTime, data.personal?.napDuration && `(${data.personal.napDuration})`].filter(Boolean).join(' ')} width="33%" />
                     </View>
                     <View style={styles.row}>
                         <Text style={{ ...styles.label, width: '20%' }}>Usa pañal:</Text>
