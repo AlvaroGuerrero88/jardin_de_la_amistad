@@ -13,7 +13,7 @@ export function Footer() {
         <footer className="relative bg-cloud text-navy">
             {/* Onda superior: el celeste sube directamente sobre la última sección, sin franja blanca */}
             <Wave fill="fill-cloud" className="bottom-full top-auto" />
-            <div className="mx-auto max-w-[1184px] px-5 pt-12 pb-32 md:px-8 md:pb-12">
+            <div className="mx-auto max-w-[1184px] px-5 pt-12 pb-12 md:px-8">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
                     <div className="col-span-2 lg:col-span-1">
                         <p className="text-2xl font-bold">Jardín de la Amistad</p>

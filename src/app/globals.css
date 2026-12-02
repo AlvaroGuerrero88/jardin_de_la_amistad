@@ -99,9 +99,10 @@ summary::-webkit-details-marker {
 
   /* Aparición al hacer scroll. ScrollReveal pone data-shown; sin JavaScript todo se ve. */
   [data-reveal] {
-    --reveal-from: translateY(28px);
-    transition: opacity 700ms ease-out, transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--delay, 0ms);
+    --reveal-from: translateY(16px);
+    transition: opacity 300ms ease-out, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Escalonado corto: nada debe verse deslavado al bajar a velocidad normal */
+    transition-delay: calc(var(--delay, 0ms) * 0.5);
   }
 
   [data-shown="false"] {
@@ -112,11 +113,11 @@ summary::-webkit-details-marker {
 
   @media (min-width: 768px) {
     [data-reveal="left"] {
-      --reveal-from: translateX(-48px);
+      --reveal-from: translateX(-24px);
     }
 
     [data-reveal="right"] {
-      --reveal-from: translateX(48px);
+      --reveal-from: translateX(24px);
     }
   }
 

@@ -23,7 +23,7 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 const reasons = [
     { title: "Aprendizaje activo", text: "Con nuestro proyecto Active Learning, los niños exploran, preguntan y descubren." },
-    { title: "Desde 1991", text: "Acompañamos a las familias en los primeros años de sus hijos." },
+    { title: "Talleres para quienes cuidan", text: "Padres, abuelitos y nanas aprenden con nosotras a acompañar a los niños también en casa." },
     { title: "Maestras especializadas", text: "Guías en primera infancia que observan, escuchan y preparan cada experiencia." },
     { title: "Puertas abiertas", text: "Comunicación cercana y un espacio siempre abierto para las familias." },
 ];
@@ -31,12 +31,6 @@ const reasons = [
 const videos = [
     { id: "nR2scZifC3w", quote: "Un lugar de amor y arte", name: "Gabriela", role: "Mamá de Salvador y Agustina", poster: "/images/testimonials/gabriela.jpg" },
     { id: "OkSEvd61_xc", quote: "Un lugar de puertas abiertas", name: "Marilyn", role: "Mamá de Leticia", poster: "/images/testimonials/marilyn.jpg" },
-];
-
-const testimonials = [
-    { text: "Dejar a mi bebé fue difícil, pero ver lo feliz que sale cada día me da total tranquilidad. Las misses son un amor.", name: "María P.", role: "Mamá de Lucas (1 año)" },
-    { text: "La estimulación que recibe es increíble. Ha avanzado muchísimo en su motricidad y lenguaje.", name: "Carlos R.", role: "Papá de Sofía (1.5 años)" },
-    { text: "Me encanta la comunicación constante. Siempre sé cómo estuvo mi hijo y qué actividades realizó.", name: "Ana L.", role: "Mamá de Mateo (2 años)" },
 ];
 
 const day = [
@@ -189,24 +183,16 @@ export default function Home() {
             <Section className="relative overflow-hidden bg-cream pb-20 md:pb-36">
                 <Star className="float absolute right-[6%] top-10 hidden w-14 lg:block" />
                 <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Lo cuentan las familias</h2>
-                <div role="region" aria-label="Testimonios de familias" tabIndex={0} className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-3 scroll-px-5 lg:mx-0 lg:grid lg:grid-cols-[1fr_1fr_1.25fr] lg:overflow-visible lg:px-0 lg:pb-0">
+                <div role="region" aria-label="Testimonios de familias" tabIndex={0} className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-3 scroll-px-5 md:mx-auto md:grid md:max-w-[760px] md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
                     {videos.map((video, index) => (
-                        <figure key={video.id} data-reveal style={delay(index * 120)} className="flex w-[74%] max-w-72 flex-none snap-start flex-col gap-3 lg:w-auto lg:max-w-none">
-                            <VideoCard id={video.id} title={`Testimonio de ${video.name}`} poster={video.poster} sizes="(min-width: 1024px) 340px, 75vw" className="aspect-[4/5] w-full" />
+                        <figure key={video.id} data-reveal style={delay(index * 120)} className="flex w-[74%] max-w-72 flex-none snap-start flex-col gap-3 md:w-auto md:max-w-none">
+                            <VideoCard id={video.id} title={`Testimonio de ${video.name}`} poster={video.poster} sizes="(min-width: 768px) 380px, 75vw" className="aspect-[4/5] w-full" />
                             <figcaption>
                                 <p className="text-xl font-bold leading-tight">“{video.quote}”</p>
                                 <p className="mt-1"><span className="font-bold">{video.name}</span>, {video.role.charAt(0).toLowerCase() + video.role.slice(1)}</p>
                             </figcaption>
                         </figure>
                     ))}
-                    <div className="contents lg:flex lg:flex-col lg:gap-4">
-                        {testimonials.map((item, index) => (
-                            <figure key={item.name} data-reveal="right" style={delay(index * 120)} className="flex w-[80%] max-w-80 flex-none snap-start flex-col justify-between gap-4 rounded-3xl bg-white p-6 shadow-sm lg:w-auto lg:max-w-none lg:flex-1">
-                                <blockquote>“{item.text}”</blockquote>
-                                <figcaption><span className="block font-bold">{item.name}</span><span className="text-sm text-soft">{item.role}</span></figcaption>
-                            </figure>
-                        ))}
-                    </div>
                 </div>
                 <Wave fill="fill-white" />
             </Section>

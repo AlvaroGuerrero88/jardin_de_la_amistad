@@ -20,8 +20,9 @@ export function ScrollReveal() {
                     }
                 }
             },
+            // Se activa cuando el elemento está a un 15 % de pantalla de entrar.
             // El margen superior cuenta como visto todo lo que quedó por encima (por ejemplo, al saltar a un ancla).
-            { rootMargin: "100000px 0px -8% 0px" }
+            { rootMargin: "100000px 0px 15% 0px" }
         );
 
         const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
