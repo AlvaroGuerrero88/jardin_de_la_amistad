@@ -30,7 +30,7 @@ export default function NidoPage() {
                         <p className="text-xl text-gray-600 mb-8">
                             Potenciamos la curiosidad natural de los niños a través del juego, el arte y la exploración. Preparamos a tus hijos para el colegio y para la vida.
                         </p>
-                        <WhatsAppCTA message="Hola, quiero agendar una visita al Nido">Agendar Visita</WhatsAppCTA>
+                        <WhatsAppCTA secondary message="Hola, quiero agendar una visita al Nido">Agendar Visita</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>
@@ -266,7 +266,7 @@ export default function NidoPage() {
                         </Accordion>
 
                         <div className="mt-10 pt-8 border-t border-gray-100 text-center">
-                            <WhatsAppCTA className="w-full" message="Hola, quiero agendar una visita al Nido">Agenda una Visita Hoy</WhatsAppCTA>
+                            <WhatsAppCTA secondary className="w-full" message="Hola, quiero agendar una visita al Nido">Agenda una Visita Hoy</WhatsAppCTA>
                         </div>
                     </motion.div>
                 </div>

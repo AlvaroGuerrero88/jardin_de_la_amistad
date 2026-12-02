@@ -22,7 +22,7 @@ export default function CunaPage() {
                         <p className="text-xl text-gray-600 mb-8">
                             Un entorno seguro y amoroso diseñado para los primeros pasos de tu bebé. Estimulación temprana, cuidado personalizado y mucha ternura.
                         </p>
-                        <WhatsAppCTA message="Hola, quiero información sobre el programa de Cuna">Solicitar Información</WhatsAppCTA>
+                        <WhatsAppCTA secondary message="Hola, quiero información sobre el programa de Cuna">Solicitar Información</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>

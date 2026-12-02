@@ -55,7 +55,7 @@ export function HeroSlides() {
     return (
         // En celular la foto va arriba, nítida y sin velo, y el texto debajo; desde tableta el contenedor
         // deja de ocupar espacio y la foto se corre a la derecha fundiéndose con el crema.
-        <div className="relative h-[min(45svh,calc(100svh-460px))] min-h-[200px] md:static md:h-auto md:min-h-0">
+        <div className="relative h-[min(45svh,calc(100svh-400px))] min-h-[200px] md:static md:h-auto md:min-h-0">
             <div className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] md:left-[30%] md:rounded-none lg:left-[18%]">
                 {slides.map((slide, index) => (
                     <div

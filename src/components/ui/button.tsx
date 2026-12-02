@@ -11,6 +11,8 @@ const buttonVariants = cva(
                 default: "bg-star text-ink shadow-md hover:bg-[#FFCB2E] hover:shadow-lg",
                 // Verde: siempre abre WhatsApp
                 whatsapp: "bg-whatsapp text-white shadow-md hover:bg-whatsapp-dark hover:shadow-lg",
+                // Verde secundario: WhatsApp fuera de los cuatro llamados principales
+                whatsappOutline: "border-2 border-whatsapp bg-white text-whatsapp hover:bg-[#EAF6EF]",
                 destructive: "bg-red-700 text-white hover:bg-red-800",
                 outline: "border-2 border-star bg-white text-navy hover:bg-cream",
                 secondary:

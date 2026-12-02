@@ -64,9 +64,11 @@ interface WhatsAppCTAProps {
     className?: string;
     // Con número, va directo a esa sede sin preguntar.
     number?: string;
+    // Verde lleno solo en los llamados principales; el resto, con borde verde.
+    secondary?: boolean;
 }
 
-export function WhatsAppCTA({ message, children, className, number }: WhatsAppCTAProps) {
+export function WhatsAppCTA({ message, children, className, number, secondary = false }: WhatsAppCTAProps) {
     const open = useContext(OpenWhatsApp);
 
     // Es un enlace real: si el JavaScript aún no carga, abre el número principal.
@@ -81,9 +83,9 @@ export function WhatsAppCTA({ message, children, className, number }: WhatsAppCT
                 event.preventDefault();
                 open(message);
             }}
-            className={cn(buttonVariants({ variant: "whatsapp", size: "lg" }), className)}
+            className={cn(buttonVariants(secondary ? { variant: "whatsappOutline" } : { variant: "whatsapp", size: "lg" }), className)}
         >
-            <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
+            <WhatsAppIcon className={cn("flex-shrink-0", secondary ? "h-5 w-5" : "h-6 w-6")} />
             {children}
         </a>
     );

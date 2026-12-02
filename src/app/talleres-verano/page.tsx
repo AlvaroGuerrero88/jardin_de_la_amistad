@@ -32,7 +32,7 @@ export default function TalleresVeranoPage() {
                         <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                             En el Jardín de la Amistad hemos diseñado programas especiales para que los niños vivan un verano diferente: lleno de juego, creatividad, movimiento y descubrimiento. Cada experiencia ha sido pensada para acompañar su desarrollo integral, respetando sus tiempos y potenciando su curiosidad natural.
                         </p>
-                        <WhatsAppCTA message={messageForPage("/talleres-verano")}>Inscribirse Ahora</WhatsAppCTA>
+                        <WhatsAppCTA secondary message={messageForPage("/talleres-verano")}>Inscribirse Ahora</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>
@@ -234,7 +234,7 @@ export default function TalleresVeranoPage() {
                     <p className="text-xl mb-8">
                         Asegura el lugar de tu pequeño en nuestro programa de verano.
                     </p>
-                    <WhatsAppCTA message={messageForPage("/talleres-verano")}>Contactar Ahora</WhatsAppCTA>
+                    <WhatsAppCTA secondary message={messageForPage("/talleres-verano")}>Contactar Ahora</WhatsAppCTA>
                 </motion.div>
             </Section>
         </div>

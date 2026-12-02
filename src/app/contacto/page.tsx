@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { WHATSAPP_NUMBERS, whatsappLink } from "@/lib/whatsapp";
@@ -41,18 +42,18 @@ export default function ContactPage() {
                             href={whatsappLink("Hola, quiero información sobre la Sede Miraflores", WHATSAPP_NUMBERS.miraflores)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-3 rounded-2xl bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 shadow-md transition-colors"
+                            className={cn(buttonVariants({ variant: "whatsappOutline" }), "min-h-14 rounded-2xl")}
                         >
-                            <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
+                            <WhatsAppIcon className="h-5 w-5 flex-shrink-0" />
                             Sede Miraflores
                         </a>
                         <a
                             href={whatsappLink("Hola, quiero información sobre la Sede Las Palomas", WHATSAPP_NUMBERS.lasPalomas)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-3 rounded-2xl bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 shadow-md transition-colors"
+                            className={cn(buttonVariants({ variant: "whatsappOutline" }), "min-h-14 rounded-2xl")}
                         >
-                            <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
+                            <WhatsAppIcon className="h-5 w-5 flex-shrink-0" />
                             Sede Las Palomas
                         </a>
                     </div>

@@ -68,7 +68,7 @@ export function SedePage({ sede, title, intro, photoAlt }: SedePageProps) {
                             <p key={paragraph} className="mt-4 max-w-[60ch] text-lg text-soft">{paragraph}</p>
                         ))}
                         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                            <WhatsAppCTA message={message} number={sede.whatsapp}>Escribir a la sede {sede.name}</WhatsAppCTA>
+                            <WhatsAppCTA secondary message={message} number={sede.whatsapp}>Escribir a la sede {sede.name}</WhatsAppCTA>
                             <a href={sede.map} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "lg" })}>Cómo llegar</a>
                         </div>
                     </div>
@@ -158,7 +158,7 @@ export function SedePage({ sede, title, intro, photoAlt }: SedePageProps) {
                         <h2 className="text-[32px] font-bold leading-tight md:text-5xl">Ven a conocer la sede {sede.name}</h2>
                         <p className="mt-2 text-lg">{sede.address}. Lunes a viernes, de 8:00 a. m. a 5:00 p. m.</p>
                     </div>
-                    <WhatsAppCTA message={message} number={sede.whatsapp}>Agenda tu visita</WhatsAppCTA>
+                    <WhatsAppCTA secondary message={message} number={sede.whatsapp}>Agenda tu visita</WhatsAppCTA>
                 </div>
             </section>
             <ScrollReveal />

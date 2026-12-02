@@ -22,7 +22,7 @@ export default function AfterSchoolPage() {
                         <p className="text-xl text-gray-600 mb-8">
                             Un espacio pensado para acompañar a nuestros niños y niñas del nido durante la tarde, en un ambiente seguro, cálido y con propuestas acordes a su etapa.
                         </p>
-                        <WhatsAppCTA message="Hola, quiero consultar los horarios de After School">Consultar Horarios</WhatsAppCTA>
+                        <WhatsAppCTA secondary message="Hola, quiero consultar los horarios de After School">Consultar Horarios</WhatsAppCTA>
                     </motion.div>
                 </div>
             </section>
