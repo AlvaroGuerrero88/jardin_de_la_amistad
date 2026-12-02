@@ -6,7 +6,7 @@ const sede = SEDES.find((item) => item.id === "miraflores")!;
 
 export const metadata = pageMetadata({
     title: "Nido en Miraflores – Sede General Suárez",
-    description: "Nido y cuna de 1 a 5 años en General Suárez 1310, Miraflores. Aprendizaje activo desde 1991. Mira el mapa y agenda tu visita por WhatsApp.",
+    description: "Nido y cuna de 1 a 5 años en General Suárez 1310, Miraflores. Aprendizaje activo a través del juego. Mira el mapa y agenda tu visita por WhatsApp.",
     path: sede.page,
 });
 

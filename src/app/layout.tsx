@@ -14,12 +14,12 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMetadata({
-    title: "Nido en Miraflores y Surquillo desde 1991 | Jardín de la Amistad",
-    description: "Cuna y nido de 1 a 5 años en Miraflores y Surquillo, desde 1991. Aprendizaje activo a través del juego y preparación para primaria. Admisión 2027 abierta.",
+    title: "Nido en Miraflores y Surquillo | Jardín de la Amistad",
+    description: "Cuna y nido de 1 a 5 años en Miraflores y Surquillo. Aprendizaje activo a través del juego y preparación para primaria. Admisión 2027 abierta.",
     path: "/",
     absoluteTitle: true,
   }),
-  title: { default: "Nido en Miraflores y Surquillo desde 1991 | Jardín de la Amistad", template: `%s | ${SHORT_NAME}` },
+  title: { default: "Nido en Miraflores y Surquillo | Jardín de la Amistad", template: `%s | ${SHORT_NAME}` },
   applicationName: SITE_NAME,
   formatDetection: { telephone: false },
   verification: GOOGLE_VERIFICATION ? { google: GOOGLE_VERIFICATION } : undefined,

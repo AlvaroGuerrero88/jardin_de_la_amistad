@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     return {
         name: SITE_NAME,
         short_name: SHORT_NAME,
-        description: "Cuna y nido de 1 a 5 años en Miraflores y Surquillo, desde 1991.",
+        description: "Cuna y nido de 1 a 5 años en Miraflores y Surquillo.",
         start_url: "/",
         display: "browser",
         background_color: "#FFF6D6",

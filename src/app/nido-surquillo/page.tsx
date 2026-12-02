@@ -6,7 +6,7 @@ const sede = SEDES.find((item) => item.id === "las-palomas")!;
 
 export const metadata = pageMetadata({
     title: "Nido en Surquillo – Sede Las Palomas",
-    description: "Nido y cuna de 1 a 5 años en Las Palomas 213, Surquillo. Aprendizaje activo desde 1991. Mira el mapa, llama al 01 304 2922 o escríbenos por WhatsApp.",
+    description: "Nido y cuna de 1 a 5 años en Las Palomas 213, Surquillo. Aprendizaje activo a través del juego. Mira el mapa, llama al 01 304 2922 o escríbenos por WhatsApp.",
     path: sede.page,
 });
 
