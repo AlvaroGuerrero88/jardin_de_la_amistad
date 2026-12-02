@@ -223,7 +223,7 @@ export default function TalleresVeranoPage() {
             </Section>
 
             {/* CTA */}
-            <Section className="bg-coral text-ink text-center">
+            <Section className="bg-star text-ink text-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}

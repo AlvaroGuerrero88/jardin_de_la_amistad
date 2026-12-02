@@ -60,8 +60,8 @@ export function Navbar() {
         setProgramsOpen(false);
     };
 
-    const desktopLink = cn("flex min-h-11 items-center rounded-full px-4 font-bold transition-colors", overPhoto ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-orange-50 hover:text-coral-dark");
-    const mobileLink = "flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-ink hover:bg-orange-50";
+    const desktopLink = cn("flex min-h-11 items-center rounded-full px-4 font-bold transition-colors", overPhoto ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-cream hover:text-navy");
+    const mobileLink = "flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-ink hover:bg-cream";
 
     return (
         <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-50 border-b transition-[background-color,padding] duration-300", overPhoto ? "border-transparent" : "border-line bg-white", pill && "lg:border-transparent lg:bg-transparent lg:pt-3")}>
@@ -81,7 +81,7 @@ export function Navbar() {
                             <ul id="menu-programas" className="absolute left-0 top-full mt-2 w-72 rounded-3xl border border-line bg-white p-2 shadow-lg">
                                 {PROGRAMS.map((program) => (
                                     <li key={program.name}>
-                                        <Link href={program.href} onClick={closeMenus} className="block rounded-2xl px-4 py-2.5 hover:bg-orange-50">
+                                        <Link href={program.href} onClick={closeMenus} className="block rounded-2xl px-4 py-2.5 hover:bg-cream">
                                             <span className="block font-semibold">{program.name}</span>
                                             <span className={cn("block text-sm font-medium", program.ageColor)}>{program.age}</span>
                                         </Link>

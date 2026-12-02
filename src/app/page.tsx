@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronDown, MapPin, Pencil, Backpack } from "lucide-react";
 import type { CSSProperties } from "react";
 import { AgePicker } from "@/components/home/AgePicker";
-import { CountUp } from "@/components/home/CountUp";
 import { Gallery } from "@/components/home/Gallery";
 import { HeroSlides } from "@/components/home/HeroSlides";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
@@ -81,9 +80,9 @@ export default function Home() {
                 <Star className="float absolute right-[16%] top-[15%] z-10 hidden w-7 md:block" style={delay(-2500)} />
                 <Star className="float absolute right-[4%] top-[38%] z-10 hidden w-9 md:block" style={delay(-4500)} />
                 <div className="relative z-10 mx-auto flex h-full max-w-[1344px] flex-col 2xl:max-w-[1600px] justify-end px-5 pb-14 md:px-8 md:pb-32">
-                    <p className="hero-enter mb-3 self-start rounded-xl bg-white px-4 py-1.5 font-bold text-coral-dark shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
+                    <p className="hero-enter mb-3 self-start rounded-xl bg-star px-4 py-1.5 font-bold text-navy shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
                     <h1 className="hero-enter max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
-                        Aquí los niños <span className="text-coral-light">construyen</span>, no memorizan
+                        Aquí los niños <span className="text-star">construyen</span>, no memorizan
                     </h1>
                     <p className="hero-enter mt-3 text-lg md:mt-5 md:text-2xl" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
                     <div className="hero-enter mt-5 flex flex-col gap-3 sm:flex-row md:mt-8" style={delay(240)}>
@@ -91,33 +90,25 @@ export default function Home() {
                         <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mr-12 border-white text-ink sm:mr-0 md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
                     </div>
                 </div>
-                <Wave fill="fill-white" accent="fill-coral" className="z-10" />
+                <Wave fill="fill-cream" accent="fill-star" className="z-10" />
             </section>
 
-            {/* Cifras */}
-            <section aria-label="El nido en cifras" className="px-5 pt-6 md:px-8 md:pt-10">
-                <ul className="mx-auto grid max-w-[1000px] grid-cols-3 gap-3 text-center">
-                    <li>
-                        <p className="text-sm text-soft md:text-lg">Desde</p>
-                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl"><CountUp from={1950} to={1991} /></p>
-                        <p className="text-sm text-soft md:text-lg">educando con amor</p>
-                    </li>
-                    <li>
-                        <p className="text-sm text-soft md:text-lg">Tenemos</p>
-                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl"><CountUp to={2} /> sedes</p>
-                        <p className="text-sm text-soft md:text-lg">Miraflores y Surquillo</p>
-                    </li>
-                    <li>
-                        <p className="text-sm text-soft md:text-lg">Para niños de</p>
-                        <p className="text-[32px] font-bold leading-tight text-coral-dark md:text-7xl">1 a <CountUp to={5} /></p>
-                        <p className="text-sm text-soft md:text-lg">años</p>
-                    </li>
-                </ul>
+            {/* Pausa serena: la mirada del nido */}
+            <section aria-label="Nuestra mirada" className="relative overflow-hidden bg-cream px-5 py-24 md:px-8 md:py-40">
+                <Star className="float-soft absolute left-[9%] top-[18%] w-5 opacity-80 md:left-[14%] md:w-7" />
+                <Star className="float-soft absolute bottom-[16%] right-[10%] w-4 opacity-70 md:right-[16%] md:w-5" style={delay(-4500)} />
+                <div className="relative mx-auto max-w-[900px] text-center">
+                    <p className="text-[28px] font-semibold leading-snug text-navy md:text-5xl md:leading-tight">
+                        <span data-reveal className="block">Cada niño llega con mil preguntas.</span>
+                        <span data-reveal className="mt-2 block md:mt-4" style={delay(250)}>Aquí encontramos juntos la forma de responderlas.</span>
+                    </p>
+                    <p data-reveal className="mt-8 text-sm tracking-wide text-soft md:mt-12 md:text-base" style={delay(500)}>Desde 1991 · Miraflores y Surquillo</p>
+                </div>
             </section>
 
             {/* Edad, sede y mensaje listo */}
             <Section id="escribenos" className="scroll-mt-16">
-                <div data-reveal className="relative lg:rounded-[3rem] lg:border-2 lg:border-orange-100 lg:bg-peach lg:p-14">
+                <div data-reveal className="relative lg:rounded-[3rem] lg:border-2 lg:border-yellow-200 lg:bg-cream lg:p-14">
                     <h2 data-reveal className="mb-2 text-[27px] font-bold md:text-4xl">¿Qué edad tiene tu hijo?</h2>
                     <p className="mb-6 text-soft lg:text-lg">Elige y te preparamos el mensaje para la sede que prefieras.</p>
                     <AgePicker />
@@ -132,7 +123,7 @@ export default function Home() {
                 <Star className="float absolute left-[5%] top-12 hidden w-12 lg:block" />
                 <Star className="float absolute right-[7%] top-6 hidden w-16 lg:block" style={delay(-3500)} />
                 <div className="relative mx-auto max-w-[1344px]">
-                    <p data-reveal className="mb-1 text-sm font-bold uppercase tracking-wider text-coral-dark md:text-center">Descubre nuestro mundo</p>
+                    <p data-reveal className="mb-1 text-sm font-bold uppercase tracking-wider text-navy md:text-center">Descubre nuestro mundo</p>
                     <h2 data-reveal className="text-[27px] font-bold md:text-center md:text-5xl">Nuestros programas</h2>
                     <p data-reveal className="mb-6 mt-2 text-soft md:mb-14 md:text-center md:text-xl">Un espacio pensado para cada etapa de tu pequeño.</p>
                     <ul className="grid gap-3 md:grid-cols-6 md:gap-5 xl:grid-cols-5">
@@ -165,16 +156,16 @@ export default function Home() {
                 <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2 lg:gap-24">
                     <div data-reveal="left" className="relative mx-2 md:mx-auto md:w-full md:max-w-[560px]">
                         <div aria-hidden="true" className="blob absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sky-soft blur-xl" />
-                        <div aria-hidden="true" className="blob absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-coral/60 blur-xl" style={delay(-6000)} />
-                        <div aria-hidden="true" className="absolute -inset-1 translate-x-3 translate-y-4 -rotate-3 rounded-[2.5rem] bg-coral md:translate-x-5 md:translate-y-6 md:rounded-[3rem]" />
+                        <div aria-hidden="true" className="blob absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-star/50 blur-xl" style={delay(-6000)} />
+                        <div aria-hidden="true" className="absolute -inset-1 translate-x-3 translate-y-4 -rotate-3 rounded-[2.5rem] bg-star md:translate-x-5 md:translate-y-6 md:rounded-[3rem]" />
                         <div className="relative aspect-[4/3] rotate-2 overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-2xl transition-transform duration-700 ease-out hover:rotate-0 motion-reduce:transition-none md:rounded-[3rem] md:border-8">
                             <Image src="/images/nido/nido-1.jpg" alt="Tres niñas de la mano en el salón" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
                         </div>
                     </div>
                     <div>
-                        <p data-reveal="right" className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-coral-dark"><Star className="w-6" /> Nuestra esencia</p>
+                        <p data-reveal="right" className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-navy"><Star className="w-6" /> Nuestra esencia</p>
                         <h2 data-reveal="right" className="text-[30px] font-bold leading-tight md:text-5xl">
-                            Creemos en el poder de la <span className="text-coral-dark underline decoration-[#7DBBE6] decoration-wavy decoration-[3px] underline-offset-[6px]">amistad</span> y el juego
+                            Creemos en el poder de la <span className="text-navy underline decoration-star decoration-wavy decoration-[3px] underline-offset-[6px]">amistad</span> y el juego
                         </h2>
                         <p data-reveal="right" className="mt-5 text-lg text-soft">Cada niño es un universo único. Abrazamos su curiosidad natural y fomentamos su autonomía con experiencias que se viven.</p>
                         <ul className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -190,11 +181,11 @@ export default function Home() {
                         </ul>
                     </div>
                 </div>
-                <Wave fill="fill-peach" />
+                <Wave fill="fill-cream" />
             </section>
 
             {/* Testimonios */}
-            <Section className="relative overflow-hidden bg-peach">
+            <Section className="relative overflow-hidden bg-cream">
                 <Star className="float absolute right-[6%] top-10 hidden w-14 lg:block" />
                 <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Lo cuentan las familias</h2>
                 <div role="region" aria-label="Testimonios de familias" tabIndex={0} className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-3 scroll-px-5 lg:mx-0 lg:grid lg:grid-cols-[1fr_1fr_1.25fr] lg:overflow-visible lg:px-0 lg:pb-0">
@@ -223,20 +214,20 @@ export default function Home() {
                 <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Un día con nosotros</h2>
                 <ol className="grid grid-cols-2 gap-x-5 gap-y-5 md:gap-x-10 lg:grid-cols-3">
                     {day.map((moment, index) => (
-                        <li key={moment.title} data-reveal style={delay((index % 3) * 100)} className="border-t-4 border-coral pt-3">
+                        <li key={moment.title} data-reveal style={delay((index % 3) * 100)} className="border-t-4 border-star pt-3">
                             <h3 className="text-lg font-bold">{moment.title}</h3>
                             <p className="text-soft">{moment.text}</p>
                         </li>
                     ))}
                 </ol>
 
-                <div data-reveal className="mt-10 grid gap-8 rounded-[2rem] border-2 border-orange-100 bg-peach p-5 md:rounded-[3rem] md:p-12 lg:grid-cols-2 lg:gap-12">
+                <div data-reveal className="mt-10 grid gap-8 rounded-[2rem] border-2 border-yellow-200 bg-cream p-5 md:rounded-[3rem] md:p-12 lg:grid-cols-2 lg:gap-12">
                     <div>
                         <h3 className="text-2xl font-bold md:text-3xl">Listos para leer, escribir y llegar a primaria</h3>
                         <ul className="mt-6 flex flex-col gap-5">
                             {learning.map((item) => (
                                 <li key={item.title} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4">
-                                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-200 text-orange-800"><item.icon className="h-6 w-6" aria-hidden="true" /></span>
+                                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-200 text-navy"><item.icon className="h-6 w-6" aria-hidden="true" /></span>
                                     <span>
                                         <span className="block text-lg font-bold">{item.title}</span>
                                         <span className="block text-soft">{item.text}</span>
@@ -247,7 +238,7 @@ export default function Home() {
                     </div>
                     <div className="flex flex-col justify-center gap-5">
                         <div className="relative mx-1">
-                            <div aria-hidden="true" className="absolute -inset-2 -rotate-2 rounded-[2rem] bg-coral/40 md:-inset-3" />
+                            <div aria-hidden="true" className="absolute -inset-2 -rotate-2 rounded-[2rem] bg-star/50 md:-inset-3" />
                             <div aria-hidden="true" className="absolute -inset-2 rotate-2 rounded-[2rem] bg-yellow-300/50 md:-inset-3" />
                             <VideoCard id="aMCu9PPvWzM" title="Nuestro enfoque de lectura y escritura" poster="/hero/hero4.jpg" sizes="(min-width: 1024px) 480px, 100vw" className="aspect-video w-full border-4 border-white shadow-2xl" />
                         </div>
@@ -324,7 +315,7 @@ export default function Home() {
             </Section>
 
             {/* Cierre */}
-            <Section className="relative overflow-hidden bg-coral pt-20 md:pt-36">
+            <Section className="relative overflow-hidden bg-star pt-20 md:pt-36">
                 <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
                 <Star color="#ffffff" className="float absolute bottom-8 left-[46%] hidden w-16 lg:block" />
                 <Star color="#ffffff" className="float absolute right-[4%] top-24 hidden w-9 lg:block" style={delay(-3000)} />

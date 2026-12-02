@@ -1,30 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta original "Sky & Coral" */
-  --coral: #FF7F50;
-  /* El mismo coral, más oscuro: para letras sobre fondo claro */
-  --coral-dark: #C2421A;
-  /* El mismo coral, más claro: para letras sobre azul */
-  --coral-light: #FFA07A;
-  --sky: #C4E0F5;
-  --deep: #1B4965;
-  --night: #123549;
-  --ink: #111827;
-  --soft: #4B5563;
-  --line: #E5E7EB;
-  --peach: #FFF7ED;
+  /* Paleta 2027: el amarillo del logo es el protagonista */
   --star: #FDBF01;
+  --cream: #FFF6D6;
+  --navy: #1B2A52;
+  /* Azul marino más profundo: velo de la portada y fondos oscuros */
+  --night: #142041;
+  --sky: #C4E0F5;
+  --deep: var(--navy);
+  --ink: var(--navy);
+  --soft: #4A5370;
+  --line: #E5E7EB;
   --whatsapp: #0B7A45;
   --whatsapp-dark: #086238;
 
   --background: #ffffff;
   --foreground: var(--ink);
-  --primary: var(--coral-dark);
+  --primary: var(--navy);
   --primary-foreground: #ffffff;
   --secondary: var(--sky);
   --secondary-foreground: var(--deep);
-  --accent: var(--peach);
+  --accent: var(--cream);
   --accent-foreground: var(--ink);
   --muted: #F3F4F6;
   --muted-foreground: var(--soft);
@@ -33,16 +30,14 @@
 }
 
 @theme inline {
-  --color-coral: var(--coral);
-  --color-coral-dark: var(--coral-dark);
-  --color-coral-light: var(--coral-light);
+  --color-navy: var(--navy);
+  --color-cream: var(--cream);
   --color-sky-soft: var(--sky);
   --color-deep: var(--deep);
   --color-night: var(--night);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
-  --color-peach: var(--peach);
   --color-star: var(--star);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-dark: var(--whatsapp-dark);
@@ -137,6 +132,12 @@ summary::-webkit-details-marker {
     animation-delay: var(--delay, 0ms);
   }
 
+  /* Flotación muy suave, para secciones serenas */
+  .float-soft {
+    animation: float-soft 9s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0ms);
+  }
+
   .blob {
     animation: blob 14s ease-in-out infinite alternate;
     animation-delay: var(--delay, 0ms);
@@ -147,7 +148,7 @@ summary::-webkit-details-marker {
   }
 
   /* Botón de pausa de la portada */
-  [data-motion="paused"] :is(.ken-burns, .float, .blob, .wave-sway) {
+  [data-motion="paused"] :is(.ken-burns, .float, .float-soft, .blob, .wave-sway) {
     animation-play-state: paused;
   }
 
@@ -188,6 +189,15 @@ summary::-webkit-details-marker {
   }
   to {
     transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+@keyframes float-soft {
+  from {
+    transform: translateY(3px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(3deg);
   }
 }
 

@@ -91,7 +91,7 @@ export function HeroSlides() {
                 <div className="hidden md:flex">
                     {slides.map((slide, index) => (
                         <button key={slide.src} type="button" onClick={() => show(index)} aria-label={`Ver foto ${index + 1} de ${slides.length}`} aria-current={index === current} className="flex h-11 w-9 items-center justify-center focus-visible:outline-white">
-                            <span className={cn("h-2.5 rounded-full transition-[width,background-color] duration-500", index === current ? "w-7 bg-coral" : "w-2.5 bg-white")} />
+                            <span className={cn("h-2.5 rounded-full transition-[width,background-color] duration-500", index === current ? "w-7 bg-star" : "w-2.5 bg-white")} />
                         </button>
                     ))}
                 </div>

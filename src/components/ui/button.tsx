@@ -7,12 +7,12 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                // Coral con texto oscuro (el blanco sobre coral no se lee bien): navegar dentro del sitio
-                default: "bg-coral text-ink shadow-md hover:bg-[#FF9068] hover:shadow-lg",
+                // Amarillo estrella con texto azul marino (nunca blanco sobre amarillo): navegar dentro del sitio
+                default: "bg-star text-ink shadow-md hover:bg-[#FFCB2E] hover:shadow-lg",
                 // Verde: siempre abre WhatsApp
                 whatsapp: "bg-whatsapp text-white shadow-md hover:bg-whatsapp-dark hover:shadow-lg",
                 destructive: "bg-red-700 text-white hover:bg-red-800",
-                outline: "border-2 border-coral bg-white text-coral-dark hover:bg-orange-50",
+                outline: "border-2 border-star bg-white text-navy hover:bg-cream",
                 secondary:
                     "bg-secondary text-secondary-foreground hover:bg-secondary/80",
                 ghost: "hover:bg-accent hover:text-accent-foreground",
