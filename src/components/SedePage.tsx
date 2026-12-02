@@ -158,7 +158,7 @@ export function SedePage({ sede, title, intro, photoAlt }: SedePageProps) {
                         <h2 className="text-[32px] font-bold leading-tight md:text-5xl">Ven a conocer la sede {sede.name}</h2>
                         <p className="mt-2 text-lg">{sede.address}. Lunes a viernes, de 8:00 a. m. a 5:00 p. m.</p>
                     </div>
-                    <WhatsAppCTA secondary message={message} number={sede.whatsapp}>Agenda tu visita</WhatsAppCTA>
+                    <WhatsAppCTA message={message} number={sede.whatsapp}>Agenda tu visita</WhatsAppCTA>
                 </div>
             </section>
             <ScrollReveal />
