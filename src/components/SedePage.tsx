@@ -61,7 +61,7 @@ export function SedePage({ sede, title, intro, photoAlt }: SedePageProps) {
                         <nav aria-label="Ruta" className="mb-4 text-sm text-soft">
                             <Link href="/" className="underline underline-offset-4 hover:text-navy">Inicio</Link> <span aria-hidden="true">/</span> Sede {sede.name}
                         </nav>
-                        <p className="mb-3 inline-block rounded-xl bg-star px-4 py-1.5 font-bold">Sede {sede.name} · Desde 1991</p>
+                        <p className="mb-3 inline-block rounded-xl bg-star px-4 py-1.5 font-bold">Sede {sede.name} · Cuna y nido</p>
                         <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.05]">{title}</h1>
                         <p className="mt-3 flex items-center gap-2 text-lg font-semibold md:text-xl"><MapPin className="h-5 w-5 flex-shrink-0" aria-hidden="true" />{sede.address}</p>
                         {intro.map((paragraph) => (
