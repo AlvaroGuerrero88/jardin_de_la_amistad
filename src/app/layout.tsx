@@ -7,7 +7,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WhatsAppProvider } from "@/components/WhatsAppProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { SEDES } from "@/lib/whatsapp";
-import { SHORT_NAME, SITE_NAME, SITE_URL, organizationJsonLd, pageMetadata, sedeJsonLd } from "@/lib/site";
+import { GOOGLE_VERIFICATION, SHORT_NAME, SITE_NAME, SITE_URL, organizationJsonLd, pageMetadata, sedeJsonLd } from "@/lib/site";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: { default: "Nido en Miraflores y Surquillo desde 1991 | Jardín de la Amistad", template: `%s | ${SHORT_NAME}` },
   applicationName: SITE_NAME,
   formatDetection: { telephone: false },
+  verification: GOOGLE_VERIFICATION ? { google: GOOGLE_VERIFICATION } : undefined,
 };
 
 export const viewport: Viewport = { themeColor: "#FFF6D6" };

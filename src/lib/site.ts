@@ -6,6 +6,8 @@ export const SITE_URL = "https://www.jardindelaamistad.edu.pe";
 export const SITE_NAME = "Nido Jardín de la Amistad";
 export const SHORT_NAME = "Jardín de la Amistad";
 export const FOUNDED = "1991";
+// Código de la etiqueta <meta name="google-site-verification" content="..."> de Google Search Console.
+export const GOOGLE_VERIFICATION = "";
 export const HOURS = { days: "lunes a viernes", opens: "08:00", closes: "17:00" };
 export const SOCIAL = [
     "https://www.facebook.com/jardindelaamistad",
