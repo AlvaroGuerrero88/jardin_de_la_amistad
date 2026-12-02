@@ -18,7 +18,7 @@ export function VideoCard({ id, title, poster, className, sizes }: VideoCardProp
     const [playing, setPlaying] = useState(false);
 
     return (
-        <div className={cn("relative overflow-hidden rounded-3xl bg-night", className)}>
+        <div className={cn("relative overflow-hidden rounded-3xl bg-cloud", className)}>
             {playing ? (
                 <iframe
                     className="absolute inset-0 h-full w-full"

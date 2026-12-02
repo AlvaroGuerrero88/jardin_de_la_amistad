@@ -10,6 +10,8 @@
   --sky: #C4E0F5;
   /* Celeste pastel del pie de página */
   --cloud: #DCEFFB;
+  /* Amarillo pastel: fondos de sección (el amarillo estrella solo va en detalles) */
+  --butter: #FFE9A8;
   --deep: var(--navy);
   --ink: var(--navy);
   --soft: #4A5370;
@@ -35,6 +37,7 @@
   --color-navy: var(--navy);
   --color-cream: var(--cream);
   --color-cloud: var(--cloud);
+  --color-butter: var(--butter);
   --color-sky-soft: var(--sky);
   --color-deep: var(--deep);
   --color-night: var(--night);

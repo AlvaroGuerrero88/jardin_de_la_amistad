@@ -102,8 +102,9 @@ export default function Home() {
                         <span data-reveal className="block">Cada niño llega con mil preguntas.</span>
                         <span data-reveal className="mt-2 block md:mt-4" style={delay(250)}>Aquí encontramos juntos la forma de responderlas.</span>
                     </p>
-                    <p data-reveal className="mt-8 text-sm tracking-wide text-soft md:mt-12 md:text-base" style={delay(500)}>Desde 1991 · Miraflores y Surquillo</p>
+                    <p data-reveal className="mt-8 text-sm tracking-wide text-soft md:mt-12 md:text-base" style={delay(500)}>Desde 1991, educando con amor.</p>
                 </div>
+                <Wave fill="fill-white" />
             </section>
 
             {/* Edad, sede y mensaje listo */}
@@ -150,7 +151,7 @@ export default function Home() {
             </section>
 
             {/* Nuestra esencia */}
-            <section id="nosotros" className="relative scroll-mt-16 overflow-hidden bg-muted px-5 pb-20 pt-20 md:px-8 md:pb-40 md:pt-40">
+            <section id="nosotros" className="relative scroll-mt-16 overflow-hidden bg-cloud px-5 pb-20 pt-20 md:px-8 md:pb-40 md:pt-40">
                 <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
                 <Star className="float absolute right-[5%] top-36 hidden w-14 lg:block" style={delay(-2000)} />
                 <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2 lg:gap-24">
@@ -185,7 +186,7 @@ export default function Home() {
             </section>
 
             {/* Testimonios */}
-            <Section className="relative overflow-hidden bg-cream">
+            <Section className="relative overflow-hidden bg-cream pb-20 md:pb-36">
                 <Star className="float absolute right-[6%] top-10 hidden w-14 lg:block" />
                 <h2 data-reveal className="mb-6 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Lo cuentan las familias</h2>
                 <div role="region" aria-label="Testimonios de familias" tabIndex={0} className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-3 scroll-px-5 lg:mx-0 lg:grid lg:grid-cols-[1fr_1fr_1.25fr] lg:overflow-visible lg:px-0 lg:pb-0">
@@ -207,6 +208,7 @@ export default function Home() {
                         ))}
                     </div>
                 </div>
+                <Wave fill="fill-white" />
             </Section>
 
             {/* Un día con nosotros */}
@@ -257,7 +259,7 @@ export default function Home() {
             </Section>
 
             {/* Admisión */}
-            <Section id="admision" className="relative scroll-mt-16 bg-blue-50 pt-20 pb-20 md:pt-36 md:pb-36">
+            <Section id="admision" className="relative scroll-mt-16 bg-cloud pt-20 pb-20 md:pt-36 md:pb-36">
                 <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
                 <Wave fill="fill-white" />
                 <h2 data-reveal className="mb-7 text-[27px] font-bold md:mb-12 md:text-center md:text-5xl">Admisión en 4 pasos</h2>
@@ -315,10 +317,10 @@ export default function Home() {
             </Section>
 
             {/* Cierre */}
-            <Section className="relative overflow-hidden bg-star pt-20 md:pt-36">
+            <Section className="relative overflow-hidden bg-butter pt-20 pb-24 md:pt-36 md:pb-40">
                 <Wave fill="fill-white" className="-top-px bottom-auto rotate-0" />
-                <Star color="#ffffff" className="float absolute bottom-8 left-[46%] hidden w-16 lg:block" />
-                <Star color="#ffffff" className="float absolute right-[4%] top-24 hidden w-9 lg:block" style={delay(-3000)} />
+                <Star className="float absolute bottom-24 left-[46%] hidden w-16 lg:block" />
+                <Star className="float absolute right-[4%] top-24 hidden w-9 lg:block" style={delay(-3000)} />
                 <div data-reveal className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                     <div>
                         <h2 className="text-[32px] font-bold leading-tight md:text-5xl">Ven a conocernos</h2>

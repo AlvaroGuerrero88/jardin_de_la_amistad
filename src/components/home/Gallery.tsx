@@ -52,7 +52,7 @@ export function Gallery() {
                     if (event.key === "ArrowRight") move(1);
                     if (event.key === "ArrowLeft") move(-1);
                 }}
-                className="m-auto w-full max-w-5xl bg-transparent p-4 backdrop:bg-night/90"
+                className="m-auto w-full max-w-5xl bg-transparent p-4 backdrop:bg-navy/80 backdrop:backdrop-blur-sm"
             >
                 <Image src={photos[current].src} alt={photos[current].alt} width={1024} height={683} sizes="100vw" className="max-h-[75dvh] w-full rounded-3xl object-contain" />
                 <div className="mt-4 flex justify-center gap-3">

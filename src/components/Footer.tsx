@@ -10,8 +10,8 @@ const social = "flex h-11 w-11 items-center justify-center rounded-full bg-white
 
 export function Footer() {
     return (
-        <footer className="relative mt-10 bg-cloud text-navy md:mt-20">
-            {/* Onda superior: el celeste sube sobre la sección anterior */}
+        <footer className="relative bg-cloud text-navy">
+            {/* Onda superior: el celeste sube directamente sobre la última sección, sin franja blanca */}
             <Wave fill="fill-cloud" className="bottom-full top-auto" />
             <div className="mx-auto max-w-[1184px] px-5 pt-12 pb-32 md:px-8 md:pb-12">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">

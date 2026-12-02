@@ -44,7 +44,10 @@ export function AgePicker() {
                 </fieldset>
             </div>
             <div className="flex flex-col gap-4">
-                <p aria-live="polite" className="rounded-3xl rounded-br-md bg-[#E5F6EC] px-5 py-4">{message}</p>
+                <p aria-live="polite" className="flex gap-3 rounded-3xl rounded-br-md border border-yellow-200 bg-white px-5 py-4 shadow-sm">
+                    <WhatsAppIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-whatsapp" />
+                    <span>{message}</span>
+                </p>
                 <a href={whatsappLink(message, sede.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "whatsapp", size: "lg" })}>
                     <WhatsAppIcon className="h-6 w-6" /> Enviar por WhatsApp
                 </a>
