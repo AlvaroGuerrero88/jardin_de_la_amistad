@@ -8,6 +8,8 @@
   /* Azul marino más profundo: velo de la portada y fondos oscuros */
   --night: #142041;
   --sky: #C4E0F5;
+  /* Celeste pastel del pie de página */
+  --cloud: #DCEFFB;
   --deep: var(--navy);
   --ink: var(--navy);
   --soft: #4A5370;
@@ -32,6 +34,7 @@
 @theme inline {
   --color-navy: var(--navy);
   --color-cream: var(--cream);
+  --color-cloud: var(--cloud);
   --color-sky-soft: var(--sky);
   --color-deep: var(--deep);
   --color-night: var(--night);

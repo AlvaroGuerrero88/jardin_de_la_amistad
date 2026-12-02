@@ -3,18 +3,21 @@ import { Facebook, Instagram } from "lucide-react";
 import { CurrentYear } from "@/components/CurrentYear";
 import { PROGRAMS } from "@/lib/programs";
 import { SEDES } from "@/lib/whatsapp";
+import { Wave } from "@/components/Wave";
 
-const link = "inline-flex min-h-11 items-center text-white/85 hover:text-white hover:underline md:min-h-9";
-const social = "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20";
+const link = "inline-flex min-h-11 items-center text-navy underline-offset-4 hover:underline md:min-h-9";
+const social = "flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-sm transition-colors hover:bg-star";
 
 export function Footer() {
     return (
-        <footer className="bg-deep text-white">
+        <footer className="relative mt-10 bg-cloud text-navy md:mt-20">
+            {/* Onda superior: el celeste sube sobre la sección anterior */}
+            <Wave fill="fill-cloud" className="bottom-full top-auto" />
             <div className="mx-auto max-w-[1184px] px-5 pt-12 pb-32 md:px-8 md:pb-12">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
                     <div className="col-span-2 lg:col-span-1">
-                        <p className="text-2xl font-bold text-star">Jardín de la Amistad</p>
-                        <p className="mt-2 text-white/85">Educando con amor y excelencia. Desde 1991.</p>
+                        <p className="text-2xl font-bold">Jardín de la Amistad</p>
+                        <p className="mt-2">Educando con amor y excelencia. Desde 1991.</p>
                         <div className="mt-5 flex gap-3">
                             <a href="https://www.facebook.com/jardindelaamistad" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={social}><Facebook className="h-5 w-5" /></a>
                             <a href="https://www.instagram.com/nidojardindelaamistad/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={social}><Instagram className="h-5 w-5" /></a>
@@ -27,7 +30,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <p className="text-lg font-bold text-star">Programas</p>
+                        <p className="text-lg font-bold">Programas</p>
                         <ul className="mt-2">
                             {PROGRAMS.map((program) => (
                                 <li key={program.name}><Link href={program.href} className={link}>{program.name}</Link></li>
@@ -36,7 +39,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <p className="text-lg font-bold text-star">Familias</p>
+                        <p className="text-lg font-bold">Familias</p>
                         <ul className="mt-2">
                             <li><Link href="/#admision" className={link}>Admisión 2027</Link></li>
                             <li><Link href="/ficha-inscripcion" className={link}>Ficha de inscripción</Link></li>
@@ -47,11 +50,11 @@ export function Footer() {
                     </div>
 
                     <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">
-                        <p className="text-lg font-bold text-star">Sedes</p>
+                        <p className="text-lg font-bold">Sedes</p>
                         {SEDES.map((sede) => (
                             <div key={sede.id}>
                                 <p className="font-semibold">{sede.name}</p>
-                                <p className="text-white/85">{sede.address}</p>
+                                <p>{sede.address}</p>
                                 <div className="flex flex-wrap gap-x-4">
                                     {sede.phones.map((phone) => (
                                         <a key={phone} href={`tel:${phone.startsWith("01") ? "+511" + phone.slice(2).replace(/\s/g, "") : "+51" + phone.replace(/\s/g, "")}`} className={link}>{phone}</a>
@@ -62,9 +65,9 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/75 md:flex-row md:justify-between">
+                <div className="mt-10 flex flex-col gap-2 border-t border-navy/15 pt-6 text-sm text-soft md:flex-row md:justify-between">
                     <p>© <CurrentYear serverYear={new Date().getFullYear()} /> Nido Jardín de la Amistad. Todos los derechos reservados.</p>
-                    <p>Powered by <a href="https://www.agentumlabs.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Agentum Labs</a></p>
+                    <p>Powered by <a href="https://www.agentumlabs.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-navy">Agentum Labs</a></p>
                 </div>
             </div>
         </footer>

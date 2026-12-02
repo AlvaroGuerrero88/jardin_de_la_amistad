@@ -54,8 +54,8 @@ export function HeroSlides() {
 
     return (
         <>
-            {/* En computadora la foto se corre a la derecha y se funde con el azul, para que el título no tape caras */}
-            <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-full lg:left-[18%]">
+            {/* En tableta y computadora la foto se corre a la derecha y se funde con el crema, para que el título no tape caras */}
+            <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-full md:left-[30%] lg:left-[18%]">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.src}
@@ -82,20 +82,19 @@ export function HeroSlides() {
                 ))}
             </div>
 
-            {/* Velos: aseguran el contraste del texto sobre cualquier foto */}
-            <div className="absolute inset-x-0 top-0 z-[3] h-[72.2%] bg-linear-to-t from-night from-5% via-night/65 via-35% to-transparent to-65% md:hidden [@media(max-height:700px)]:via-night/85 [@media(max-height:700px)]:via-60% [@media(max-height:700px)]:to-95%" />
-            <div className="absolute inset-0 z-[3] hidden bg-linear-to-r from-night/60 to-transparent md:block lg:from-night lg:from-18% lg:via-night/75 lg:via-42% lg:to-68%" />
-            <div className="absolute inset-x-0 bottom-0 z-[3] hidden h-3/5 bg-linear-to-t from-night/90 via-night/75 to-transparent md:block lg:h-1/2 lg:from-night/90 lg:via-night/60" />
+            {/* Degradado crema: nace a la izquierda (abajo en celular) y se desvanece sobre la foto, sin tapar las caras */}
+            <div className="absolute inset-x-0 top-0 z-[3] h-[72.2%] bg-linear-to-t from-cream from-5% via-cream/80 via-35% to-transparent to-65% md:hidden [@media(max-height:700px)]:via-cream/90 [@media(max-height:700px)]:via-60% [@media(max-height:700px)]:to-95%" />
+            <div className="absolute inset-0 z-[3] hidden bg-linear-to-r from-cream from-30% via-cream/85 via-55% to-transparent to-80% md:block lg:from-18% lg:via-cream/85 lg:via-42% lg:to-62%" />
 
-            <div className="absolute bottom-12 right-3 z-20 flex items-center rounded-full md:bottom-24 md:right-8 md:bg-night/60 md:px-2">
+            <div className="absolute bottom-12 right-3 z-20 flex items-center rounded-full bg-white/85 shadow-sm md:bottom-24 md:right-8 md:px-2">
                 <div className="hidden md:flex">
                     {slides.map((slide, index) => (
-                        <button key={slide.src} type="button" onClick={() => show(index)} aria-label={`Ver foto ${index + 1} de ${slides.length}`} aria-current={index === current} className="flex h-11 w-9 items-center justify-center focus-visible:outline-white">
-                            <span className={cn("h-2.5 rounded-full transition-[width,background-color] duration-500", index === current ? "w-7 bg-star" : "w-2.5 bg-white")} />
+                        <button key={slide.src} type="button" onClick={() => show(index)} aria-label={`Ver foto ${index + 1} de ${slides.length}`} aria-current={index === current} className="flex h-11 w-9 items-center justify-center">
+                            <span className={cn("h-2.5 rounded-full transition-[width,background-color] duration-500", index === current ? "w-7 bg-navy" : "w-2.5 bg-navy/35")} />
                         </button>
                     ))}
                 </div>
-                <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Reanudar el movimiento" : "Pausar el movimiento"} className="flex h-11 w-11 items-center justify-center rounded-full text-white focus-visible:outline-white motion-reduce:hidden">
+                <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Reanudar el movimiento" : "Pausar el movimiento"} className="flex h-11 w-11 items-center justify-center rounded-full text-navy motion-reduce:hidden">
                     {paused ? <Play className="h-5 w-5 fill-current" aria-hidden="true" /> : <Pause className="h-5 w-5 fill-current" aria-hidden="true" />}
                 </button>
             </div>

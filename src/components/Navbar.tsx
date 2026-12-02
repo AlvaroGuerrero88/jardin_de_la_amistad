@@ -49,26 +49,25 @@ export function Navbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    // Sobre la foto de la portada: texto blanco y degradado oscuro. En lo demás, fondo blanco.
+    // Sobre la portada: en celular, barra crema translúcida; en computadora, la píldora blanca desde el inicio.
     const overPhoto = pathname === "/" && !scrolled && !menuOpen;
 
-    // Al bajar, en computadora el menú se vuelve una píldora blanca flotante.
-    const pill = scrolled && !menuOpen;
+    // En computadora el menú es una píldora blanca flotante sobre la portada y al bajar.
+    const pill = (scrolled || overPhoto) && !menuOpen;
 
     const closeMenus = () => {
         setMenuOpen(false);
         setProgramsOpen(false);
     };
 
-    const desktopLink = cn("flex min-h-11 items-center rounded-full px-4 font-bold transition-colors", overPhoto ? "text-white hover:bg-white/20" : "text-gray-700 hover:bg-cream hover:text-navy");
+    const desktopLink = cn("flex min-h-11 items-center rounded-full px-4 font-bold transition-colors", "text-navy hover:bg-cream");
     const mobileLink = "flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold text-ink hover:bg-cream";
 
     return (
-        <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-50 border-b transition-[background-color,padding] duration-300", overPhoto ? "border-transparent" : "border-line bg-white", pill && "lg:border-transparent lg:bg-transparent lg:pt-3")}>
-            <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-night/90 via-night/70 via-50% to-transparent transition-opacity duration-300 md:h-40", overPhoto ? "opacity-100" : "opacity-0")} />
+        <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-50 border-b transition-[background-color,padding] duration-300", overPhoto ? "border-transparent bg-cream/90 backdrop-blur-sm" : "border-line bg-white", pill && "lg:border-transparent lg:bg-transparent lg:pt-3")}>
             <nav aria-label="Principal" className={cn("mx-auto flex h-16 max-w-[1344px] items-center justify-between border border-transparent px-5 transition-[max-width,height,box-shadow,background-color] duration-300 md:h-[72px] md:px-8 2xl:max-w-[1600px]", pill && "lg:h-16 lg:w-[86%] lg:max-w-[1200px] lg:rounded-full lg:border-gray-100 lg:bg-white lg:shadow-lg 2xl:max-w-[1200px]")}>
                 <Link href="/" onClick={closeMenus} aria-label="Jardín de la Amistad, inicio">
-                    <Image src={overPhoto ? "/logo-claro.png" : "/logo.png"} alt="" width={1024} height={417} priority unoptimized className="h-11 w-auto md:h-12" />
+                    <Image src="/logo.png" alt="" width={1024} height={417} priority unoptimized className="h-11 w-auto md:h-12" />
                 </Link>
 
                 <div className="hidden items-center gap-1 lg:flex">
@@ -96,7 +95,7 @@ export function Navbar() {
                     <a href={INTRANET} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "sm" }), "ml-3 px-6")}>Intranet</a>
                 </div>
 
-                <button type="button" aria-expanded={menuOpen} aria-controls="menu-movil" onClick={() => setMenuOpen(!menuOpen)} className={cn("-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold lg:hidden", overPhoto ? "text-white" : "text-ink")}>
+                <button type="button" aria-expanded={menuOpen} aria-controls="menu-movil" onClick={() => setMenuOpen(!menuOpen)} className={cn("-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold lg:hidden text-navy")}>
                     {menuOpen ? "Cerrar" : "Menú"}
                     {menuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
                 </button>

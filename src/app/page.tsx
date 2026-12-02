@@ -74,7 +74,7 @@ export default function Home() {
     return (
         <>
             {/* Portada a pantalla completa */}
-            <section className="relative h-[calc(100svh-72px)] min-h-[540px] overflow-hidden bg-night text-white md:h-svh md:min-h-[640px]">
+            <section className="relative h-[calc(100svh-72px)] min-h-[540px] overflow-hidden bg-cream text-navy md:h-svh md:min-h-[640px]">
                 <HeroSlides />
                 <Star className="float absolute right-[7%] top-[20%] z-10 hidden w-16 md:block" />
                 <Star className="float absolute right-[16%] top-[15%] z-10 hidden w-7 md:block" style={delay(-2500)} />
@@ -82,12 +82,12 @@ export default function Home() {
                 <div className="relative z-10 mx-auto flex h-full max-w-[1344px] flex-col 2xl:max-w-[1600px] justify-end px-5 pb-14 md:px-8 md:pb-32">
                     <p className="hero-enter mb-3 self-start rounded-xl bg-star px-4 py-1.5 font-bold text-navy shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
                     <h1 className="hero-enter max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
-                        Aquí los niños <span className="text-star">construyen</span>, no memorizan
+                        Aquí los niños <span className="bg-[linear-gradient(transparent_64%,var(--star)_64%,var(--star)_90%,transparent_90%)] [box-decoration-break:clone]">construyen</span>, no memorizan
                     </h1>
-                    <p className="hero-enter mt-3 text-lg md:mt-5 md:text-2xl" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
+                    <p className="hero-enter mt-3 text-lg md:mt-5 md:max-w-[22ch] md:text-2xl xl:max-w-none" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
                     <div className="hero-enter mt-5 flex flex-col gap-3 sm:flex-row md:mt-8" style={delay(240)}>
                         <WhatsAppCTA message={VISIT_MESSAGE} className="md:min-h-15 md:px-10 md:text-xl">Agenda tu visita</WhatsAppCTA>
-                        <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mr-12 border-white text-ink sm:mr-0 md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
+                        <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mr-12 sm:mr-0 md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
                     </div>
                 </div>
                 <Wave fill="fill-cream" accent="fill-star" className="z-10" />
