@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WhatsAppProvider } from "@/components/WhatsAppProvider";
 import { JsonLd } from "@/components/JsonLd";
+import { Analytics } from "@/components/Analytics";
 import { SEDES } from "@/lib/whatsapp";
 import { GOOGLE_VERIFICATION, SHORT_NAME, SITE_NAME, SITE_URL, organizationJsonLd, pageMetadata, sedeJsonLd } from "@/lib/site";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
           <Footer />
           <WhatsAppButton />
         </WhatsAppProvider>
+        <Analytics />
       </body>
     </html>
   );

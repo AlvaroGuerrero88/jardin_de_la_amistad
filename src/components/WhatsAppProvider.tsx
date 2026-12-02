@@ -7,14 +7,17 @@ import { buttonVariants } from "@/components/ui/button";
 import { SEDES, WHATSAPP_NUMBERS, whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-const OpenWhatsApp = createContext<(message: string) => void>(() => {});
+const OpenWhatsApp = createContext<(message: string, origin: string) => void>(() => {});
 
 // Una sola ventana para todo el sitio: el padre elige la sede y se abre el WhatsApp de esa sede.
 export function WhatsAppProvider({ children }: { children: ReactNode }) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [message, setMessage] = useState("");
+    // Texto del botón que abrió la ventana, para Analytics.
+    const [origin, setOrigin] = useState("");
 
-    const open = (text: string) => {
+    const open = (text: string, from: string) => {
+        setOrigin(from);
         setMessage(text);
         dialogRef.current?.showModal();
     };
@@ -42,6 +45,8 @@ export function WhatsAppProvider({ children }: { children: ReactNode }) {
                             href={whatsappLink(`${message} (sede ${sede.name})`, sede.whatsapp)}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-sede={sede.name}
+                            data-origen={origin}
                             onClick={close}
                             className={cn(buttonVariants({ variant: "whatsapp" }), "h-auto justify-start gap-4 rounded-3xl px-5 py-4 text-left")}
                         >
@@ -81,7 +86,7 @@ export function WhatsAppCTA({ message, children, className, number, secondary = 
             onClick={(event) => {
                 if (number) return;
                 event.preventDefault();
-                open(message);
+                open(message, event.currentTarget.textContent?.trim() ?? "");
             }}
             className={cn(buttonVariants(secondary ? { variant: "whatsappOutline" } : { variant: "whatsapp", size: "lg" }), className)}
         >
