@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import { SEDES } from "@/lib/whatsapp";
+
+// Datos públicos del nido: una sola fuente para metadatos, JSON-LD, sitemap y llms.txt.
+export const SITE_URL = "https://www.jardindelaamistad.edu.pe";
+export const SITE_NAME = "Nido Jardín de la Amistad";
+export const SHORT_NAME = "Jardín de la Amistad";
+export const FOUNDED = "1991";
+export const HOURS = { days: "lunes a viernes", opens: "08:00", closes: "17:00" };
+export const SOCIAL = [
+    "https://www.facebook.com/jardindelaamistad",
+    "https://www.instagram.com/nidojardindelaamistad/",
+    "https://www.tiktok.com/@nidojardindelaamistad",
+];
+
+type Sede = (typeof SEDES)[number];
+
+// "905 455 922" → "+51 905 455 922"; "01 304 2922" → "+51 1 304 2922"
+export function phoneE164(phone: string) {
+    return phone.startsWith("01") ? `+51 1 ${phone.slice(3)}` : `+51 ${phone}`;
+}
+
+const ORG_ID = `${SITE_URL}/#organizacion`;
+const sedeId = (sede: Sede) => `${SITE_URL}${sede.page}#sede`;
+
+export function sedeJsonLd(sede: Sede) {
+    return {
+        "@type": ["Preschool", "ChildCare"],
+        "@id": sedeId(sede),
+        name: `${SITE_NAME} – Sede ${sede.name}`,
+        url: `${SITE_URL}${sede.page}`,
+        image: `${SITE_URL}${sede.image}`,
+        telephone: sede.phones.map(phoneE164),
+        address: {
+            "@type": "PostalAddress",
+            streetAddress: sede.street,
+            addressLocality: sede.district,
+            addressRegion: "Lima",
+            addressCountry: "PE",
+        },
+        hasMap: sede.map,
+        openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: HOURS.opens,
+            closes: HOURS.closes,
+        },
+        audience: { "@type": "PeopleAudience", suggestedMinAge: 1, suggestedMaxAge: 5 },
+        foundingDate: FOUNDED,
+        sameAs: SOCIAL,
+        parentOrganization: { "@id": ORG_ID },
+    };
+}
+
+export function organizationJsonLd() {
+    return {
+        "@type": ["Organization", "EducationalOrganization"],
+        "@id": ORG_ID,
+        name: SITE_NAME,
+        alternateName: "Jardín de la Amistad",
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.png`,
+        image: `${SITE_URL}/og.jpg`,
+        description: "Cuna y nido para niños de 1 a 5 años en Miraflores y Surquillo (Lima, Perú), desde 1991. Aprendizaje activo a través del juego.",
+        foundingDate: FOUNDED,
+        sameAs: SOCIAL,
+        telephone: phoneE164(SEDES[1].phones[1]),
+        areaServed: ["Miraflores", "Surquillo", "Lima"],
+        subOrganization: SEDES.map((sede) => ({ "@id": sedeId(sede) })),
+    };
+}
+
+export function faqJsonLd(questions: readonly { q: string; a: string }[]) {
+    return {
+        "@type": "FAQPage",
+        mainEntity: questions.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+    };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+    return {
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            item: `${SITE_URL}${item.path}`,
+        })),
+    };
+}
+
+// Metadatos de cada página: título y descripción propios, URL canónica y vista previa al compartir.
+// (Open Graph no se hereda campo por campo: cada página repite la imagen.)
+export function pageMetadata({ title, description, path, image = "/og.jpg", absoluteTitle = false }: { title: string; description: string; path: string; image?: string; absoluteTitle?: boolean }): Metadata {
+    const shareTitle = absoluteTitle ? title : `${title} | ${SHORT_NAME}`;
+    return {
+        title: absoluteTitle ? { absolute: title } : title,
+        description,
+        alternates: { canonical: path },
+        openGraph: {
+            type: "website",
+            locale: "es_PE",
+            siteName: SITE_NAME,
+            url: path,
+            title: shareTitle,
+            description,
+            images: [{ url: image, width: 1200, height: 630, alt: "Maestra abrazando a niños del Nido Jardín de la Amistad, junto al logo" }],
+        },
+        twitter: { card: "summary_large_image", title: shareTitle, description, images: [image] },
+    };
+}

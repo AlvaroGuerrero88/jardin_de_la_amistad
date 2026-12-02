@@ -51,7 +51,7 @@ export default function CunaPage() {
                             <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md relative">
                                 <img
                                     src="/images/testimonials/marilyn.jpg"
-                                    alt="Marilyn"
+                                    alt="Marilyn, mamá de Leticia"
                                     className="object-cover w-full h-full"
                                 />
                             </div>

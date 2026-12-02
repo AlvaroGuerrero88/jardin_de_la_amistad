@@ -29,7 +29,7 @@ export function VideoCard({ id, title, poster, className, sizes }: VideoCardProp
                 />
             ) : (
                 <button type="button" onClick={() => setPlaying(true)} aria-label={`Ver video: ${title}`} className="group absolute inset-0">
-                    <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
+                    <Image src={poster} alt={`Vista previa del video: ${title}`} fill sizes={sizes} className="object-cover" />
                     <span className="absolute inset-0 flex items-center justify-center">
                         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-star text-ink transition-transform group-hover:scale-105">
                             <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />

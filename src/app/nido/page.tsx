@@ -59,7 +59,7 @@ export default function NidoPage() {
                             <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md bg-orange-100 relative">
                                 <img
                                     src="/images/testimonials/gabriela.jpg"
-                                    alt="Gabriela"
+                                    alt="Gabriela, mamá de Salvador y Agustina"
                                     className="object-cover w-full h-full"
                                 />
                             </div>
@@ -93,16 +93,16 @@ export default function NidoPage() {
             <Section className="bg-gray-50">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                     <div className="h-64 md:h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-lg transform hover:scale-[1.02] transition-transform duration-300">
-                        <img src="/images/nido/nido-1.jpg" className="w-full h-full object-cover" />
+                        <img src="/images/nido/nido-1.jpg" alt="Tres niñas sonrientes caminando de la mano en el salón" className="w-full h-full object-cover" />
                     </div>
                     <div className="h-64 md:h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-lg transform hover:scale-[1.02] transition-transform duration-300">
-                        <img src="/images/nido/nido-2.jpg" className="w-full h-full object-cover" />
+                        <img src="/images/nido/nido-2.jpg" alt="Niños del nido mostrando sus pinturas de colores" className="w-full h-full object-cover" />
                     </div>
                     <div className="h-64 md:h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-lg transform hover:scale-[1.02] transition-transform duration-300">
-                        <img src="/images/nido/nido-3.jpg" className="w-full h-full object-cover" />
+                        <img src="/images/nido/nido-3.jpg" alt="Tres niños sentados en sus sillas, riendo en el aula" className="w-full h-full object-cover" />
                     </div>
                     <div className="h-64 md:h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-lg transform hover:scale-[1.02] transition-transform duration-300">
-                        <img src="/images/nido/nido-4.jpg" className="w-full h-full object-cover" />
+                        <img src="/images/nido/nido-4.jpg" alt="Niña construyendo con tubos de juego en el aula" className="w-full h-full object-cover" />
                     </div>
                 </div>
 

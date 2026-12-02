@@ -62,19 +62,22 @@ interface WhatsAppCTAProps {
     message: string;
     children: ReactNode;
     className?: string;
+    // Con número, va directo a esa sede sin preguntar.
+    number?: string;
 }
 
-export function WhatsAppCTA({ message, children, className }: WhatsAppCTAProps) {
+export function WhatsAppCTA({ message, children, className, number }: WhatsAppCTAProps) {
     const open = useContext(OpenWhatsApp);
 
     // Es un enlace real: si el JavaScript aún no carga, abre el número principal.
     return (
         <a
-            href={whatsappLink(message, WHATSAPP_NUMBERS.principal)}
+            href={whatsappLink(message, number ?? WHATSAPP_NUMBERS.principal)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-haspopup="dialog"
+            aria-haspopup={number ? undefined : "dialog"}
             onClick={(event) => {
+                if (number) return;
                 event.preventDefault();
                 open(message);
             }}

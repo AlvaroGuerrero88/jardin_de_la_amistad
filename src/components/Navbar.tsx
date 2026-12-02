@@ -67,7 +67,7 @@ export function Navbar() {
         <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-50 border-b transition-[background-color,padding] duration-300", overPhoto ? "border-transparent bg-cream/90 backdrop-blur-sm" : "border-line bg-white", pill && "lg:border-transparent lg:bg-transparent lg:pt-3")}>
             <nav aria-label="Principal" className={cn("mx-auto flex h-16 max-w-[1344px] items-center justify-between border border-transparent px-5 transition-[max-width,height,box-shadow,background-color] duration-300 md:h-[72px] md:px-8 2xl:max-w-[1600px]", pill && "lg:h-16 lg:w-[86%] lg:max-w-[1200px] lg:rounded-full lg:border-gray-100 lg:bg-white lg:shadow-lg 2xl:max-w-[1200px]")}>
                 <Link href="/" onClick={closeMenus} aria-label="Jardín de la Amistad, inicio">
-                    <Image src="/logo.png" alt="" width={1024} height={417} priority unoptimized className="h-11 w-auto md:h-12" />
+                    <Image src="/logo.png" alt="Logo del Jardín de la Amistad" width={1024} height={417} priority unoptimized className="h-11 w-auto md:h-12" />
                 </Link>
 
                 <div className="hidden items-center gap-1 lg:flex">

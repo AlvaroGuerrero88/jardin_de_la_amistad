@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, ChevronDown, MapPin, Pencil, Backpack } from "luc
 import type { CSSProperties } from "react";
 import { AgePicker } from "@/components/home/AgePicker";
 import { Gallery } from "@/components/home/Gallery";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/site";
 import { HeroSlides } from "@/components/home/HeroSlides";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { VideoCard } from "@/components/home/VideoCard";
@@ -68,12 +70,12 @@ export default function Home() {
     return (
         <>
             {/* Portada a pantalla completa */}
-            <section className="relative h-[calc(100svh-72px)] min-h-[540px] overflow-hidden bg-cream text-navy md:h-svh md:min-h-[640px]">
+            <section className="relative overflow-hidden bg-cream pt-16 text-navy md:h-svh md:min-h-[640px] md:pt-0">
                 <HeroSlides />
                 <Star className="float absolute right-[7%] top-[20%] z-10 hidden w-16 md:block" />
                 <Star className="float absolute right-[16%] top-[15%] z-10 hidden w-7 md:block" style={delay(-2500)} />
                 <Star className="float absolute right-[4%] top-[38%] z-10 hidden w-9 md:block" style={delay(-4500)} />
-                <div className="relative z-10 mx-auto flex h-full max-w-[1344px] flex-col 2xl:max-w-[1600px] justify-end px-5 pb-14 md:px-8 md:pb-32">
+                <div className="relative z-10 mx-auto flex max-w-[1344px] flex-col px-5 pt-6 pb-16 md:h-full md:justify-end md:px-8 md:pt-0 md:pb-32 2xl:max-w-[1600px]">
                     <p className="hero-enter mb-3 self-start rounded-xl bg-star px-4 py-1.5 font-bold text-navy shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
                     <h1 className="hero-enter max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
                         Aquí los niños <span className="bg-[linear-gradient(transparent_64%,var(--star)_64%,var(--star)_90%,transparent_90%)] [box-decoration-break:clone]">construyen</span>, no memorizan
@@ -81,7 +83,7 @@ export default function Home() {
                     <p className="hero-enter mt-3 text-lg md:mt-5 md:max-w-[22ch] md:text-2xl xl:max-w-none" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
                     <div className="hero-enter mt-5 flex flex-col gap-3 sm:flex-row md:mt-8" style={delay(240)}>
                         <WhatsAppCTA message={VISIT_MESSAGE} className="md:min-h-15 md:px-10 md:text-xl">Agenda tu visita</WhatsAppCTA>
-                        <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mr-12 sm:mr-0 md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
+                        <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>
                     </div>
                 </div>
                 <Wave fill="fill-cream" accent="fill-star" className="z-10" />
@@ -279,7 +281,10 @@ export default function Home() {
                                     <h3 className="text-xl font-bold">Sede {sede.name}</h3>
                                     <p className="flex items-center gap-2 text-soft"><MapPin className="h-5 w-5 flex-shrink-0" aria-hidden="true" />{sede.address}</p>
                                 </div>
-                                <a href={sede.map} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a la sede ${sede.name}`} className={buttonVariants({ variant: "outline" })}>Cómo llegar</a>
+                                <div className="flex flex-col gap-3 sm:flex-row">
+                                    <Link href={sede.page} className={cn(buttonVariants(), "sm:flex-1")}>Conoce la sede {sede.name}</Link>
+                                    <a href={sede.map} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a la sede ${sede.name}`} className={cn(buttonVariants({ variant: "outline" }), "sm:flex-1")}>Cómo llegar</a>
+                                </div>
                             </div>
                         </article>
                     ))}
@@ -316,6 +321,7 @@ export default function Home() {
                 </div>
             </Section>
             <ScrollReveal />
+            <JsonLd data={faqJsonLd(questions)} />
         </>
     );
 }

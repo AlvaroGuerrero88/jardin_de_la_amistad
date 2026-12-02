@@ -9,19 +9,27 @@ export const SEDES = [
     {
         id: "miraflores",
         name: "Miraflores",
+        district: "Miraflores",
+        street: "General Suárez 1310",
         address: "General Suárez 1310, Miraflores",
+        page: "/nido-miraflores",
         whatsapp: WHATSAPP_NUMBERS.miraflores,
         phones: ["905 455 922"],
         map: "https://maps.app.goo.gl/EcPFAqU61mAs9v678",
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.074209355445!2d-77.03254401683809!3d-12.107072211661523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c86b5821500b%3A0xf6d1769d6d64ca7e!2sNido%20Jard%C3%ADn%20de%20La%20Amistad!5e0!3m2!1ses-419!2spe!4v1764206745023!5m2!1ses-419!2spe",
         image: "/images/sedes/miraflores.jpg",
     },
     {
         id: "las-palomas",
         name: "Las Palomas",
+        district: "Surquillo",
+        street: "Las Palomas 213",
         address: "Las Palomas 213, Surquillo",
+        page: "/nido-surquillo",
         whatsapp: WHATSAPP_NUMBERS.lasPalomas,
         phones: ["01 304 2922", "902 159 500"],
         map: "https://maps.app.goo.gl/FkLHW4pyck1sAtfr5",
+        embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.074209355445!2d-77.03254401683809!3d-12.107072211661523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c86ce9aa74e3%3A0x72dc1d2ffe18a0f9!2sNido%20Jard%C3%ADn%20de%20la%20Amistad!5e0!3m2!1ses-419!2spe!4v1764206830615!5m2!1ses-419!2spe",
         image: "/images/sedes/palomas.jpg",
     },
 ] as const;
@@ -34,6 +42,8 @@ const MESSAGES: Record<string, string> = {
     "/after-school": "Hola, quiero información sobre After School",
     "/talleres-verano": "Hola, quiero información sobre los Talleres de Verano 2027",
     "/ficha-inscripcion": "Hola, quiero información sobre la Ficha de Inscripción 2027",
+    "/nido-miraflores": "Hola, quiero información sobre la sede Miraflores",
+    "/nido-surquillo": "Hola, quiero información sobre la sede Las Palomas (Surquillo)",
 };
 
 const DEFAULT_MESSAGE = "Hola, quiero información sobre el Nido Jardín de la Amistad";

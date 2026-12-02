@@ -9,8 +9,8 @@ const INTERVAL = 6000;
 
 // "position" encuadra las caras; "origin" es hacia dónde se acerca el zoom.
 const slides = [
-    { src: "/hero/portada/abrazo.jpg", alt: "Maestra abrazando a niños del Jardín de la Amistad", position: "object-[62%_40%] md:object-[50%_35%]", origin: "origin-[65%_40%]" },
-    { src: "/hero/portada/pintura.jpg", alt: "Niños pequeños pintando con las manos", position: "object-[57%_30%] md:object-[50%_15%]", origin: "origin-[55%_25%]" },
+    { src: "/hero/portada/abrazo.jpg", alt: "Maestra abrazando a niños del Jardín de la Amistad", position: "object-[72%_35%] md:object-[50%_35%]", origin: "origin-[65%_40%]" },
+    { src: "/hero/portada/pintura.jpg", alt: "Niños pequeños pintando con las manos", position: "object-[57%_18%] md:object-[50%_15%]", origin: "origin-[55%_25%]" },
     { src: "/hero/portada/amigos.jpg", alt: "Tres amigos con el uniforme del nido", position: "object-[48%_30%] md:object-[50%_25%]", origin: "origin-[50%_35%]" },
     { src: "/hero/portada/juego.jpg", alt: "Niños jugando con cajas en el parque", position: "object-[60%_50%] md:object-[50%_60%]", origin: "origin-[60%_60%]" },
 ];
@@ -53,9 +53,10 @@ export function HeroSlides() {
     }, [paused]);
 
     return (
-        <>
-            {/* En tableta y computadora la foto se corre a la derecha y se funde con el crema, para que el título no tape caras */}
-            <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-full md:left-[30%] lg:left-[18%]">
+        // En celular la foto va arriba, nítida y sin velo, y el texto debajo; desde tableta el contenedor
+        // deja de ocupar espacio y la foto se corre a la derecha fundiéndose con el crema.
+        <div className="relative h-[min(45svh,calc(100svh-460px))] min-h-[200px] md:static md:h-auto md:min-h-0">
+            <div className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] md:left-[30%] md:rounded-none lg:left-[18%]">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.src}
@@ -82,11 +83,10 @@ export function HeroSlides() {
                 ))}
             </div>
 
-            {/* Degradado crema: nace a la izquierda (abajo en celular) y se desvanece sobre la foto, sin tapar las caras */}
-            <div className="absolute inset-x-0 top-0 z-[3] h-[72.2%] bg-linear-to-t from-cream from-5% via-cream/80 via-35% to-transparent to-65% md:hidden [@media(max-height:700px)]:via-cream/90 [@media(max-height:700px)]:via-60% [@media(max-height:700px)]:to-95%" />
+            {/* Degradado crema solo desde tableta: nace a la izquierda y se desvanece sobre la foto, sin tapar las caras */}
             <div className="absolute inset-0 z-[3] hidden bg-linear-to-r from-cream from-30% via-cream/85 via-55% to-transparent to-80% md:block lg:from-18% lg:via-cream/85 lg:via-42% lg:to-62%" />
 
-            <div className="absolute bottom-12 right-3 z-20 flex items-center rounded-full bg-white/85 shadow-sm md:bottom-24 md:right-8 md:px-2">
+            <div className="absolute bottom-3 right-3 z-20 flex items-center rounded-full bg-white/85 shadow-sm md:bottom-24 md:right-8 md:px-2">
                 <div className="hidden md:flex">
                     {slides.map((slide, index) => (
                         <button key={slide.src} type="button" onClick={() => show(index)} aria-label={`Ver foto ${index + 1} de ${slides.length}`} aria-current={index === current} className="flex h-11 w-9 items-center justify-center">
@@ -98,6 +98,6 @@ export function HeroSlides() {
                     {paused ? <Play className="h-5 w-5 fill-current" aria-hidden="true" /> : <Pause className="h-5 w-5 fill-current" aria-hidden="true" />}
                 </button>
             </div>
-        </>
+        </div>
     );
 }
