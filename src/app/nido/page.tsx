@@ -199,7 +199,7 @@ export default function NidoPage() {
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="bg-white p-8 rounded-[2rem] shadow-xl border border-gray-100"
+                        className="bg-white p-5 sm:p-8 rounded-[2rem] shadow-xl border border-gray-100"
                     >
                         <h3 className="text-2xl font-bold text-gray-900 mb-6">Programas</h3>
                         <p className="text-gray-600 mb-8">
@@ -216,19 +216,19 @@ export default function NidoPage() {
                                 },
                                 {
                                     title: "PROGRAMA DE LECTURA EN VOZ ALTA Y BIBLIOTECA",
-                                    content: "Gracias a la implementación de bibliotecas en cada una de nuestras sedes, en nuestra institución la lectura se ha convertido en una actividad cotidiana. La lectura en voz alta no solo fortalece las habilidades lectoras y escritoras, sino que también despierta en los niños el gusto y la pasión por los libros. Esta práctica se convierte en una verdadera celebración de la lectura, enriquecida con rituales y pequeñas ceremonias que permiten a los niños vivir cada sesión como un momento especial y mágico.",
+                                    content: "Gracias a la implementación de bibliotecas en cada una de nuestras sedes, la lectura se ha convertido en una actividad cotidiana dentro de la institución. Hacerlo en voz alta no solo fortalece las habilidades de lectoescritura, sino que también despierta en los niños el gusto y la pasión por los libros. De este modo, cada sesión se transforma en una verdadera celebración, enriquecida con rituales y pequeñas ceremonias que les permiten vivir este espacio como un momento especial y mágico.",
                                     icon: "📚",
                                     color: "bg-blue-100 text-blue-700"
                                 },
                                 {
                                     title: "PROGRAMA DE JUEGOS COLECTIVOS",
-                                    content: "En el programa de juegos colectivos los niños aprenden a coordinar puntos de vista, desarrollan la tolerancia a la frustración y capacidades para la democracia dentro de un contexto socioemocional seguro. A diferencia del juego libre o individual, los juegos colectivos implican el seguimiento de reglas y llegar a acuerdos. Estos juegos resultan muy retadores para los niños pequeños pues se caracterizan por un pensamiento egocéntrico. De esta manera, los niños del Jardín de la Amistad tienen oportunidades para desarrollar un pensamiento más descentrado, más socializado y más coordinado.",
+                                    content: "En el programa de juegos colectivos, los niños aprenden a coordinar distintos puntos de vista y desarrollan tanto la tolerancia a la frustración como capacidades para la democracia, todo dentro de un entorno socioemocional seguro. A diferencia del juego libre o individual, estas dinámicas implican seguir reglas y llegar a acuerdos. Aunque resultan muy retadoras en la primera infancia —etapa caracterizada por el pensamiento egocéntrico—, brindan a los alumnos del Jardín de la Amistad valiosas oportunidades para desarrollar un pensamiento más descentrado, socializado y coordinado.",
                                     icon: "🤝",
                                     color: "bg-green-100 text-green-800"
                                 },
                                 {
                                     title: "PROGRAMA DE MATEMÁTICA",
-                                    content: "El objetivo de nuestro programa es que la enseñanza de la matemática deje de ser rígida y sea una propuesta aplicada y pensada para un mundo cotidiano. Considerando el dominio de la matemática como un ejercicio para lograr la ciudadanía y esto requiere no solo conocer el lenguaje matemático y hechos, conceptos y algoritmos, sino también procesos más complejos como la matematización de situaciones y la resolución de problemas.",
+                                    content: "Nuestro programa busca que la enseñanza de la matemática deje de ser rígida y se transforme en una propuesta práctica, conectada con el mundo cotidiano. Concebimos el aprendizaje matemático como una herramienta fundamental para formar ciudadanía; por ello, vamos más allá de memorizar conceptos, hechos o algoritmos, impulsando procesos complejos como la matematización de situaciones reales y la resolución de problemas.",
                                     icon: "🔢",
                                     color: "bg-purple-100 text-purple-700"
                                 },
@@ -240,13 +240,13 @@ export default function NidoPage() {
                                 },
                                 {
                                     title: "PROGRAMA DE CONCIENCIA FONOLÓGICA",
-                                    content: "El objetivo de este programa es brindar a los niños muchas oportunidades para empezar el reconocimiento de las letras y sus sonidos, a través de situaciones lúdicas pero al mismo tiempo están enmarcados dentro de un evento con propósito comunicativo. Diversas investigaciones demuestran que el desarrollo de la conciencia fonológica es una variable potente para la adquisición de la lectura y escritura.",
+                                    content: "El objetivo de este programa es brindar a los niños múltiples oportunidades para iniciarse en el reconocimiento de las letras y sus sonidos, a través de situaciones lúdicas que, al mismo tiempo, están enmarcadas en contextos con un propósito comunicativo real. Diversas investigaciones demuestran que el desarrollo de la conciencia fonológica es un factor determinante para la adquisición de la lectura y la escritura.",
                                     icon: "👂",
                                     color: "bg-pink-100 text-pink-700"
                                 },
                                 {
                                     title: "PROGRAMA DE AUTONOMÍA",
-                                    content: "Uno de los principios de nuestra propuesta es desarrollar en los niños hábitos y actitudes que le permitan desarrollarse con independencia y seguridad, ambas condiciones básicas para el éxito en la vida. Un niño autónomo es un niño feliz, seguro y capaz de realizar acciones por sí mismo. Por ello, generamos oportunidades e implementamos ambientes que favorezcan los proyectos de acción de cada niño, donde validamos sus iniciativas y deseos.",
+                                    content: "Uno de los principios de nuestra propuesta es fomentar en los niños hábitos y actitudes que les permitan desenvolverse con independencia y seguridad, dos condiciones básicas para el éxito en la vida. Un niño autónomo es un niño feliz, seguro y confiado en sus propias capacidades. Por ello, generamos oportunidades e implementamos ambientes que favorecen sus proyectos de acción, validando siempre sus iniciativas y deseos.",
                                     icon: "🌟",
                                     color: "bg-teal-100 text-teal-700"
                                 },

@@ -23,21 +23,21 @@ export function AccordionItem({ title, children, isOpen, onClick, className, ico
             <button
                 onClick={onClick}
                 className={cn(
-                    "flex w-full items-center justify-between px-6 py-4 text-left font-bold transition-all duration-300",
+                    "flex w-full items-center justify-between gap-2 px-4 py-4 text-left sm:px-6 font-bold transition-all duration-300",
                     isOpen ? "bg-opacity-100" : "bg-opacity-60 hover:bg-opacity-80",
                     color.split(" ")[0] // Background color
                 )}
             >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 sm:gap-4">
                     {icon && (
-                        <div className={cn("p-2 rounded-full bg-white/50", color.split(" ")[1])}>
+                        <div className={cn("flex-shrink-0 p-2 rounded-full bg-white/50", color.split(" ")[1])}>
                             {icon}
                         </div>
                     )}
-                    <span className={cn("text-lg", color.split(" ")[1])}>{title}</span>
+                    <span className={cn("text-base sm:text-lg", color.split(" ")[1])}>{title}</span>
                 </div>
                 <ChevronDown
-                    className={cn("h-6 w-6 transition-transform duration-300", isOpen && "rotate-180", color.split(" ")[1])}
+                    className={cn("h-6 w-6 flex-shrink-0 transition-transform duration-300", isOpen && "rotate-180", color.split(" ")[1])}
                 />
             </button>
             <AnimatePresence initial={false}>
@@ -49,7 +49,7 @@ export function AccordionItem({ title, children, isOpen, onClick, className, ico
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className={cn("overflow-hidden", color.split(" ")[0], "bg-opacity-20")}
                     >
-                        <div className="px-6 pb-6 pt-2 text-gray-700 leading-relaxed font-medium">
+                        <div className="px-4 pb-6 pt-2 text-gray-700 sm:px-6 leading-relaxed font-medium">
                             {children}
                         </div>
                     </motion.div>
