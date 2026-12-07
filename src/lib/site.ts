@@ -61,7 +61,7 @@ export function organizationJsonLd() {
         name: SITE_NAME,
         alternateName: "Jardín de la Amistad",
         url: SITE_URL,
-        logo: `${SITE_URL}/logo.png`,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 1024, height: 417 },
         image: `${SITE_URL}/og.jpg`,
         description: "Cuna y nido para niños de 1 a 5 años en Miraflores y Surquillo (Lima, Perú), desde 1991. Aprendizaje activo a través del juego.",
         foundingDate: FOUNDED,
@@ -69,6 +69,19 @@ export function organizationJsonLd() {
         telephone: phoneE164(SEDES[1].phones[1]),
         areaServed: ["Miraflores", "Surquillo", "Lima"],
         subOrganization: SEDES.map((sede) => ({ "@id": sedeId(sede) })),
+    };
+}
+
+// Nombre del sitio que Google muestra en los resultados; va en la página de inicio.
+export function websiteJsonLd() {
+    return {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#web`,
+        name: SHORT_NAME,
+        alternateName: SITE_NAME,
+        url: `${SITE_URL}/`,
+        inLanguage: "es-PE",
+        publisher: { "@id": ORG_ID },
     };
 }
 

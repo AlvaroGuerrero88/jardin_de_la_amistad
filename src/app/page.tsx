@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { AgePicker } from "@/components/home/AgePicker";
 import { Gallery } from "@/components/home/Gallery";
 import { JsonLd } from "@/components/JsonLd";
-import { faqJsonLd } from "@/lib/site";
+import { faqJsonLd, websiteJsonLd } from "@/lib/site";
 import { HeroSlides } from "@/components/home/HeroSlides";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { VideoCard } from "@/components/home/VideoCard";
@@ -321,7 +321,7 @@ export default function Home() {
                 </div>
             </Section>
             <ScrollReveal />
-            <JsonLd data={faqJsonLd(questions)} />
+            <JsonLd data={[websiteJsonLd(), faqJsonLd(questions)]} />
         </>
     );
 }
