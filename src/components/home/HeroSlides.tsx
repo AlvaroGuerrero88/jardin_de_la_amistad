@@ -9,6 +9,7 @@ const INTERVAL = 6000;
 
 // "position" encuadra las caras; "origin" es hacia dónde se acerca el zoom.
 const slides = [
+    { src: "/hero/portada/mural.jpg", alt: "Bebé sonriente pintando con las manos un gran mural de colores", position: "object-[70%_28%] md:object-[68%_30%]", origin: "origin-[70%_30%]" },
     { src: "/hero/portada/abrazo.jpg", alt: "Maestra abrazando a niños del Jardín de la Amistad", position: "object-[72%_35%] md:object-[50%_35%]", origin: "origin-[65%_40%]" },
     { src: "/hero/portada/pintura.jpg", alt: "Niños pequeños pintando con las manos", position: "object-[57%_18%] md:object-[50%_15%]", origin: "origin-[55%_25%]" },
     { src: "/hero/portada/amigos.jpg", alt: "Tres amigos con el uniforme del nido", position: "object-[48%_30%] md:object-[50%_25%]", origin: "origin-[50%_35%]" },
