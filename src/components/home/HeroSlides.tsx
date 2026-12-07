@@ -12,8 +12,8 @@ const slides = [
     { src: "/hero/portada/mural.jpg", alt: "Bebé sonriente pintando con las manos un gran mural de colores", position: "object-[70%_28%] md:object-[68%_30%]", origin: "origin-[70%_30%]" },
     { src: "/hero/portada/abrazo.jpg", alt: "Maestra abrazando a niños del Jardín de la Amistad", position: "object-[72%_35%] md:object-[50%_35%]", origin: "origin-[65%_40%]" },
     { src: "/hero/portada/pintura.jpg", alt: "Niños pequeños pintando con las manos", position: "object-[57%_18%] md:object-[50%_15%]", origin: "origin-[55%_25%]" },
-    { src: "/hero/portada/amigos.jpg", alt: "Tres amigos con el uniforme del nido", position: "object-[48%_30%] md:object-[50%_25%]", origin: "origin-[50%_35%]" },
     { src: "/hero/portada/juego.jpg", alt: "Niños jugando con cajas en el parque", position: "object-[60%_50%] md:object-[50%_60%]", origin: "origin-[60%_60%]" },
+    { src: "/hero/portada/palomas.jpg", alt: "Cuatro niños sonrientes saludando con los brazos en alto en un pasillo de la sede Las Palomas", position: "object-[90%_35%] md:object-[94%_35%] lg:object-[96%_35%]", origin: "origin-[68%_35%]" },
 ];
 
 export function HeroSlides() {
