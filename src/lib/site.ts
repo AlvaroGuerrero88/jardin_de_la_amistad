@@ -40,6 +40,7 @@ export function sedeJsonLd(sede: Sede) {
             addressRegion: "Lima",
             addressCountry: "PE",
         },
+        geo: { "@type": "GeoCoordinates", ...sede.geo },
         hasMap: sede.map,
         openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",

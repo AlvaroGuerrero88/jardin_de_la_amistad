@@ -77,10 +77,14 @@ export default function Home() {
                 <Star className="float absolute right-[4%] top-[38%] z-10 hidden w-9 md:block" style={delay(-4500)} />
                 <div className="relative z-10 mx-auto flex max-w-[1344px] flex-col px-5 pt-6 pb-14 md:h-full md:justify-end md:px-8 md:pt-0 md:pb-32 2xl:max-w-[1600px]">
                     <p className="hero-enter mb-3 self-start rounded-xl bg-star px-4 py-1.5 font-bold text-navy shadow-2xl md:mb-5 md:px-6 md:py-2 md:text-xl">Admisión 2027 abierta</p>
-                    <h1 className="hero-enter max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
-                        Aquí los niños <span className="bg-[linear-gradient(transparent_64%,var(--star)_64%,var(--star)_90%,transparent_90%)] [box-decoration-break:clone]">construyen</span>, no memorizan
+                    {/* Un solo H1 con la frase y el subtítulo (categoría y distritos); se ve igual que antes. */}
+                    <h1>
+                        <span className="hero-enter block max-w-[11em] text-[clamp(2.25rem,5.6vw,5.5rem)] font-bold leading-[1.04]" style={delay(80)}>
+                            Aquí los niños <span className="bg-[linear-gradient(transparent_64%,var(--star)_64%,var(--star)_90%,transparent_90%)] [box-decoration-break:clone]">construyen</span>, no memorizan
+                        </span>
+                        <span className="sr-only"> — </span>
+                        <span className="hero-enter mt-3 block text-lg font-normal [text-wrap:wrap] md:mt-5 md:max-w-[22ch] md:text-2xl xl:max-w-none" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</span>
                     </h1>
-                    <p className="hero-enter mt-3 text-lg md:mt-5 md:max-w-[22ch] md:text-2xl xl:max-w-none" style={delay(160)}>Cuna y nido de 1 a 5 años en Miraflores y Surquillo</p>
                     <div data-hero-cta className="hero-enter mt-5 flex flex-col gap-3 sm:flex-row md:mt-8" style={delay(240)}>
                         <WhatsAppCTA message={VISIT_MESSAGE} className="md:min-h-15 md:px-10 md:text-xl">Agenda tu visita</WhatsAppCTA>
                         <a href="#programas" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:min-h-15 md:px-10 md:text-xl")}>Ver programas</a>

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, MapPin, Phone, Smile } from "lucide-react";
@@ -38,11 +39,14 @@ export function SedePage({ sede, title, intro, photoAlt }: SedePageProps) {
             icon: Phone,
             label: sede.phones.length > 1 ? "Teléfonos" : "Teléfono",
             content: (
-                <span className="flex flex-wrap gap-x-4">
-                    {sede.phones.map((phone) => (
-                        <a key={phone} href={`tel:${phoneE164(phone).replace(/\s/g, "")}`} className="font-bold underline underline-offset-4">{phone}</a>
+                <>
+                    {sede.phones.map((phone, index) => (
+                        <Fragment key={phone}>
+                            {index > 0 && " · "}
+                            <a href={`tel:${phoneE164(phone).replace(/\s/g, "")}`} className="font-bold underline underline-offset-4">{phone}</a>
+                        </Fragment>
                     ))}
-                </span>
+                </>
             ),
         },
         { icon: Clock, label: "Horario de atención", content: "Lunes a viernes, de 8:00 a. m. a 5:00 p. m." },

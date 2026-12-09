@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
 import { CurrentYear } from "@/components/CurrentYear";
 import { PROGRAMS } from "@/lib/programs";
+import { phoneE164 } from "@/lib/site";
 import { SEDES } from "@/lib/whatsapp";
 import { Wave } from "@/components/Wave";
 
@@ -55,11 +57,15 @@ export function Footer() {
                             <div key={sede.id}>
                                 <Link href={sede.page} className={`${link} font-semibold`}>Sede {sede.name}</Link>
                                 <p>{sede.address}</p>
-                                <div className="flex flex-wrap gap-x-4">
-                                    {sede.phones.map((phone) => (
-                                        <a key={phone} href={`tel:${phone.startsWith("01") ? "+511" + phone.slice(2).replace(/\s/g, "") : "+51" + phone.replace(/\s/g, "")}`} className={link}>{phone}</a>
+                                {/* Texto en línea con " · " para que los números no se lean pegados */}
+                                <p>
+                                    {sede.phones.map((phone, index) => (
+                                        <Fragment key={phone}>
+                                            {index > 0 && " · "}
+                                            <a href={`tel:${phoneE164(phone).replace(/\s/g, "")}`} className={link}>{phone}</a>
+                                        </Fragment>
                                     ))}
-                                </div>
+                                </p>
                             </div>
                         ))}
                     </div>
