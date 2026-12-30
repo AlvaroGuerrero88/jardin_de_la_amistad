@@ -1,16 +1,29 @@
 import nodemailer from "nodemailer";
-import { inscriptionSchema, type InscriptionData, type ParentData } from "@/lib/schemas/inscriptionSchema";
+import { inscriptionSchema, needsTutor, type InscriptionData, type ParentData, type ParentKey } from "@/lib/schemas/inscriptionSchema";
+import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, cleanInscription, contactEmail, formatLimaDateTime, sedeInfo } from "@/lib/inscription";
+import type { SedeId } from "@/lib/site";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 
-const DEFAULT_RECIPIENTS = [
-    "secretaria@jardindelaamistad.edu.pe",
-    "jamistad91@hotmail.com",
-    "palomitasdeljardindelaamistad@gmail.com",
-    "nidojardindelaamistad@gmail.com",
-];
+// Destinatarios por sede, más los que reciben todas las fichas. Cada variable acepta
+// varios correos separados por comas; si no existe, se usa el valor por defecto.
+const RECIPIENTS: Record<SedeId, { env: string; fallback: string }> = {
+    "las-palomas": { env: "FICHA_TO_PALOMAS", fallback: "palomitasdeljardindelaamistad@gmail.com" },
+    miraflores: { env: "FICHA_TO_MIRAFLORES", fallback: "secretaria.jardindelaamistad@gmail.com" },
+};
+const ALWAYS = { env: "FICHA_TO_SIEMPRE", fallback: "jamistad91@hotmail.com" };
+
+function emailList(source: { env: string; fallback: string }): string[] {
+    const raw = process.env[source.env]?.trim() || source.fallback;
+    return raw.split(",").map((e) => e.trim()).filter(Boolean);
+}
+
+function recipientsFor(sede: SedeId): string[] {
+    const all = [...emailList(RECIPIENTS[sede]), ...emailList(ALWAYS)];
+    return [...new Set(all.map((e) => e.toLowerCase()))];
+}
 
 // ---------- Origen permitido ----------
 
@@ -95,10 +108,10 @@ function section(title: string, rows: Row[]): string {
     );
 }
 
-function parentRows(p: ParentData): Row[] {
+function parentRows(p: ParentData, relationship: string): Row[] {
     return [
         ["Apellidos y nombres", p.fullName],
-        ["Parentesco", p.relationship],
+        ["Parentesco", relationship],
         ["Fecha de nacimiento", p.birthDate],
         ["Edad", p.age],
         ["DNI", p.dni],
@@ -118,16 +131,36 @@ function parentRows(p: ParentData): Row[] {
     ];
 }
 
-function hasSecondGuardian(g?: ParentData): g is ParentData {
-    if (!g) return false;
-    return Object.values(g).some((v) => typeof v === "string" && v.trim() !== "");
+function parentSection(d: InscriptionData, key: ParentKey): string {
+    const { title, relationship } = PARENT_LABELS[key];
+    const parent = d.parents[key] ?? {};
+    if (parent.notApplicable) {
+        return section(title, [["Estado", `No aplica – ${parent.notApplicableReason ?? ""}`]]);
+    }
+    return section(title, parentRows(parent, relationship));
 }
 
-function buildHtml(d: InscriptionData): string {
+function buildHtml(d: InscriptionData, sentAt: Date): string {
     const { student: s, important: i, personal: p } = d;
+    const sede = sedeInfo(d.sede);
     const parts = [
         `<h1 style="font-size:20px;color:#333;margin:0 0 4px">Nueva ficha de inscripción 2027</h1>`,
         `<p style="color:#666;margin:0 0 8px;font-size:14px">Enviada desde la web. La ficha completa con firmas va adjunta en PDF.</p>`,
+    ];
+    if (!d.consents.photos) {
+        parts.push(
+            `<div style="margin:16px 0;padding:12px 14px;border:2px solid #B71C1C;background:#FFEBEE;color:#B71C1C;font-size:15px;font-weight:bold;border-radius:6px">` +
+                `⚠ NO autorizó publicar fotos ni videos de ${escapeHtml(s.firstName)} ${escapeHtml(s.lastName)}. No publiquen imágenes de este niño(a).` +
+                `</div>`,
+        );
+    }
+    parts.push(
+        section("Sede", [
+            ["Sede", sede?.name],
+            ["Dirección", sede?.address],
+            ["Empresa responsable", sede?.company],
+            ["RUC", sede?.ruc],
+        ]),
         section("Alumno", [
             ["Apellidos", s.lastName],
             ["Nombres", s.firstName],
@@ -149,11 +182,10 @@ function buildHtml(d: InscriptionData): string {
             ["Teléfono de emergencia", i.emergencyContact.phone],
             ["Responsable de pagos", i.paymentResponsible],
         ]),
-        section("Apoderado principal", parentRows(d.guardian1)),
-    ];
-    if (hasSecondGuardian(d.guardian2)) {
-        parts.push(section("Segundo apoderado", parentRows(d.guardian2)));
-    }
+        parentSection(d, "mother"),
+        parentSection(d, "father"),
+    );
+    if (needsTutor(d.parents)) parts.push(parentSection(d, "tutor"));
     parts.push(
         section("Desarrollo y salud", [
             ["Dificultades en embarazo/parto", p.pregnancyDifficulty],
@@ -176,6 +208,10 @@ function buildHtml(d: InscriptionData): string {
             ["Informe de especialista", p.specialistReport],
             ["Terapia", p.therapy],
             ["Tipo de terapia", p.therapyType],
+        ]),
+        section("Autorizaciones", [
+            ...CONSENT_KEYS.map((key): Row => [CONSENT_TEXTS[key], Boolean(d.consents[key])]),
+            ["Fecha y hora de envío", `${formatLimaDateTime(sentAt)} (hora de Lima)`],
         ]),
     );
     return `<!DOCTYPE html><html lang="es"><body style="font-family:Arial,Helvetica,sans-serif;max-width:680px;margin:0 auto;padding:16px">${parts.join("")}</body></html>`;
@@ -247,8 +283,10 @@ export async function POST(req: Request) {
         return jsonError(400, "PDF inválido");
     }
 
-    const ficha = parsed.data;
-    const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, FICHA_TO } = process.env;
+    // Los datos de los bloques que marcaron "No aplica" no se envían.
+    const ficha = cleanInscription(parsed.data);
+    const sedeName = sedeInfo(ficha.sede)?.name ?? "";
+    const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
 
     try {
         if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
@@ -263,21 +301,16 @@ export async function POST(req: Request) {
             auth: { user: SMTP_USER, pass: SMTP_PASS },
         });
 
-        const recipients = (FICHA_TO ?? "")
-            .split(",")
-            .map((e) => e.trim())
-            .filter(Boolean);
-
         const lastName = oneLine(ficha.student.lastName);
         const firstName = oneLine(ficha.student.firstName);
         const age = oneLine(ficha.student.age) || "?";
 
         await transporter.sendMail({
             from: MAIL_FROM || SMTP_USER,
-            to: recipients.length > 0 ? recipients : DEFAULT_RECIPIENTS,
-            replyTo: ficha.guardian1.email,
-            subject: `Nueva ficha de inscripción 2027 – ${lastName}, ${firstName} (${age} años)`,
-            html: buildHtml(ficha),
+            to: recipientsFor(ficha.sede),
+            replyTo: contactEmail(ficha),
+            subject: `[${sedeName}] Nueva ficha de inscripción 2027 – ${lastName}, ${firstName} (${age} años)`,
+            html: buildHtml(ficha, new Date()),
             attachments: [
                 {
                     filename: `Ficha_Matricula_2027_${fileSafe(lastName)}.pdf`,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SEDE_IDS } from "@/lib/site";
 
 // Una opción sin marcar llega como null o "": se trata como "sin respuesta" para no bloquear el avance.
 const optionalChoice = <const T extends readonly [string, ...string[]]>(options: T) =>
@@ -29,12 +30,14 @@ export const importantInfoSchema = z.object({
     paymentResponsible: z.string({ error: "Seleccione responsable" }).refine((val) => ["Papá", "Mamá", "Otro apoderado"].includes(val), { message: "Seleccione responsable" }),
 });
 
-export const parentSchema = z.object({
-    fullName: z.string().min(5, "Obligatorio"),
-    relationship: z.string().min(1, "Seleccione parentesco"),
+// Madre, padre y tutor(a) legal. El parentesco es fijo según el bloque.
+// Los campos se declaran sueltos y los obligatorios se revisan en `parentsSchema`,
+// porque dependen de "No aplica" y de si hace falta el tutor(a).
+const parentBlockSchema = z.object({
+    fullName: z.string().optional(),
     birthDate: z.string().optional(),
     age: z.string().optional(),
-    dni: z.string().length(8, "8 dígitos"),
+    dni: z.string().optional(),
     civilStatus: z.string().optional(),
     nationality: z.string().optional(),
     district: z.string().optional(),
@@ -43,23 +46,78 @@ export const parentSchema = z.object({
     educationLevel: z.string().optional(), // Grado de estudios
     jobTitle: z.string().optional(), // Cargo
     workCenter: z.string().optional(),
-    workPhone: z.string().optional(), // There was workPhone in previous but Celular is main
-    mobilePhone: z.string().min(9, "9 dígitos"), // Celular
-    email: z.string().email("Inválido"),
+    workPhone: z.string().optional(),
+    mobilePhone: z.string().optional(), // Celular
+    email: z.string().optional(),
     languages: z.string().optional(),
     religion: z.string().optional(),
+    notApplicable: z.boolean().optional(),
+    notApplicableReason: z.string().optional(),
 });
 
-// Segundo apoderado: todo es opcional. Solo se revisa el formato de lo que se llegue a escribir.
-export const optionalParentSchema = parentSchema.extend({
-    fullName: z.string().optional(),
-    relationship: z.string().optional(),
-    dni: z.string().length(8, "8 dígitos").or(z.literal("")).optional(),
-    mobilePhone: z.string().min(9, "9 dígitos").or(z.literal("")).optional(),
-    email: z.string().email("Inválido").or(z.literal("")).optional(),
+export type ParentData = z.infer<typeof parentBlockSchema>;
+
+// Campos obligatorios de cada bloque que aplica.
+const requiredParentSchema = z.object({
+    fullName: z.string({ error: "Obligatorio" }).min(5, "Obligatorio"),
+    dni: z.string({ error: "8 dígitos" }).length(8, "8 dígitos"),
+    mobilePhone: z.string({ error: "9 dígitos" }).min(9, "9 dígitos"),
+    email: z.string({ error: "Inválido" }).email("Inválido"),
 });
 
-export type ParentData = z.infer<typeof optionalParentSchema>;
+export const NOT_APPLICABLE_REASONS = [
+    "Fallecido(a)",
+    "No ejerce la patria potestad",
+    "Familia monoparental",
+    "Prefiero explicarlo en secretaría",
+] as const;
+
+export type ParentKey = "mother" | "father" | "tutor";
+
+const block = z.preprocess((value) => value ?? {}, parentBlockSchema);
+
+export const parentsSchema = z
+    .object({
+        mother: block,
+        father: block,
+        tutor: block,
+    })
+    .superRefine((parents, ctx) => {
+        const requireFields = (key: ParentKey) => {
+            const result = requiredParentSchema.safeParse(parents[key]);
+            if (result.success) return;
+            for (const issue of result.error.issues) {
+                ctx.addIssue({ code: "custom", path: [key, ...issue.path], message: issue.message });
+            }
+        };
+        for (const key of ["mother", "father"] as const) {
+            const parent = parents[key];
+            if (parent.notApplicable) {
+                if (!NOT_APPLICABLE_REASONS.includes(parent.notApplicableReason as (typeof NOT_APPLICABLE_REASONS)[number])) {
+                    ctx.addIssue({ code: "custom", path: [key, "notApplicableReason"], message: "Seleccione el motivo" });
+                }
+            } else {
+                requireFields(key);
+            }
+        }
+        if (needsTutor(parents)) requireFields("tutor");
+    });
+
+export type ParentsData = z.infer<typeof parentsSchema>;
+
+// Si madre y padre marcaron "No aplica", se pide un tutor(a) legal.
+export function needsTutor(parents: { mother?: ParentData; father?: ParentData } | undefined): boolean {
+    return Boolean(parents?.mother?.notApplicable && parents?.father?.notApplicable);
+}
+
+// Bloques cuyos datos cuentan: los que no marcaron "No aplica", y el tutor(a) solo si hace falta.
+export function activeParents(parents: Partial<ParentsData> | undefined): ParentKey[] {
+    const keys: ParentKey[] = [];
+    if (!parents?.mother?.notApplicable) keys.push("mother");
+    if (!parents?.father?.notApplicable) keys.push("father");
+    if (needsTutor(parents)) keys.push("tutor");
+    return keys;
+}
 
 // Point 5: Personal Data
 export const personalDataSchema = z.object({
@@ -93,17 +151,56 @@ export const personalDataSchema = z.object({
 });
 
 export const signatureSchema = z.object({
-    guardian1Signature: z.string().optional(),
-    guardian2Signature: z.string().optional(),
+    motherSignature: z.string().optional(),
+    fatherSignature: z.string().optional(),
+    tutorSignature: z.string().optional(),
 });
 
-export const inscriptionSchema = z.object({
-    student: studentSchema,
-    important: importantInfoSchema,
-    guardian1: parentSchema,
-    guardian2: optionalParentSchema.optional(),
-    personal: personalDataSchema,
-    signatures: signatureSchema,
-});
+// Autorizaciones del paso 5. "privacy" siempre es obligatoria; "sensitive" solo si
+// se entregaron datos de salud y desarrollo o la religión (se revisa en inscriptionSchema).
+export const consentsSchema = z.preprocess(
+    (value) => value ?? {},
+    z
+        .object({
+            privacy: z.boolean().optional(),
+            sensitive: z.boolean().optional(),
+            photos: z.boolean().optional(),
+            marketing: z.boolean().optional(),
+        })
+        .superRefine((consents, ctx) => {
+            if (!consents.privacy) {
+                ctx.addIssue({ code: "custom", path: ["privacy"], message: "Debes aceptar la Política de privacidad para enviar la ficha" });
+            }
+        }),
+);
+
+export const inscriptionSchema = z
+    .object({
+        sede: z.enum(SEDE_IDS, { error: "Seleccione la sede" }),
+        student: studentSchema,
+        important: importantInfoSchema,
+        parents: parentsSchema,
+        personal: personalDataSchema,
+        signatures: signatureSchema,
+        consents: consentsSchema,
+    })
+    .superRefine((data, ctx) => {
+        if (hasSensitiveData(data) && !data.consents.sensitive) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["consents", "sensitive"],
+                message: "Como entregaste datos de salud, desarrollo o religión, necesitamos esta autorización",
+            });
+        }
+    });
 
 export type InscriptionData = z.infer<typeof inscriptionSchema>;
+
+// ¿Se llenó algún dato del paso 4 (Desarrollo y salud) o la religión de algún bloque que aplica?
+export function hasSensitiveData(data: Pick<Partial<InscriptionData>, "personal" | "parents">): boolean {
+    const health = Object.values(data.personal ?? {}).some((value) =>
+        typeof value === "string" ? value.trim() !== "" : value === true,
+    );
+    const religion = activeParents(data.parents).some((key) => (data.parents?.[key]?.religion ?? "").trim() !== "");
+    return health || religion;
+}

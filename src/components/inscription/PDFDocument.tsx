@@ -1,5 +1,6 @@
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
-import { InscriptionData, ParentData } from "@/lib/schemas/inscriptionSchema";
+import { InscriptionData, ParentData, needsTutor, type ParentKey } from "@/lib/schemas/inscriptionSchema";
+import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, formatLimaDateTime, sedeInfo, signers } from "@/lib/inscription";
 
 const styles = StyleSheet.create({
     page: {
@@ -106,6 +107,8 @@ const styles = StyleSheet.create({
 
 interface PDFDocumentProps {
     data: InscriptionData;
+    // Fecha y hora de envío que se muestra en "Autorizaciones".
+    sentAt?: Date;
 }
 
 const Field = ({ label, value, width = '100%' }: { label: string, value?: string, width?: string }) => (
@@ -115,8 +118,12 @@ const Field = ({ label, value, width = '100%' }: { label: string, value?: string
     </View>
 );
 
-export function InscriptionPDF({ data }: PDFDocumentProps) {
-    const hasSecondGuardian = Object.values(data.guardian2 ?? {}).some(Boolean) || Boolean(data.signatures?.guardian2Signature);
+export function InscriptionPDF({ data, sentAt }: PDFDocumentProps) {
+    const sede = sedeInfo(data.sede);
+    const parentBlocks: ParentKey[] = needsTutor(data.parents) ? ["mother", "father", "tutor"] : ["mother", "father"];
+    const firmantes = signers(data.parents);
+    // Numeración de secciones: 1 y 2 fijas, luego un número por bloque de padres.
+    const personalNumber = 3 + parentBlocks.length;
 
     return (
         <Document>
@@ -131,6 +138,15 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                         <Text style={{ fontSize: 10 }}>Nido Jardín de la Amistad</Text>
                     </View>
                 </View>
+
+                {/* Sede y empresa responsable de los datos */}
+                {sede && (
+                    <View style={{ marginBottom: 4, padding: 6, borderWidth: 1, borderColor: '#E65100', borderRadius: 3 }}>
+                        <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#E65100' }}>Sede: {sede.name} – {sede.address}</Text>
+                        <Text>Empresa responsable: {sede.company} · RUC {sede.ruc}</Text>
+                        <Text>Domicilio: {sede.domicile}</Text>
+                    </View>
+                )}
 
                 {/* 1. DATOS GENERALES DEL ALUMNO */}
                 <View>
@@ -178,28 +194,30 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                     </View>
                 </View>
 
-                {/* 3 & 4. DATOS DE LOS APODERADOS */}
-                <View>
-                    <Text style={styles.sectionTitle}>3. APODERADO PRINCIPAL</Text>
-                    <ParentFields data={data.guardian1} />
-                </View>
-                <View>
-                    <Text style={styles.sectionTitle}>4. SEGUNDO APODERADO</Text>
-                    {hasSecondGuardian && data.guardian2 ? <ParentFields data={data.guardian2} /> : <Text>No se registró un segundo apoderado.</Text>}
-                </View>
+                {/* Madre, padre y, si hace falta, tutor(a) legal */}
+                {parentBlocks.map((key, index) => (
+                    <View key={key}>
+                        <Text style={styles.sectionTitle}>{3 + index}. {PARENT_LABELS[key].title.toUpperCase()}</Text>
+                        {data.parents[key]?.notApplicable ? (
+                            <Text>No aplica – {data.parents[key].notApplicableReason}</Text>
+                        ) : (
+                            <ParentFields data={data.parents[key] ?? {}} relationship={PARENT_LABELS[key].relationship} />
+                        )}
+                    </View>
+                ))}
 
-                {/* 5. DATOS PERSONALES DEL ALUMNO */}
+                {/* DATOS PERSONALES DEL ALUMNO */}
                 <View break>
-                    <Text style={styles.sectionTitle}>5. DATOS PERSONALES DEL ALUMNO</Text>
+                    <Text style={styles.sectionTitle}>{personalNumber}. DATOS PERSONALES DEL ALUMNO</Text>
 
-                    <Text style={styles.subTitle}>5.1 Embarazo y Parto</Text>
+                    <Text style={styles.subTitle}>{personalNumber}.1 Embarazo y Parto</Text>
                     <Field label="Dificultades embarazo/parto" value={data.personal?.pregnancyDifficulty} />
                     <View style={styles.row}>
                         <Field label="Tipo de Parto" value={data.personal?.birthType} width="50%" />
                         <Field label="Tipo de Sangre" value={data.personal?.bloodType} width="50%" />
                     </View>
 
-                    <Text style={styles.subTitle}>5.2 Hitos de Desarrollo (Meses)</Text>
+                    <Text style={styles.subTitle}>{personalNumber}.2 Hitos de Desarrollo (Meses)</Text>
                     <View style={styles.row}>
                         <Field label="Se sentó" value={data.personal?.ageSat} width="25%" />
                         <Field label="Gateó" value={data.personal?.ageCrawled} width="25%" />
@@ -211,7 +229,7 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                         <Field label="Habló con fluidez" value={data.personal?.ageFluentSpeech} width="50%" />
                     </View>
 
-                    <Text style={styles.subTitle}>5.3 Hábitos y Salud</Text>
+                    <Text style={styles.subTitle}>{personalNumber}.3 Hábitos y Salud</Text>
                     <View style={styles.row}>
                         <Field label="Duerme noche" value={data.personal?.sleepTime} width="33%" />
                         <Field label="Despierta" value={data.personal?.wakeTime} width="33%" />
@@ -225,7 +243,7 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                     <Field label="Enfermedades" value={data.personal?.diseases} />
                     <Field label="Accidentes" value={data.personal?.accidents} />
 
-                    <Text style={styles.subTitle}>5.4 Información Adicional</Text>
+                    <Text style={styles.subTitle}>{personalNumber}.4 Información Adicional</Text>
                     <View style={styles.row}>
                         <Field label="Informe especialista" value={data.personal?.specialistReport} width="50%" />
                         <Field label="Terapia" value={data.personal?.therapy} width="50%" />
@@ -235,22 +253,32 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
                     )}
                 </View>
 
-                {/* Firmas */}
-                <View style={styles.signatureSection} wrap={false}>
-                    <View style={styles.signatureBox}>
-                        {data.signatures?.guardian1Signature && (
-                            <Image src={data.signatures.guardian1Signature} style={styles.signatureImage} />
-                        )}
-                        <Text>Firma del apoderado principal</Text>
-                    </View>
-                    {hasSecondGuardian && (
-                        <View style={styles.signatureBox}>
-                            {data.signatures?.guardian2Signature && (
-                                <Image src={data.signatures.guardian2Signature} style={styles.signatureImage} />
-                            )}
-                            <Text>Firma del segundo apoderado</Text>
+                {/* AUTORIZACIONES */}
+                <View wrap={false}>
+                    <Text style={styles.sectionTitle}>{personalNumber + 1}. AUTORIZACIONES</Text>
+                    {CONSENT_KEYS.map((key) => (
+                        <View key={key} style={{ flexDirection: 'row', marginBottom: 3 }}>
+                            <Text style={{ width: 24, fontWeight: 'bold', color: data.consents?.[key] ? '#1B5E20' : '#B71C1C' }}>
+                                {data.consents?.[key] ? 'Sí' : 'No'}
+                            </Text>
+                            <Text style={styles.value}>{CONSENT_TEXTS[key]}</Text>
                         </View>
-                    )}
+                    ))}
+                    <Text style={{ marginTop: 2, color: '#444' }}>
+                        Fecha y hora de envío: {formatLimaDateTime(sentAt ?? new Date())} (hora de Lima)
+                    </Text>
+                </View>
+
+                {/* Firmas: madre y padre si aplican, y tutor(a) si hace falta */}
+                <View style={styles.signatureSection} wrap={false}>
+                    {firmantes.map((signer) => (
+                        <View key={signer.key} style={styles.signatureBox}>
+                            {data.signatures?.[signer.signatureKey] && (
+                                <Image src={data.signatures[signer.signatureKey]} style={styles.signatureImage} />
+                            )}
+                            <Text>Firma de {signer.role}</Text>
+                        </View>
+                    ))}
                 </View>
 
                 <Text style={{ position: 'absolute', bottom: 20, left: 30, right: 30, textAlign: 'center', fontSize: 8, color: '#999' }}>
@@ -261,14 +289,14 @@ export function InscriptionPDF({ data }: PDFDocumentProps) {
     );
 }
 
-const ParentFields = ({ data }: { data: ParentData }) => (
+const ParentFields = ({ data, relationship }: { data: ParentData; relationship: string }) => (
     <View style={{ marginBottom: 4 }}>
         <View style={styles.row}>
             <Field label="Apellidos y Nombres" value={data.fullName} width="60%" />
             <Field label="Celular" value={data.mobilePhone} width="40%" />
         </View>
         <View style={styles.row}>
-            <Field label="Parentesco" value={data.relationship} width="33%" />
+            <Field label="Parentesco" value={relationship} width="33%" />
             <Field label="Fecha Nac." value={data.birthDate} width="33%" />
             <Field label="Edad" value={data.age} width="33%" />
         </View>

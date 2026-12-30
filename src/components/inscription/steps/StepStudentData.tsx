@@ -2,6 +2,7 @@
 
 import { useFormContext, useFormState } from "react-hook-form";
 import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
+import { SEDE_FICHA, SEDE_IDS } from "@/lib/site";
 
 export function StepStudentData() {
     // Sin esto, React Compiler memoriza el formulario y los mensajes de error no aparecen.
@@ -12,6 +13,25 @@ export function StepStudentData() {
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <fieldset className="space-y-2">
+                <legend className="text-sm font-medium text-gray-700 mb-2">Sede a la que postula</legend>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {SEDE_IDS.map((id) => (
+                        <label
+                            key={id}
+                            className="flex items-start gap-3 p-4 border border-gray-300 rounded-xl cursor-pointer has-[:checked]:border-orange-600 has-[:checked]:bg-orange-50"
+                        >
+                            <input type="radio" value={id} {...register("sede")} className="mt-1 w-5 h-5 accent-orange-700" />
+                            <span>
+                                <span className="block font-bold text-gray-800">{SEDE_FICHA[id].name}</span>
+                                <span className="block text-sm text-gray-600">{SEDE_FICHA[id].address}</span>
+                            </span>
+                        </label>
+                    ))}
+                </div>
+                {errors.sede && <p className="text-red-600 text-sm font-medium">{errors.sede.message}</p>}
+            </fieldset>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <label htmlFor="student.lastName" className="text-sm font-medium text-gray-700">Apellidos del Alumno</label>

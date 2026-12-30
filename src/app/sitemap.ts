@@ -11,6 +11,7 @@ const pages: { path: string; priority: number }[] = [
     { path: "/talleres-verano", priority: 0.7 },
     { path: "/contacto", priority: 0.7 },
     { path: "/ficha-inscripcion", priority: 0.5 },
+    { path: "/politica-de-privacidad", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

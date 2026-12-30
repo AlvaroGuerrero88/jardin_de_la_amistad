@@ -3,22 +3,24 @@ import type { InscriptionData } from "@/lib/schemas/inscriptionSchema";
 // La ficha contiene datos sensibles, así que:
 // - el borrador automático vive solo en la pestaña (sobrevive a una recarga);
 // - solo queda en el dispositivo si la familia toca "Guardar progreso", y caduca;
-// - las firmas nunca se guardan.
-const KEY = "ficha-inscripcion-2027-v2";
+// - las firmas y las autorizaciones nunca se guardan: se dan al terminar la ficha.
+// v3: sede y bloques de madre, padre y tutor(a) en lugar de apoderados.
+const KEY = "ficha-inscripcion-2027-v3";
+const OLD_KEYS = ["ficha-inscripcion-2027-v2"];
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface InscriptionDraft {
     step: number;
     savedAt: number;
-    data: Omit<InscriptionData, "signatures">;
+    data: Omit<InscriptionData, "signatures" | "consents">;
 }
 
 function makeDraft(step: number, data: InscriptionData): string {
-    const { student, important, guardian1, guardian2, personal } = data;
+    const { sede, student, important, parents, personal } = data;
     const draft: InscriptionDraft = {
         step,
         savedAt: Date.now(),
-        data: { student, important, guardian1, guardian2, personal },
+        data: { sede, student, important, parents, personal },
     };
     return JSON.stringify(draft);
 }
@@ -41,6 +43,7 @@ function read(getStorage: () => Storage): InscriptionDraft | null {
 }
 
 export function loadDraft(): { draft: InscriptionDraft; onDevice: boolean } | null {
+    removeOldDrafts();
     const inTab = read(() => window.sessionStorage);
     const onDevice = read(() => window.localStorage);
     const draft = inTab && (!onDevice || inTab.savedAt >= onDevice.savedAt) ? inTab : onDevice;
@@ -61,6 +64,17 @@ export function saveOnDevice(step: number, data: InscriptionData): boolean {
         return true;
     } catch {
         return false;
+    }
+}
+
+// Los borradores de versiones anteriores ya no encajan con la ficha: se descartan.
+function removeOldDrafts() {
+    for (const getStorage of [() => window.sessionStorage, () => window.localStorage]) {
+        try {
+            for (const key of OLD_KEYS) getStorage().removeItem(key);
+        } catch {
+            // Sin almacenamiento, nada que borrar.
+        }
     }
 }
 

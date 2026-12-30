@@ -1,48 +1,80 @@
 "use client";
 
-import { useFormContext, useFormState } from "react-hook-form";
-import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
+import { useFormContext, useFormState, useWatch } from "react-hook-form";
+import { InscriptionData, NOT_APPLICABLE_REASONS, needsTutor, type ParentKey } from "@/lib/schemas/inscriptionSchema";
+import { PARENT_LABELS } from "@/lib/inscription";
 
-interface StepParentDataProps {
-    type: "guardian1" | "guardian2";
-    title: string;
+// Paso 3: madre y padre obligatorios, cada uno con "No aplica". Si los dos marcan
+// "No aplica", se pide el tutor(a) legal.
+export function StepParents() {
+    "use no memo";
+
+    const { control } = useFormContext<InscriptionData>();
+    const [motherNA, fatherNA] = useWatch({ control, name: ["parents.mother.notApplicable", "parents.father.notApplicable"] });
+    const tutor = needsTutor({ mother: { notApplicable: motherNA }, father: { notApplicable: fatherNA } });
+
+    return (
+        <div className="space-y-10">
+            <StepParentData who="mother" />
+            <StepParentData who="father" />
+            {tutor && (
+                <div className="space-y-4">
+                    <p className="rounded-xl bg-yellow-100 text-yellow-900 px-4 py-3 text-sm font-medium">
+                        Marcaste &ldquo;No aplica&rdquo; para la madre y para el padre. Completa los datos del tutor(a) legal.
+                    </p>
+                    <StepParentData who="tutor" />
+                </div>
+            )}
+        </div>
+    );
 }
 
-export function StepParentData({ type, title }: StepParentDataProps) {
+export function StepParentData({ who }: { who: ParentKey }) {
     // Sin esto, React Compiler memoriza el formulario y los mensajes de error no aparecen.
     "use no memo";
 
     const { register, control } = useFormContext<InscriptionData>();
     const { errors } = useFormState({ control });
-    const prefix = type;
-    const optional = type === "guardian2";
+    const notApplicable = useWatch({ control, name: `parents.${who}.notApplicable` });
+    const prefix = `parents.${who}` as const;
+    const err = errors.parents?.[who];
+    const { title, relationship } = PARENT_LABELS[who];
+    const canSkip = who !== "tutor";
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="mb-4 border-b border-gray-100 pb-2">
                 <h3 className="text-xl font-bold text-gray-800">{title}</h3>
-                {optional && <p className="text-sm text-gray-600">Todos estos datos son opcionales.</p>}
+                <p className="text-sm text-gray-600">Parentesco: {relationship}</p>
             </div>
 
+            {canSkip && (
+                <div className="space-y-3">
+                    <label className="flex items-center gap-3 min-h-11 cursor-pointer">
+                        <input type="checkbox" {...register(`${prefix}.notApplicable`)} className="w-5 h-5 accent-orange-700" />
+                        <span className="text-gray-800 font-medium">No aplica</span>
+                    </label>
+                    {notApplicable && (
+                        <div className="space-y-2">
+                            <label htmlFor={`${prefix}.notApplicableReason`} className="text-sm font-medium text-gray-700">Motivo</label>
+                            <select id={`${prefix}.notApplicableReason`} {...register(`${prefix}.notApplicableReason`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
+                                <option value="">Seleccione</option>
+                                {NOT_APPLICABLE_REASONS.map((reason) => (
+                                    <option key={reason} value={reason}>{reason}</option>
+                                ))}
+                            </select>
+                            {err?.notApplicableReason && <p className="text-red-600 text-sm font-medium">{err.notApplicableReason.message}</p>}
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {!notApplicable && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2 md:col-span-2">
                     <label htmlFor={`${prefix}.fullName`} className="text-sm font-medium text-gray-700">Apellidos y Nombres</label>
                     <input id={`${prefix}.fullName`} {...register(`${prefix}.fullName`)} className="w-full p-3 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.fullName && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.fullName?.message}</p>}
-                </div>
-
-                <div className="space-y-2 md:col-span-2">
-                    <label htmlFor={`${prefix}.relationship`} className="text-sm font-medium text-gray-700">Parentesco con el alumno</label>
-                    <select id={`${prefix}.relationship`} {...register(`${prefix}.relationship`)} className="w-full p-3 border border-gray-300 rounded-md bg-white">
-                        <option value="">Seleccione</option>
-                        <option value="Mamá">Mamá</option>
-                        <option value="Papá">Papá</option>
-                        <option value="Abuela / Abuelo">Abuela / Abuelo</option>
-                        <option value="Tía / Tío">Tía / Tío</option>
-                        <option value="Tutor(a) legal">Tutor(a) legal</option>
-                        <option value="Otro">Otro</option>
-                    </select>
-                    {errors[prefix]?.relationship && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.relationship?.message}</p>}
+                    {err?.fullName && <p className="text-red-600 text-sm font-medium">{err?.fullName?.message}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -57,7 +89,7 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                 <div className="space-y-2">
                     <label htmlFor={`${prefix}.dni`} className="text-sm font-medium text-gray-700">DNI</label>
                     <input id={`${prefix}.dni`} inputMode="numeric" {...register(`${prefix}.dni`)} maxLength={8} className="w-full p-3 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.dni && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.dni?.message}</p>}
+                    {err?.dni && <p className="text-red-600 text-sm font-medium">{err?.dni?.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor={`${prefix}.civilStatus`} className="text-sm font-medium text-gray-700">Estado Civil</label>
@@ -118,12 +150,12 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                 <div className="space-y-2">
                     <label htmlFor={`${prefix}.mobilePhone`} className="text-sm font-medium text-gray-700">Celular</label>
                     <input id={`${prefix}.mobilePhone`} type="tel" {...register(`${prefix}.mobilePhone`)} className="w-full p-3 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.mobilePhone && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.mobilePhone?.message}</p>}
+                    {err?.mobilePhone && <p className="text-red-600 text-sm font-medium">{err?.mobilePhone?.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor={`${prefix}.email`} className="text-sm font-medium text-gray-700">Correo Personal</label>
                     <input id={`${prefix}.email`} type="email" {...register(`${prefix}.email`)} className="w-full p-3 border border-gray-300 rounded-md" />
-                    {errors[prefix]?.email && <p className="text-red-600 text-sm font-medium">{errors[prefix]?.email?.message}</p>}
+                    {err?.email && <p className="text-red-600 text-sm font-medium">{err?.email?.message}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -165,6 +197,7 @@ export function StepParentData({ type, title }: StepParentDataProps) {
                     </select>
                 </div>
             </div>
+            )}
         </div>
     );
 }

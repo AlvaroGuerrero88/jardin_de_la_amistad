@@ -72,7 +72,11 @@ export function Footer() {
                 </div>
 
                 <div className="mt-10 flex flex-col gap-2 border-t border-navy/15 pt-6 text-sm text-soft md:flex-row md:justify-between">
-                    <p>© <CurrentYear serverYear={new Date().getFullYear()} /> Nido Jardín de la Amistad. Todos los derechos reservados.</p>
+                    <p>
+                        © <CurrentYear serverYear={new Date().getFullYear()} /> Nido Jardín de la Amistad. Todos los derechos reservados.
+                        {" · "}
+                        <Link href="/politica-de-privacidad" className="underline hover:text-navy">Política de privacidad</Link>
+                    </p>
                     <p>Powered by <a href="https://www.agentumlabs.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-navy">Agentum Labs</a></p>
                 </div>
             </div>

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Download, CheckCircle, Loader2, AlertCircle } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { whatsappLink } from "@/lib/whatsapp";
+import { cleanInscription } from "@/lib/inscription";
 
 type SendStatus = "sending" | "sent" | "error";
 
@@ -23,8 +24,8 @@ function blobToBase64(blob: Blob): Promise<string> {
     });
 }
 
-async function sendFicha(data: InscriptionData): Promise<void> {
-    const blob = await pdf(<InscriptionPDF data={data} />).toBlob();
+async function sendFicha(data: InscriptionData, sentAt: Date): Promise<void> {
+    const blob = await pdf(<InscriptionPDF data={data} sentAt={sentAt} />).toBlob();
     const pdfBase64 = await blobToBase64(blob);
     const res = await fetch("/api/ficha", {
         method: "POST",
@@ -39,20 +40,22 @@ const WHATSAPP_HELP = whatsappLink("Hola, completé la Ficha de Inscripción 202
 export function StepFinalize() {
     const { getValues } = useFormContext<InscriptionData>();
     // Se leen los datos al montar para capturar las firmas y todos los campos.
-    const [data] = useState<InscriptionData>(() => getValues());
+    // Se quitan los datos de los bloques que marcaron "No aplica".
+    const [data] = useState<InscriptionData>(() => cleanInscription(getValues()));
+    const [sentAt] = useState(() => new Date());
     const [status, setStatus] = useState<SendStatus>("sending");
     const sentRef = useRef(false);
 
     const send = useCallback(
         () =>
-            sendFicha(data).then(
+            sendFicha(data, sentAt).then(
                 () => setStatus("sent"),
                 (err) => {
                     console.error("No se pudo enviar la ficha:", err);
                     setStatus("error");
                 },
             ),
-        [data],
+        [data, sentAt],
     );
 
     // Un solo envío por montaje (el ref evita el doble envío del modo estricto).
@@ -114,7 +117,7 @@ export function StepFinalize() {
 
             <div className="flex justify-center pt-4">
                 <PDFDownloadLink
-                    document={<InscriptionPDF data={data} />}
+                    document={<InscriptionPDF data={data} sentAt={sentAt} />}
                     fileName={`Ficha_Matricula_2027_${data.student.lastName}.pdf`}
                     className="bg-orange-700 hover:bg-orange-800 text-white font-bold py-4 px-8 rounded-full flex items-center shadow-lg transform active:scale-95 transition-all"
                 >

@@ -15,6 +15,27 @@ export const SOCIAL = [
     "https://www.tiktok.com/@nidojardindelaamistad",
 ];
 
+// Sede a la que se postula en la ficha de inscripción, con la empresa que recibe los datos.
+export const SEDE_IDS = ["las-palomas", "miraflores"] as const;
+export type SedeId = (typeof SEDE_IDS)[number];
+
+export const SEDE_FICHA: Record<SedeId, { name: string; address: string; company: string; ruc: string; domicile: string }> = {
+    "las-palomas": {
+        name: "Las Palomas",
+        address: "Calle Las Palomas 213, Surquillo",
+        company: "CG Palomitas del Jardín de la Amistad S.A.C.",
+        ruc: "20607852546",
+        domicile: "Calle Las Palomas 213, Surquillo, Lima",
+    },
+    miraflores: {
+        name: "Miraflores",
+        address: "Calle General Suárez 1310, Miraflores",
+        company: "Jardín de la Amistad S.A.C.",
+        ruc: "20506548421",
+        domicile: "Calle General Suárez 1310, Miraflores, Lima",
+    },
+};
+
 type Sede = (typeof SEDES)[number];
 
 // "905 455 922" → "+51 905 455 922"; "01 304 2922" → "+51 1 304 2922"

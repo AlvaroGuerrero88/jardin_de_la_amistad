@@ -5,8 +5,7 @@ import { useFormContext } from "react-hook-form";
 import SignatureCanvas from "react-signature-canvas";
 import { Eraser } from "lucide-react";
 import { InscriptionData } from "@/lib/schemas/inscriptionSchema";
-
-type SignatureField = "signatures.guardian1Signature" | "signatures.guardian2Signature";
+import { signers, type SignatureField } from "@/lib/inscription";
 
 // Dibuja la firma guardada centrada y sin deformarla.
 function drawSaved(pad: SignatureCanvas, dataUrl: string) {
@@ -92,8 +91,7 @@ function SignatureBox({ field, label }: { field: SignatureField; label: string }
 
 export function StepSignatures() {
     const { getValues } = useFormContext<InscriptionData>();
-    const firstName = getValues("guardian1.fullName") || "apoderado principal";
-    const secondName = getValues("guardian2.fullName") || "segundo apoderado";
+    const list = signers(getValues("parents"));
 
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -101,8 +99,13 @@ export function StepSignatures() {
                 Firma en el recuadro. La firma aparecerá en la ficha de matrícula.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <SignatureBox field="signatures.guardian1Signature" label={`Firma de ${firstName}`} />
-                <SignatureBox field="signatures.guardian2Signature" label={`Firma de ${secondName} (opcional)`} />
+                {list.map((signer) => (
+                    <SignatureBox
+                        key={signer.field}
+                        field={signer.field}
+                        label={`Firma de ${signer.role}${signer.name ? ` (${signer.name})` : ""}`}
+                    />
+                ))}
             </div>
         </div>
     );

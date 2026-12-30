@@ -9,22 +9,29 @@ import { WhatsAppCTA } from "@/components/WhatsAppProvider";
 import { messageForPage } from "@/lib/whatsapp";
 import { StepStudentData } from "@/components/inscription/steps/StepStudentData";
 import { StepImportantInfo } from "@/components/inscription/steps/StepImportantInfo";
-import { StepParentData } from "@/components/inscription/steps/StepParentData";
+import { StepParents } from "@/components/inscription/steps/StepParentData";
 import { StepStudentPersonalData } from "@/components/inscription/steps/StepStudentPersonalData";
 import { StepSignatures } from "@/components/inscription/steps/StepSignatures";
+import { StepConsents } from "@/components/inscription/steps/StepConsents";
+import { signers } from "@/lib/inscription";
 import { StepFinalize } from "@/components/inscription/steps/StepFinalize";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronRight, ChevronLeft, Save } from "lucide-react";
 
 const steps: { id: number; title: string; short: string; fields: FieldPath<InscriptionData>[] }[] = [
-    { id: 1, title: "Datos del alumno", short: "Alumno", fields: ["student"] },
+    { id: 1, title: "Datos del alumno", short: "Alumno", fields: ["sede", "student"] },
     { id: 2, title: "Información importante", short: "Importante", fields: ["important"] },
-    { id: 3, title: "Apoderados", short: "Apoderados", fields: ["guardian1", "guardian2"] },
+    { id: 3, title: "Madre y padre", short: "Padres", fields: ["parents"] },
     { id: 4, title: "Desarrollo y salud", short: "Salud", fields: ["personal"] },
-    { id: 5, title: "Firmas", short: "Firmas", fields: [] },
+    { id: 5, title: "Firmas", short: "Firmas", fields: ["consents"] },
 ];
 
 const SIGNATURES_STEP = 5;
+
+// ¿Falta la firma de alguien que debe firmar (madre, padre y, si hace falta, tutor)?
+function missingSignatures(values: InscriptionData) {
+    return signers(values.parents).some((signer) => !values.signatures?.[signer.signatureKey]);
+}
 const FINAL_STEP = steps.length + 1;
 
 export function InscriptionWizard() {
@@ -36,7 +43,6 @@ export function InscriptionWizard() {
     const [unsignedWarning, setUnsignedWarning] = useState(false);
     const [notice, setNotice] = useState("");
     const [hasDraft, setHasDraft] = useState(false);
-    const [showSecondGuardian, setShowSecondGuardian] = useState(false);
     const [confirmClear, setConfirmClear] = useState(false);
     const topRef = useRef<HTMLDivElement>(null);
     const currentStepRef = useRef(1);
@@ -54,7 +60,6 @@ export function InscriptionWizard() {
             const saved = loadDraft();
             if (!saved) return;
             methods.reset(saved.draft.data as InscriptionData);
-            setShowSecondGuardian(Object.values(saved.draft.data.guardian2 ?? {}).some(Boolean));
             const step = Math.min(Math.max(Number(saved.draft.step) || 1, 1), SIGNATURES_STEP);
             currentStepRef.current = step;
             setCurrentStep(step);
@@ -65,10 +70,10 @@ export function InscriptionWizard() {
     }, [methods]);
 
     useEffect(() => {
-        const subscription = methods.watch((values) => {
+        const subscription = methods.watch(() => {
             autosaveInTab(currentStepRef.current, methods.getValues());
             setHasErrors(false);
-            if (values.signatures?.guardian1Signature) setUnsignedWarning(false);
+            if (!missingSignatures(methods.getValues())) setUnsignedWarning(false);
         });
         return () => subscription.unsubscribe();
     }, [methods]);
@@ -94,7 +99,7 @@ export function InscriptionWizard() {
         }
 
         if (currentStep === SIGNATURES_STEP && !unsignedWarning) {
-            if (!methods.getValues("signatures.guardian1Signature")) {
+            if (missingSignatures(methods.getValues())) {
                 setUnsignedWarning(true);
                 return;
             }
@@ -167,20 +172,14 @@ export function InscriptionWizard() {
                     <div className="py-2">
                         {currentStep === 1 && <StepStudentData />}
                         {currentStep === 2 && <StepImportantInfo />}
-                        {currentStep === 3 && (
-                            <div className="space-y-10">
-                                <StepParentData type="guardian1" title="Apoderado principal" />
-                                {showSecondGuardian ? (
-                                    <StepParentData type="guardian2" title="Segundo apoderado" />
-                                ) : (
-                                    <Button type="button" variant="outline" onClick={() => setShowSecondGuardian(true)} className="w-full h-auto min-h-12 py-3 whitespace-normal border-gray-300 text-gray-700 rounded-full">
-                                        Agregar segundo apoderado (opcional)
-                                    </Button>
-                                )}
-                            </div>
-                        )}
+                        {currentStep === 3 && <StepParents />}
                         {currentStep === 4 && <StepStudentPersonalData />}
-                        {currentStep === SIGNATURES_STEP && <StepSignatures />}
+                        {currentStep === SIGNATURES_STEP && (
+                            <>
+                                <StepSignatures />
+                                <StepConsents />
+                            </>
+                        )}
                         {isFinal && <StepFinalize />}
                     </div>
                 </div>
@@ -195,7 +194,7 @@ export function InscriptionWizard() {
                         )}
                         {unsignedWarning && (
                             <p className="rounded-xl bg-yellow-100 text-yellow-900 px-4 py-3 text-sm font-medium">
-                                Falta la firma del apoderado principal. Puedes firmar arriba o continuar y firmar a mano la ficha impresa.
+                                Falta alguna firma. Puedes firmar arriba o continuar y firmar a mano la ficha impresa.
                             </p>
                         )}
                         {notice && <p className="rounded-xl bg-green-50 text-green-900 px-4 py-3 text-sm font-medium">{notice}</p>}

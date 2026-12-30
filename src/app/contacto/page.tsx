@@ -107,7 +107,7 @@ export default function ContactPage() {
                                 <Mail className="h-6 w-6 text-primary mr-4 mt-1" />
                                 <div>
                                     <h3 className="font-bold mb-1">Email</h3>
-                                    <p className="text-gray-600">admision@jardindelaamistad.com</p>
+                                    <p className="text-gray-600">secretaria@jardindelaamistad.edu.pe</p>
                                 </div>
                             </div>
                             <div className="flex items-start pl-6">
