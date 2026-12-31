@@ -103,7 +103,7 @@ export function StepSignatures() {
                     <SignatureBox
                         key={signer.field}
                         field={signer.field}
-                        label={`Firma de ${signer.role}${signer.name ? ` (${signer.name})` : ""}`}
+                        label={`${signer.label}${signer.name ? ` (${signer.name})` : ""}`}
                     />
                 ))}
             </div>

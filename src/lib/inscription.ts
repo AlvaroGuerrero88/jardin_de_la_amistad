@@ -12,10 +12,11 @@ import {
 export const PRIVACY_EMAIL = "secretaria@jardindelaamistad.edu.pe";
 export const PRIVACY_PATH = "/politica-de-privacidad";
 
-export const PARENT_LABELS: Record<ParentKey, { title: string; role: string; relationship: string }> = {
-    mother: { title: "Datos de la madre", role: "la madre", relationship: "Madre" },
-    father: { title: "Datos del padre", role: "el padre", relationship: "Padre" },
-    tutor: { title: "Tutor(a) legal", role: "el tutor(a) legal", relationship: "Tutor(a) legal" },
+// "signature" va completo ("Firma del padre") para no armar "de" + "el padre".
+export const PARENT_LABELS: Record<ParentKey, { title: string; signature: string; relationship: string }> = {
+    mother: { title: "Datos de la madre", signature: "Firma de la madre", relationship: "Madre" },
+    father: { title: "Datos del padre", signature: "Firma del padre", relationship: "Padre" },
+    tutor: { title: "Tutor(a) legal", signature: "Firma del tutor(a) legal", relationship: "Tutor(a) legal" },
 };
 
 export const CONSENT_KEYS = ["privacy", "sensitive", "photos", "marketing"] as const;
@@ -55,7 +56,7 @@ export function signers(parents: InscriptionData["parents"] | undefined) {
         key,
         field: SIGNATURE_FIELDS[key],
         signatureKey: SIGNATURE_FIELDS[key].replace("signatures.", "") as keyof InscriptionData["signatures"],
-        role: PARENT_LABELS[key].role,
+        label: PARENT_LABELS[key].signature,
         name: parents?.[key]?.fullName?.trim() ?? "",
     }));
 }

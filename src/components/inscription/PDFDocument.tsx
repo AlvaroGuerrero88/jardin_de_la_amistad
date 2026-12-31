@@ -276,7 +276,7 @@ export function InscriptionPDF({ data, sentAt }: PDFDocumentProps) {
                             {data.signatures?.[signer.signatureKey] && (
                                 <Image src={data.signatures[signer.signatureKey]} style={styles.signatureImage} />
                             )}
-                            <Text>Firma de {signer.role}</Text>
+                            <Text>{signer.label}</Text>
                         </View>
                     ))}
                 </View>
