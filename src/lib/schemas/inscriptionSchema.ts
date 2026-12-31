@@ -196,11 +196,18 @@ export const inscriptionSchema = z
 
 export type InscriptionData = z.infer<typeof inscriptionSchema>;
 
+// Un dato cuenta como entregado solo si la familia escribió o eligió algo: texto no vacío,
+// una opción elegida o una casilla marcada. Vacío, null, undefined y false no cuentan
+// (las casillas de pañal sin marcar llegan como false).
+function filled(value: unknown): boolean {
+    if (typeof value === "string") return value.trim() !== "";
+    return value === true;
+}
+
 // ¿Se llenó algún dato del paso 4 (Desarrollo y salud) o la religión de algún bloque que aplica?
+// La usan el formulario (paso 5) y la validación de la ruta API.
 export function hasSensitiveData(data: Pick<Partial<InscriptionData>, "personal" | "parents">): boolean {
-    const health = Object.values(data.personal ?? {}).some((value) =>
-        typeof value === "string" ? value.trim() !== "" : value === true,
-    );
-    const religion = activeParents(data.parents).some((key) => (data.parents?.[key]?.religion ?? "").trim() !== "");
+    const health = Object.values(data.personal ?? {}).some(filled);
+    const religion = activeParents(data.parents).some((key) => filled(data.parents?.[key]?.religion));
     return health || religion;
 }

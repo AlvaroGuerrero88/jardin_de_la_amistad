@@ -107,6 +107,7 @@ export function StepStudentPersonalData() {
                     <div className="space-y-2">
                         <label htmlFor="personal.napTime" className="text-sm font-medium text-gray-700 block">¿Siesta?</label>
                         <select id="personal.napTime" {...register("personal.napTime")} className="w-full p-3 border border-gray-300 rounded-md bg-white">
+                            <option value="">Seleccione</option>
                             <option value="No duerme">No duerme</option>
                             <option value="Mañana">Mañana</option>
                             <option value="Tarde">Tarde</option>
