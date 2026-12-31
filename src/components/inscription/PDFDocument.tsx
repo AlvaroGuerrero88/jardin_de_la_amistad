@@ -1,6 +1,6 @@
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
 import { InscriptionData, ParentData, needsTutor, type ParentKey } from "@/lib/schemas/inscriptionSchema";
-import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, formatLimaDateTime, sedeInfo, signers } from "@/lib/inscription";
+import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, formatDatePE, formatLimaDateTime, sedeInfo, signers } from "@/lib/inscription";
 
 const styles = StyleSheet.create({
     page: {
@@ -156,7 +156,7 @@ export function InscriptionPDF({ data, sentAt }: PDFDocumentProps) {
                         <Field label="Nombres" value={data.student.firstName} width="50%" />
                     </View>
                     <View style={styles.row}>
-                        <Field label="Fecha Nac." value={data.student.birthDate} width="25%" />
+                        <Field label="Fecha Nac." value={formatDatePE(data.student.birthDate)} width="25%" />
                         <Field label="Edad" value={data.student.age} width="25%" />
                         <Field label="N° Hnos" value={data.student.siblings} width="25%" />
                         <Field label="Sexo" value={data.student.sex} width="25%" />
@@ -297,7 +297,7 @@ const ParentFields = ({ data, relationship }: { data: ParentData; relationship: 
         </View>
         <View style={styles.row}>
             <Field label="Parentesco" value={relationship} width="33%" />
-            <Field label="Fecha Nac." value={data.birthDate} width="33%" />
+            <Field label="Fecha Nac." value={formatDatePE(data.birthDate)} width="33%" />
             <Field label="Edad" value={data.age} width="33%" />
         </View>
         <View style={styles.row}>

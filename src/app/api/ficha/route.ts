@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { inscriptionSchema, needsTutor, type InscriptionData, type ParentData, type ParentKey } from "@/lib/schemas/inscriptionSchema";
-import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, cleanInscription, contactEmail, formatLimaDateTime, sedeInfo } from "@/lib/inscription";
+import { CONSENT_KEYS, CONSENT_TEXTS, PARENT_LABELS, cleanInscription, contactEmail, formatDatePE, formatLimaDateTime, sedeInfo } from "@/lib/inscription";
 import type { SedeId } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -112,7 +112,7 @@ function parentRows(p: ParentData, relationship: string): Row[] {
     return [
         ["Apellidos y nombres", p.fullName],
         ["Parentesco", relationship],
-        ["Fecha de nacimiento", p.birthDate],
+        ["Fecha de nacimiento", formatDatePE(p.birthDate)],
         ["Edad", p.age],
         ["DNI", p.dni],
         ["Estado civil", p.civilStatus],
@@ -164,7 +164,7 @@ function buildHtml(d: InscriptionData, sentAt: Date): string {
         section("Alumno", [
             ["Apellidos", s.lastName],
             ["Nombres", s.firstName],
-            ["Fecha de nacimiento", s.birthDate],
+            ["Fecha de nacimiento", formatDatePE(s.birthDate)],
             ["Edad", s.age],
             ["N° de hermanos", s.siblings],
             ["Sexo", s.sex],

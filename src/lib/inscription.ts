@@ -108,3 +108,12 @@ export function formatLimaDateTime(date: Date): string {
         hour12: false,
     }).format(date);
 }
+
+// "1986-02-22" → "22/02/1986". Se separa el texto en lugar de usar new Date("AAAA-MM-DD"),
+// que se lee como medianoche UTC y en Lima (UTC-5) mostraría el día anterior.
+// Si viene vacío o en otro formato, se devuelve tal cual.
+export function formatDatePE(value: string | undefined): string {
+    if (!value) return value ?? "";
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : value;
+}
