@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Terapias – Jardín de la Amistad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Outfit','Segoe UI',sans-serif;color:#1B2A52;background:#fff}
+a{color:#1B2A52}a:hover{color:#0f1a36}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.15)}}
+@keyframes popin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,122,62,.45)}70%,100%{box-shadow:0 0 0 14px rgba(22,122,62,0)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,10px)}}
+#hero .r1,#hero .r2,#hero .r3,#hero .r4,#hero .r5{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+#hero .r2{animation-delay:.12s}#hero .r3{animation-delay:.24s}#hero .r4{animation-delay:.36s}#hero .r5{animation-delay:.2s}
+.bob{animation:bob 4s ease-in-out 1s infinite}
+.twinkle{animation:twinkle 3s ease-in-out infinite}
+.drift{animation:drift 9s ease-in-out infinite}
+.pop{animation:popin .45s ease-out both}
+.pulse{animation:ring 2.2s ease-out infinite}
+a,button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+a[style*="border-radius:999px"]:hover,button:hover{transform:translateY(-2px)}
+.grid3>*,.grid4>*,.lift{transition:transform .25s ease,box-shadow .25s ease}
+.grid3>*:hover,.grid4>*:hover,.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(27,42,82,.12)}
+@supports (animation-timeline:view()){
+section:not(#hero) h2,.grid3>*,.grid4>*,.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media (max-width:820px){
+body{overflow-x:hidden}
+.two>*{flex-basis:auto !important}
+.nav-links{display:none !important}.nav-menu{display:inline-flex !important}
+.h1{font-size:31px !important;letter-spacing:-.5px !important}
+h2{font-size:28px !important;line-height:1.2}
+#hero p{font-size:18px !important}
+#hero .r4 a{flex:1 1 100%;justify-content:center}
+.float-tag{right:8px !important;top:auto !important;bottom:-14px}
+.hero-star{left:-6px !important;bottom:-18px !important}
+.senales-box{padding:24px 18px !important;border-radius:24px !important}
+.pills{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:4px;margin-left:-18px !important;margin-right:-18px !important;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.pills button{flex:0 0 auto}
+.age-photo{order:-1;flex:1 1 100% !important}
+section:not([style*="padding:0 0 56px"]){padding-left:18px !important;padding-right:18px !important}
+}
+@media (max-width:820px){.two{flex-direction:column !important}.grid3,.grid4,.grid2{grid-template-columns:minmax(0,1fr) !important}.hide-sm{display:none !important}}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#fff">
+
+<!-- NAV -->
+<div style="background:#FFF6DA;padding:20px 24px 0">
+<nav aria-label="Principal" style="max-width:1100px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(27,42,82,.08);padding:10px 14px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#FDBF01"/></svg>
+<span style="font-weight:800;font-size:15px;line-height:1">Jardín de la<br>Amistad</span>
+</a>
+<div class="nav-links" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-weight:600;font-size:15px">
+<a href="#" style="text-decoration:none">Programas</a>
+<a href="#" aria-current="page" style="text-decoration:none;border-bottom:3px solid #FDBF01;padding-bottom:2px">Terapias</a>
+<a href="#" style="text-decoration:none">Admisión</a>
+<a href="#" style="text-decoration:none">Contacto</a>
+<a href="#" style="text-decoration:none;background:#FDBF01;border-radius:999px;padding:10px 18px">Intranet</a>
+</div>
+<button type="button" class="nav-menu" aria-label="Abrir menú" style="display:none;border:0;background:#FDBF01;border-radius:999px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2A52" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav>
+</div>
+
+<!-- HERO -->
+<section id="hero" style="background:#FFF6DA;padding:56px 24px 0;position:relative">
+<div class="two" style="max-width:1100px;margin:0 auto;display:flex;gap:48px;align-items:center">
+<div style="flex:1 1 560px;min-width:0">
+<span class="r1" style="display:inline-block;background:#FDBF01;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px">Terapias 2027 · Vacantes limitadas</span>
+<h1 class="r2 h1" style="margin:18px 0 0;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-1px">Cada niño tiene su ritmo.<br><span style="white-space:nowrap;background:linear-gradient(transparent 62%,#FDBF01 62%)">Te acompañamos</span> en el suyo.</h1>
+<p class="r3" style="margin:20px 0 0;font-size:20px;line-height:1.5;max-width:520px">Terapia de lenguaje para niños en Surquillo y Miraflores, con un plan para tu hijo y seguimiento junto a su familia y sus maestras.</p>
+<div class="r4" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+<a href="https://wa.me/51902159500?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20terapia%20de%20lenguaje%20en%20el%20Jard%C3%ADn%20de%20la%20Amistad." target="_blank" rel="noopener" class="pulse" style="display:inline-flex;align-items:center;gap:10px;background:#167A3E;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:999px">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>Agenda una evaluación</a>
+<a href="#senales" style="display:inline-flex;align-items:center;background:#fff;border:2px solid #FDBF01;text-decoration:none;font-weight:700;font-size:17px;padding:13px 22px;border-radius:999px">Ver señales por edad</a>
+</div>
+</div>
+<div class="r5" style="flex:1 1 440px;min-width:0;position:relative;padding:18px 18px 18px 0">
+<div aria-hidden="true" class="drift" style="position:absolute;right:0;top:0;width:72%;height:76%;border-radius:40px;background:#A8DCD5"></div>
+<img src="/_blob/b3ce825dfb55b89191a3746c749a8d7e" alt="Lic. Noelia Portal muestra una tarjeta con un león a un niño durante una sesión de terapia de lenguaje" style="position:relative;display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:45% 40%;border-radius:32px;border:6px solid #fff;box-sizing:border-box;box-shadow:0 24px 60px rgba(27,42,82,.20)">
+<div class="bob float-tag" style="position:absolute;right:-6px;top:56px;background:#fff;border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 12px 30px rgba(27,42,82,.16);display:flex;gap:12px;align-items:center">
+<span style="width:44px;height:44px;border-radius:50%;background:#F9C7B6;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8432A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></span>
+<span style="display:flex;flex-direction:column;line-height:1.25"><strong style="font-size:16px">Terapia de lenguaje</strong><span style="font-size:14px;color:#4A5675">Aprender jugando</span></span>
+</div>
+<svg aria-hidden="true" class="twinkle hero-star" style="position:absolute;left:-20px;bottom:-4px" width="48" height="48" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#FDBF01"/></svg>
+</div>
+</div>
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="display:block;width:calc(100% + 48px);height:90px;margin:40px -24px 0" aria-hidden="true"><path d="M0 40 C360 100 1080 -20 1440 50 L1440 90 L0 90 Z" fill="#fff"/></svg>
+</section>
+
+<!-- SEÑALES -->
+<section id="senales" style="padding:56px 24px">
+<div class="senales-box" style="max-width:1000px;margin:0 auto;background:#FFF6DA;border:2px solid #FDE68A;border-radius:32px;padding:40px">
+<h2 style="margin:0;font-size:36px;font-weight:800">¿Qué hace la mayoría de niños a su edad?</h2>
+<p style="margin:10px 0 0;font-size:17px;line-height:1.5;max-width:680px">Elige la edad de tu hijo, de 18 meses a 4 años. Si aún no hace alguna de estas cosas, no es un diagnóstico: es una buena razón para conversar.</p>
+<div role="group" aria-label="Edad" class="pills" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+<sc-for list="{{ages}}" as="a" hint-placeholder-count="4">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="{{a.style}}">{{a.label}}</button>
+</sc-for>
+</div>
+<div style="background:#fff;border-radius:20px;padding:20px;margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+<div style="flex:1 1 320px;min-width:0">
+<p class="pop" style="margin:0 0 12px;font-weight:700;font-size:18px">{{current.heading}}</p>
+<ul style="margin:0;padding-left:22px;font-size:17px;line-height:1.7">
+<sc-for list="{{current.items}}" as="it" hint-placeholder-count="3"><li>{{it}}</li></sc-for>
+</ul>
+</div>
+<div class="age-photo" style="flex:0 0 360px;max-width:100%">
+<sc-if value="{{show.a18}}" hint-placeholder-val="{{ false }}"><img class="pop" src="/_blob/47dcb9d5d9a4b95159e4ae5168c2b52e" alt="Niña de 18 meses sonriendo mientras se sostiene de un gimnasio de madera" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:20px"></sc-if>
+<sc-if value="{{show.a2}}" hint-placeholder-val="{{ true }}"><img class="pop" src="/_blob/0851b4d8b57639077fcbc5064b2b9012" alt="Niño de 2 años apilando aros de colores" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:20px"></sc-if>
+<sc-if value="{{show.a3}}" hint-placeholder-val="{{ false }}"><img class="pop" src="/_blob/46cb46707f7ccd7b644c57e038dbbfca" alt="Niña de 3 años sonriendo mientras arma una torre de aros" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:20px"></sc-if>
+<sc-if value="{{show.a4}}" hint-placeholder-val="{{ false }}"><img class="pop" src="/_blob/847a059cc72b0526317394a8def34c00" alt="Niño de 4 años armando un rompecabezas de animales" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:20px"></sc-if>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px">
+<p style="margin:0;font-size:14px;color:#4A5675">Fuente: CDC, «Aprenda los signos. Reaccione pronto.» · Revisado por Lic. Noelia Portal</p>
+<a href="https://wa.me/51902159500?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20terapia%20de%20lenguaje%20en%20el%20Jard%C3%ADn%20de%20la%20Amistad." target="_blank" rel="noopener" style="background:#167A3E;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px">Conversemos por WhatsApp</a>
+</div>
+</div>
+</section>
+
+<!-- TERAPIAS -->
+<section style="padding:24px 24px 64px">
+<div style="max-width:1100px;margin:0 auto">
+<h2 style="margin:0;text-align:center;font-size:40px;font-weight:800">Nuestras terapias</h2>
+<div class="grid3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px">
+<div style="background:#FFF1EC;border:2px solid #F9C7B6;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#F9C7B6;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8432A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></div><span style="background:#167A3E;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700">Disponible</span></div>
+<h3 style="margin:0;font-size:26px;font-weight:800">Lenguaje</h3>
+<ul style="margin:0;padding-left:20px;font-size:16px;line-height:1.6">
+<li>Retraso del lenguaje</li><li>Articulación y pronunciación</li><li>Comprensión de instrucciones</li><li>Funciones orales: masticación, deglución</li><li>Respiración oral</li>
+</ul>
+<a href="#" style="margin-top:auto;font-weight:700;text-decoration:none">Ver detalles →</a>
+</div>
+<div style="background:#EAF7F5;border:2px solid #B5E0DA;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#B5E0DA;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6B64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v7a7 7 0 0 1-14 0v-2a2 2 0 0 1 4 0"/></svg></div><span style="background:#fff;border:1px solid #1F6B64;color:#1F6B64;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700">Próximamente</span></div>
+<h3 style="margin:0;font-size:26px;font-weight:800">Ocupacional</h3>
+<p style="margin:0;font-size:16px;line-height:1.6">Motricidad fina, integración sensorial y autonomía en el día a día: vestirse, comer, jugar.</p>
+<a href="https://wa.me/51902159500?text=Hola%2C%20quisiera%20unirme%20a%20la%20lista%20de%20espera%20de%20terapias%20del%20Jard%C3%ADn%20de%20la%20Amistad." target="_blank" rel="noopener" style="margin-top:auto;font-weight:700;text-decoration:none">Únete a la lista de espera →</a>
+</div>
+<div style="background:#FFF8DC;border:2px solid #FDE68A;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#FDE68A;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div><span style="background:#fff;border:1px solid #8A5A00;color:#8A5A00;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700">Próximamente</span></div>
+<h3 style="margin:0;font-size:26px;font-weight:800">Conductual</h3>
+<p style="margin:0;font-size:16px;line-height:1.6">Regulación emocional, atención y habilidades sociales, con pautas claras para casa y el aula.</p>
+<a href="https://wa.me/51902159500?text=Hola%2C%20quisiera%20unirme%20a%20la%20lista%20de%20espera%20de%20terapias%20del%20Jard%C3%ADn%20de%20la%20Amistad." target="_blank" rel="noopener" style="margin-top:auto;font-weight:700;text-decoration:none">Únete a la lista de espera →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section style="background:#EAF4FB;padding:64px 24px">
+<div style="max-width:1100px;margin:0 auto">
+<h2 style="margin:0;text-align:center;font-size:40px;font-weight:800">Cómo trabajamos</h2>
+<div class="grid4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px">
+<div style="background:#fff;border-radius:24px;padding:24px"><span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FDBF01;color:#1B2A52;font-size:22px;font-weight:800">1</span><h3 style="margin:6px 0;font-size:20px">Evaluación inicial</h3><p style="margin:0;font-size:15px;line-height:1.55">Conocemos a tu hijo y lo que te preocupa.</p></div>
+<div style="background:#fff;border-radius:24px;padding:24px"><span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FDBF01;color:#1B2A52;font-size:22px;font-weight:800">2</span><h3 style="margin:6px 0;font-size:20px">Plan personalizado</h3><p style="margin:0;font-size:15px;line-height:1.55">Objetivos claros, pensados para él.</p></div>
+<div style="background:#fff;border-radius:24px;padding:24px"><span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FDBF01;color:#1B2A52;font-size:22px;font-weight:800">3</span><h3 style="margin:6px 0;font-size:20px">Sesiones</h3><p style="margin:0;font-size:15px;line-height:1.55">Con juego y materiales de su edad.</p></div>
+<div style="background:#1B2A52;color:#fff;border-radius:24px;padding:24px"><span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FDBF01;color:#1B2A52;font-size:22px;font-weight:800">4</span><h3 style="margin:6px 0;font-size:20px">Familia y maestras</h3><p style="margin:0;font-size:15px;line-height:1.55">Seguimos su progreso juntos, en casa y en el aula.</p></div>
+</div>
+</div>
+</section>
+
+<!-- QUIÉN ATIENDE + SEDES -->
+<section style="padding:64px 24px">
+<div class="two" style="max-width:1100px;margin:0 auto;display:flex;gap:32px;align-items:stretch">
+<div style="flex:1 1 480px;min-width:0;background:#FFF1EC;border-radius:28px;padding:32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+<img src="/_blob/8b9de5f9723bcff50c317c31a0f47985" alt="Lic. Noelia Portal, terapeuta de lenguaje, sonriendo con uniforme blanco y lentes" style="width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:50% 0%;background:#F9C7B6;border:4px solid #fff;box-shadow:0 8px 24px rgba(27,42,82,.12)">
+<div style="flex:1 1 200px;min-width:0">
+<p style="margin:0;font-size:14px;font-weight:700;color:#B8432A">QUIÉN ATIENDE</p>
+<h2 style="margin:6px 0 0;font-size:30px;font-weight:800">Lic. Noelia Portal Quezada</h2>
+<p style="margin:8px 0 0;font-size:17px;line-height:1.5">Tecnóloga Médica · Terapeuta de Lenguaje<br>C.T.M.P. N.° 6886</p>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:14px;font-weight:700;color:#2E8B83">DÓNDE</p>
+<div style="border:2px solid #E3E8F2;border-radius:20px;padding:20px 24px"><h3 style="margin:0;font-size:20px">Sede Las Palomas</h3><p style="margin:4px 0 0;font-size:16px">Calle Las Palomas 213, Surquillo</p></div>
+<div style="border:2px solid #E3E8F2;border-radius:20px;padding:20px 24px"><h3 style="margin:0;font-size:20px">Sede Miraflores</h3><p style="margin:4px 0 0;font-size:16px">Calle General Suárez 1310, Miraflores</p></div>
+</div>
+</div>
+</section>
+
+<!-- CINCO SENTIDOS -->
+<section style="padding:0 24px 64px">
+<a href="https://centrodeestimulaciontemprana.jardindelaamistad.edu.pe/" style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#2D2A6B;color:#fff;border-radius:28px;padding:30px 36px;text-decoration:none">
+<div><p style="margin:0;font-size:14px;font-weight:700;color:#C9C4FF">ESTIMULACIÓN TEMPRANA · DE 5 A 36 MESES</p><p style="margin:6px 0 0;font-size:26px;font-weight:800">¿Tu bebé es más pequeño? Conoce Cinco Sentidos</p></div>
+<span style="background:#fff;color:#2D2A6B;border-radius:999px;padding:12px 22px;font-weight:700">Ir a Cinco Sentidos →</span>
+</a>
+</section>
+
+<!-- FAQ -->
+<section style="padding:0 24px 64px">
+<div style="max-width:820px;margin:0 auto">
+<h2 style="margin:0 0 20px;text-align:center;font-size:36px;font-weight:800">Preguntas frecuentes</h2>
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+<details style="border-bottom:2px solid #EEF1F7;padding:18px 4px">
+<summary style="font-size:18px;font-weight:700">{{f.q}}</summary>
+<p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#4A5675">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="background:#FFF6DA;padding:0 0 56px">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="display:block;width:100%;height:80px" aria-hidden="true"><path d="M0 0 L1440 0 L1440 30 C1080 90 360 -10 0 50 Z" fill="#fff"/></svg>
+<div style="max-width:760px;margin:24px auto 0;text-align:center;padding:0 24px">
+<h2 style="margin:0;font-size:40px;font-weight:800;line-height:1.15">Niños que se comunican, exploran, aprenden y se relacionan mejor</h2>
+<p style="margin:14px 0 0;font-size:18px">Cuéntanos qué te preocupa y agenda su evaluación.</p>
+<a href="https://wa.me/51902159500?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20terapia%20de%20lenguaje%20en%20el%20Jard%C3%ADn%20de%20la%20Amistad." target="_blank" rel="noopener" class="pulse" style="display:inline-flex;margin-top:24px;background:#167A3E;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px 28px;border-radius:999px">Agenda una evaluación por WhatsApp</a>
+</div>
+</section>
+
+<footer style="background:#1B2A52;color:#fff;padding:28px 24px;text-align:center;font-size:14px">© 2026 Jardín de la Amistad · <a href="#" style="color:#fff">Política de privacidad</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3680}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { age: 'a2' }; }
+  renderVals() {
+    const data = {
+      a18: { label: '18 meses', heading: 'A los 18 meses, la mayoría de niños:', items: ['Intenta decir tres palabras o más, además de mamá o papá', 'Sigue instrucciones de 1 paso sin gestos, como entregarte un juguete cuando le dices «dámelo»', 'Señala para mostrarte algo que le llama la atención'] },
+      a2: { label: '2 años', heading: 'A los 2 años, la mayoría de niños:', items: ['Señala cosas en un libro cuando le preguntas, como «¿dónde está el osito?»', 'Dice al menos dos palabras juntas, como «más leche»', 'Señala al menos 2 partes del cuerpo cuando se lo pides'] },
+      a3: { label: '3 años', heading: 'A los 3 años, la mayoría de niños:', items: ['Conversa contigo usando por lo menos dos frases de intercambio', 'Hace preguntas con «quién», «qué», «dónde» o «por qué»', 'Habla lo suficientemente bien como para que otros lo entiendan, la mayor parte del tiempo'] },
+      a4: { label: '4 años', heading: 'A los 4 años, la mayoría de niños:', items: ['Forma oraciones con 4 o más palabras', 'Cuenta al menos una cosa que pasó en su día, como «jugué al fútbol»', 'Responde preguntas sencillas como «¿para qué es el abrigo?»'] }
+    };
+    const on = 'font-family:inherit;font-size:16px;font-weight:700;padding:12px 20px;border-radius:999px;cursor:pointer;background:#FDBF01;border:2px solid #FDBF01;color:#1B2A52';
+    const off = 'font-family:inherit;font-size:16px;font-weight:600;padding:12px 20px;border-radius:999px;cursor:pointer;background:#fff;border:2px solid #E3E8F2;color:#1B2A52';
+    const ages = Object.keys(data).map((k) => ({ label: data[k].label, pressed: this.state.age === k ? 'true' : 'false', style: this.state.age === k ? on : off, pick: () => this.setState({ age: k }) }));
+    const faqs = [
+      { q: '¿Atienden a niños que no estudian en el jardín?', a: 'Sí. Atendemos a niños del jardín y también a niños de otros nidos y colegios, o que todavía no van a ninguno.' },
+      { q: '¿Desde qué edad atienden?', a: 'Desde los 18 meses. Si tu bebé es menor, te orientamos con gusto o te recomendamos nuestro programa de estimulación temprana Cinco Sentidos. [Confirmar con Noelia]' },
+      { q: '¿Cuánto dura cada sesión y cuántas son por semana?', a: 'Cada sesión dura 45 minutos. La frecuencia la indica la terapeuta después de evaluar a tu hijo; por lo general es de 1 a 2 veces por semana, según lo que necesite.' },
+      { q: '¿Necesito una orden médica para empezar?', a: 'No. Empezamos con una evaluación inicial, en la que conocemos a tu hijo y lo que te preocupa. Con ella armamos su plan. Si ya tienes informes de su pediatra o de otros especialistas, tráelos: nos ayudan mucho.' }
+    ];
+    const show = {}; Object.keys(data).forEach((k) => { show[k] = this.state.age === k; });
+    return { ages, current: data[this.state.age], show, faqs };
+  }
+}
+</script>
+</body>
+</html>

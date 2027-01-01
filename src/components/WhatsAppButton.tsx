@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { WhatsAppCTA } from "@/components/WhatsAppProvider";
-import { SEDES, messageForPage } from "@/lib/whatsapp";
+import { messageForPage, numberForPage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function WhatsAppButton() {
@@ -43,7 +43,7 @@ export function WhatsAppButton() {
         >
             <WhatsAppCTA
                 message={messageForPage(pathname)}
-                number={SEDES.find((sede) => sede.page === pathname)?.whatsapp}
+                number={numberForPage(pathname)}
                 className="h-14 min-h-14 w-14 gap-0 p-0 shadow-[0_6px_20px_rgba(11,122,69,0.35)] md:h-12 md:min-h-12 md:w-auto md:gap-2 md:px-5 md:text-base"
             >
                 <span className="sr-only md:not-sr-only">Escríbenos</span>

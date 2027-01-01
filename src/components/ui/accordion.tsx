@@ -21,6 +21,8 @@ export function AccordionItem({ title, children, isOpen, onClick, className, ico
     return (
         <div className={cn("mb-4 rounded-2xl overflow-hidden border-0", className)}>
             <button
+                type="button"
+                aria-expanded={Boolean(isOpen)}
                 onClick={onClick}
                 className={cn(
                     "flex w-full items-center justify-between gap-2 px-4 py-4 text-left sm:px-6 font-bold transition-all duration-300",

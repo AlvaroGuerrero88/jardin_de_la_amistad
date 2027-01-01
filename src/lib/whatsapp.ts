@@ -37,6 +37,10 @@ export const SEDES = [
     },
 ] as const;
 
+// Terapias: todas las consultas van a la sede Las Palomas.
+export const TERAPIAS_MESSAGE = "Hola, quisiera información sobre la terapia de lenguaje en el Jardín de la Amistad.";
+export const TERAPIAS_WAITLIST_MESSAGE = "Hola, quisiera unirme a la lista de espera de terapias del Jardín de la Amistad.";
+
 // Mensaje prellenado de cada página.
 const MESSAGES: Record<string, string> = {
     "/": "Hola, quiero información sobre la Admisión 2027",
@@ -47,6 +51,13 @@ const MESSAGES: Record<string, string> = {
     "/ficha-inscripcion": "Hola, quiero información sobre la Ficha de Inscripción 2027",
     "/nido-miraflores": "Hola, quiero información sobre la sede Miraflores",
     "/nido-surquillo": "Hola, quiero información sobre la sede Las Palomas (Surquillo)",
+    "/terapias": TERAPIAS_MESSAGE,
+};
+
+// Páginas que escriben directo a una sede, sin preguntar cuál.
+const PAGE_NUMBERS: Record<string, string> = {
+    "/terapias": WHATSAPP_NUMBERS.lasPalomas,
+    ...Object.fromEntries(SEDES.map((sede) => [sede.page, sede.whatsapp])),
 };
 
 const DEFAULT_MESSAGE = "Hola, quiero información sobre el Nido Jardín de la Amistad";
@@ -57,4 +68,9 @@ export function whatsappLink(message: string, number = WHATSAPP_NUMBERS.principa
 
 export function messageForPage(path: string) {
     return MESSAGES[path] ?? DEFAULT_MESSAGE;
+}
+
+// Número directo de la página, o undefined para que la familia elija la sede.
+export function numberForPage(path: string): string | undefined {
+    return PAGE_NUMBERS[path];
 }

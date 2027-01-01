@@ -7,6 +7,7 @@ const pages: { path: string; priority: number }[] = [
     { path: "/nido-surquillo", priority: 0.9 },
     { path: "/cuna", priority: 0.8 },
     { path: "/nido", priority: 0.8 },
+    { path: "/terapias", priority: 0.8 },
     { path: "/after-school", priority: 0.7 },
     { path: "/talleres-verano", priority: 0.7 },
     { path: "/contacto", priority: 0.7 },

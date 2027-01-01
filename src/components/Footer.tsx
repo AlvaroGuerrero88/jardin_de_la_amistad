@@ -37,6 +37,7 @@ export function Footer() {
                             {PROGRAMS.map((program) => (
                                 <li key={program.name}><Link href={program.href} className={link}>{program.name}</Link></li>
                             ))}
+                            <li><Link href="/terapias" className={link}>Terapias</Link></li>
                         </ul>
                     </div>
 

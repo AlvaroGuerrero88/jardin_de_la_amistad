@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 
 const INTRANET = "https://jardindelaamistad.sieweb.com.pe/sistema/login";
 
+// Van después de "Programas", en escritorio y en celular.
 const links = [
+    { name: "Terapias", href: "/terapias" },
     { name: "Admisión", href: "/#admision" },
     { name: "Nosotros", href: "/#nosotros" },
     { name: "Contacto", href: "/contacto" },
@@ -90,7 +92,7 @@ export function Navbar() {
                         )}
                     </div>
                     {links.map((link) => (
-                        <Link key={link.href} href={link.href} onClick={closeMenus} className={desktopLink}>{link.name}</Link>
+                        <Link key={link.href} href={link.href} onClick={closeMenus} aria-current={pathname === link.href ? "page" : undefined} className={desktopLink}>{link.name}</Link>
                     ))}
                     <a href={INTRANET} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "sm" }), "ml-3 px-6")}>Intranet</a>
                 </div>
@@ -112,7 +114,7 @@ export function Navbar() {
                     ))}
                     <div className="mx-4 my-2 h-px bg-line" />
                     {links.map((link) => (
-                        <Link key={link.href} href={link.href} onClick={closeMenus} className={mobileLink}>{link.name}</Link>
+                        <Link key={link.href} href={link.href} onClick={closeMenus} aria-current={pathname === link.href ? "page" : undefined} className={mobileLink}>{link.name}</Link>
                     ))}
                     <Link href="/ficha-inscripcion" onClick={closeMenus} className={mobileLink}>Ficha de inscripción</Link>
                     <a href={INTRANET} target="_blank" rel="noopener noreferrer" className={mobileLink}>Intranet</a>

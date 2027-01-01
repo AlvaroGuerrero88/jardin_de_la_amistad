@@ -19,6 +19,20 @@
   --whatsapp: #0B7A45;
   --whatsapp-dark: #086238;
 
+  /* Página de Terapias: durazno (lenguaje), menta (ocupacional), miel (conductual) */
+  --peach: #F9C7B6;
+  --peach-soft: #FFF1EC;
+  --peach-ink: #B8432A;
+  --mint: #A8DCD5;
+  --mint-soft: #EAF7F5;
+  --mint-line: #B5E0DA;
+  --mint-ink: #1F6B64;
+  --honey-soft: #FFF8DC;
+  --honey-ink: #8A5A00;
+  --ice: #EAF4FB;
+  --indigo: #2D2A6B;
+  --lilac: #C9C4FF;
+
   --background: #ffffff;
   --foreground: var(--ink);
   --primary: var(--navy);
@@ -47,6 +61,18 @@
   --color-star: var(--star);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-dark: var(--whatsapp-dark);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-peach-ink: var(--peach-ink);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-line: var(--mint-line);
+  --color-mint-ink: var(--mint-ink);
+  --color-honey-soft: var(--honey-soft);
+  --color-honey-ink: var(--honey-ink);
+  --color-ice: var(--ice);
+  --color-indigo: var(--indigo);
+  --color-lilac: var(--lilac);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -154,6 +180,24 @@ summary::-webkit-details-marker {
     animation: wave-sway 9s ease-in-out infinite alternate;
   }
 
+  /* Terapias: tarjeta que sube y baja, estrella que destella, fondo que se mueve lento
+     y pulso verde de los botones de WhatsApp principales */
+  .bob {
+    animation: bob 4s ease-in-out 1s infinite;
+  }
+
+  .twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .drift {
+    animation: drift 9s ease-in-out infinite;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+
   /* Botón de pausa de la portada */
   [data-motion="paused"] :is(.ken-burns, .float, .float-soft, .blob, .wave-sway) {
     animation-play-state: paused;
@@ -223,6 +267,46 @@ summary::-webkit-details-marker {
   }
   to {
     transform: translateX(2.5%);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.15);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(11 122 69 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(11 122 69 / 0);
   }
 }
 
